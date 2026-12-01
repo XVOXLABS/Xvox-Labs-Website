@@ -36,44 +36,49 @@
 }
 
 .stack,
-.deliverable {
+.detailGroup {
   display: flex;
   flex-direction: column;
   gap: 12px;
   min-width: 0;
 }
 
-.deliverable {
-  min-block-size: 170px;
-  justify-content: space-between;
+.service,
+.categoryBanner {
+  scroll-margin-block-start: calc(var(--header-height) + var(--header-offset) + var(--gutter));
 }
 
-.one,
+.serviceHeader h3,
+.categoryBanner h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.serviceLead {
+  color: var(--color-ink-muted);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+}
+
+details > .detailGroup {
+  margin-block-start: var(--gutter);
+}
+
+.reviewFaq summary > span:first-child {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
 .two,
-.three,
-.four,
 .five,
-.row,
-.step,
 .scores li {
   display: grid;
   gap: 10px;
 }
 
-.one { grid-template-columns: minmax(0, 1fr); }
 .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-
-.row {
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-}
-
-.row h3 {
-  margin-block-end: 4px;
-}
+.five { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
 
 .muted,
 .cardEnd {
@@ -115,11 +120,6 @@
   margin-block-start: auto;
 }
 
-/* Related solution cards end with the arrow alone, kept on the right */
-.cardEnd.arrowOnly {
-  justify-content: flex-end;
-}
-
 /* Prototype .studio: a dark band */
 .studio.studio {
   flex-direction: row;
@@ -149,17 +149,19 @@
 }
 
 .studio.studio > span {
-  font-size: 30px;
+  min-height: 42px;
+  padding-inline: 8px;
 }
 
-.timeline {
+.timeline.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   list-style: none;
-  padding-inline-start: 10px;
 }
 
-.step {
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
+.step h3 {
+  font-size: var(--fs-h4);
+  line-height: 1.2;
 }
 
 .siblings,
@@ -203,30 +205,20 @@
   box-decoration-break: clone;
 }
 
-@media (max-width: 1199px) {
-  .four,
-  .five {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 809px) {
-  .two,
-  .three,
-  .four,
-  .five {
+  /* On phones the root already supplies the header inset. */
+  .service,
+  .categoryBanner {
+    scroll-margin-block-start: var(--gutter);
+  }
+
+  .two {
     grid-template-columns: minmax(0, 1fr);
   }
-}
 
-.row h3 {
-  font-size: 18px;
-  font-weight: 500;
-}
-
-.row .arrow {
-  background: transparent;
-  font-size: 22px;
+  .timeline.timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .step .arrow {
@@ -234,11 +226,6 @@
   height: 36px;
   background: var(--color-dark);
   color: var(--color-on-dark);
-  font-weight: 500;
-}
-
-.step strong {
-  font-size: 19px;
   font-weight: 500;
 }
 
@@ -276,27 +263,397 @@
   letter-spacing: -0.03em;
 }
 
-.stack > h3 {
+.stack > h5 {
   font-size: 24px;
   line-height: 1.04;
   letter-spacing: -0.03em;
 }
 
-.deliverable {
-  min-block-size: 200px;
-}
-
-.deliverable h2 {
-  font-size: 24px;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-}
-
-.five h3,
-.five h2 {
+.five h5 {
   font-size: 17px;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-ink-muted);
+}
+
+/* Option D category layout. The rail is roughly a quarter of the page container. */
+.areaHero h1 {
+  max-inline-size: 9em;
+}
+
+.areaHero .crumbs {
+  margin-block-end: var(--gutter);
+}
+
+.areaHero [data-page-head] p a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.areaHero + .areaServices.areaServices {
+  padding-block-start: clamp(40px, 6vw, 88px);
+}
+
+.areaServiceContainer.areaServiceContainer {
+  gap: clamp(24px, 4vw, 42px);
+}
+
+.overview,
+.serviceLayout,
+.serviceHeader,
+.serviceBody,
+.serviceCopy,
+.resources {
+  display: grid;
+  min-inline-size: 0;
+  align-content: start;
+  gap: var(--gutter);
+}
+
+.overviewHeading h2 {
+  max-inline-size: none;
+}
+
+.serviceLayout {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.serviceIndex {
+  position: relative;
+  min-inline-size: 0;
+  padding: 8px;
+  border-radius: var(--radius-card);
+  background: var(--color-frame);
+  overflow-x: auto;
+}
+
+.serviceIndex ol {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.serviceIndex li {
+  flex: none;
+  max-inline-size: min(15rem, calc(100vi - 4 * var(--gutter)));
+}
+
+.serviceIndex a {
+  display: flex;
+  min-block-size: 44px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: var(--radius-row);
+  color: var(--color-ink);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.serviceIndex a[aria-current="location"] {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-control);
+}
+
+@media (hover: hover) {
+  .serviceIndex a:hover {
+    background: var(--color-surface);
+  }
+}
+
+.serviceNumber {
+  /* Keep the orange numerals readable on the white and grey surfaces. */
+  color: color-mix(in srgb, var(--color-accent) 60%, var(--color-ink));
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.service.service {
+  min-inline-size: 0;
+  gap: clamp(20px, 3vw, 28px);
+}
+
+.serviceHeader {
+  gap: 6px;
+  border-block-end: 1px solid var(--color-line);
+  padding-block-end: clamp(16px, 2.5vw, 28px);
+}
+
+.serviceCopy .actions > *,
+.categoryBanner > a,
+.five a {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+/* Package buttons: centred, not underlined by the disclosure's link style, at the bottom of their cards. */
+.five a {
+  justify-content: center;
+  margin-block-start: auto;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Wide enough for each package button label to stay on one line. */
+.five:has(a) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.deliverables {
+  padding: clamp(16px, 2.5vw, 28px);
+  border-radius: var(--radius-panel);
+  background: var(--color-bg);
+}
+
+.panelLabel {
+  color: var(--color-ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.activities {
+  margin-block-start: 8px;
+}
+
+.activities li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-block: 10px;
+  border-block-end: 1px solid var(--color-line);
+}
+
+.activities svg {
+  flex: none;
+  margin-block-start: 4px;
+  color: var(--color-accent);
+}
+
+.resourceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 10px;
+}
+
+.resourceGrid[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.resource.resource {
+  min-inline-size: 0;
+  padding: 10px;
+  background: var(--color-bg);
+  border-radius: var(--radius-panel);
+}
+
+.resourceLink {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  gap: 8px;
+  border-radius: var(--radius-row);
+}
+
+.resourceLink h5 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.resourceLink p {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.resourceLink:hover h5 {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.resourceTile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: 84px;
+  padding: 32px 8px 8px;
+  border-radius: var(--radius-row);
+}
+
+.resourceType {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline: 8px auto;
+  max-inline-size: calc(100% - 16px);
+  padding: 1px 8px;
+  border-radius: var(--radius-badge);
+  background: var(--color-surface);
+  font-size: 0.75rem;
+}
+
+.resourceGlyph {
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-h3);
+  line-height: 1;
+}
+
+/* Full card width, pinned to the bottom so the buttons in a row line up. */
+.resourceEnquiry.resourceEnquiry {
+  flex: none;
+  align-self: stretch;
+  min-block-size: 44px;
+  margin-block-start: auto;
+  padding-inline: 10px;
+  font-size: 0.875rem;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.categoryBanner.categoryBanner {
+  background: var(--color-dark);
+  color: var(--color-on-dark);
+  align-items: flex-start;
+}
+
+.categoryBanner p {
+  margin-block-start: 8px;
+}
+
+.categoryBanner .serviceNumber {
+  display: block;
+  margin-block-end: 6px;
+  color: var(--color-accent);
+}
+
+.otherServices {
+  align-items: center;
+  gap: var(--gutter);
+}
+
+.areaClosing {
+  border-block-start: 1px solid var(--color-line);
+  padding-block-start: 0;
+}
+
+.areaClosing header {
+  border-block-start: 0;
+}
+
+.areaHero .mobileVox {
+  display: none;
+}
+
+@media (max-width: 1199px) {
+  .serviceIndex {
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    scroll-padding-inline: 8px;
+    scroll-snap-type: inline proximity;
+  }
+
+  .serviceIndex li {
+    scroll-snap-align: center;
+  }
+
+  .serviceIndex a {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 809px) {
+  .areaHero .actions > * {
+    min-block-size: 44px;
+    max-inline-size: 100%;
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .areaHero .mobileVox {
+    display: inline-flex;
+  }
+
+  .serviceHeader,
+  .serviceBody {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (min-width: 810px) {
+  .overview:has(> p) {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .serviceBody {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 32px);
+    align-items: start;
+  }
+
+  .resourceGrid[data-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .categoryBanner.categoryBanner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1200px) {
+  .serviceLayout {
+    grid-template-columns: minmax(0, 0.31fr) minmax(0, 1fr);
+  }
+
+  .serviceIndex {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + var(--header-offset) + var(--gutter));
+    max-block-size: calc(100dvh - var(--header-height) - var(--header-offset) - 2 * var(--gutter));
+    overflow: auto;
+  }
+
+  .serviceIndex ol {
+    flex-direction: column;
+  }
+
+  .serviceIndex li {
+    max-inline-size: none;
+  }
+
+  .serviceIndex a {
+    min-block-size: 50px;
+  }
+
+  .resourceGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .resourceGrid[data-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 559px) {
+  .resourceGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 359px) {
+  .timeline.timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

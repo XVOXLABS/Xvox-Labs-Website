@@ -20,6 +20,7 @@ import AgentPopup from "../AgentPopup/AgentPopup";
 import styles from "./MissionBoard.module.css";
 import EnquiryButton from "@/components/ui/EnquiryButton/EnquiryButton";
 import { PURCHASE_ENABLED } from "@/lib/commerce";
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 
 const team = allAgents.filter((a) => a.id !== "vox");
 const agentById = Object.fromEntries(allAgents.map((a) => [a.id, a]));
@@ -271,7 +272,7 @@ function Board({ initialMission, labels }) {
               </div>
               <ul className={styles.links}>
                 {mission.solutions.map((slug) => (
-                  <li key={slug}><Link href={`/solutions/${slug}`}><span><small>{T.useCase}</small>{solutionBySlug[slug].pain}</span><span aria-hidden="true">→</span></Link></li>
+                  <li key={slug}><Link href={`/solutions/${slug}`}><span><small>{T.useCase}</small>{solutionBySlug[slug].pain}</span><Arrow /></Link></li>
                 ))}
               </ul>
             </div>

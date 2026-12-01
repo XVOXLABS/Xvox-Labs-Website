@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { VOX_HREF, openVox } from "@/lib/actions";
 import styles from "./MegaMenu.module.css";
+import ArrowLabel from "@/components/ui/Arrow/Arrow";
 
 // Desktop dropdown panel (Framer inspiration): full width, columns with hairlines,
 // title + description items, and a footer row. Content comes from lib/navigation.
@@ -11,7 +12,7 @@ export default function MegaMenu({ id, label, menu, open, onNavigate, onPointerE
     const inner = (
       <>
         {item.dot ? <span className={styles.dot} aria-hidden="true" /> : null}
-        <span>{item.label}</span>
+        <span><ArrowLabel>{item.label}</ArrowLabel></span>
       </>
     );
     if (item.href === VOX_HREF) {

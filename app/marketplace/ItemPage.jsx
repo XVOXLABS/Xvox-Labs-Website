@@ -16,6 +16,7 @@ import { ItemBuyButtons, TopicLink } from "./ItemActions";
 import styles from "./marketplace.module.css";
 import EnquiryButton from "@/components/ui/EnquiryButton/EnquiryButton";
 import { PURCHASE_ENABLED } from "@/lib/commerce";
+import ArrowLabel, { Arrow } from "@/components/ui/Arrow/Arrow";
 
 const solutionBySlug = new Map(solutions.map((solution) => [solution.slug, solution]));
 
@@ -39,7 +40,7 @@ export default function ItemPage({ entry }) {
     <>
       <Section>
         <div className={styles.crumbRow}>
-          <Link href={back.href} className={styles.back}>{back.text}</Link>
+          <Link href={back.href} className={styles.back}><ArrowLabel>{back.text}</ArrowLabel></Link>
           <span className={styles.chip}>{type.name}</span>
         </div>
         <div className={styles.itemPage}>
@@ -92,17 +93,17 @@ export default function ItemPage({ entry }) {
             <div className={styles.links}>
               {agent ? (
                 <Link href={`/how-it-works/agents/${agent.id}`}>
-                  <span><small>{T.agentLabel}</small>{agent.name} · {agent.role}</span><span aria-hidden="true">→</span>
+                  <span><small>{T.agentLabel}</small>{agent.name} · {agent.role}</span><Arrow />
                 </Link>
               ) : null}
               {item.solutions.map((slug) => (
                 <Link key={slug} href={`/solutions/${slug}`}>
-                  <span><small>{T.useCaseLabel}</small>{solutionBySlug.get(slug).pain}</span><span aria-hidden="true">→</span>
+                  <span><small>{T.useCaseLabel}</small>{solutionBySlug.get(slug).pain}</span><Arrow />
                 </Link>
               ))}
             </div>
           </div>
-          <div className={styles.installCta}>
+          <div className={styles.installCta} data-surface="dark">
             <div>
               <h2>{block(fits, "h4").text}</h2>
               <p>{fill(T.installBody, { name: item.name })}</p>

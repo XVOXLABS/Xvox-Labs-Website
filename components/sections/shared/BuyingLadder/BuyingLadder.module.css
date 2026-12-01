@@ -1,128 +1,107 @@
-/* Prototype .ladder: six steps; Framer tier cards (white top panel on the grey card, decision D6).
-   Columns (decision D3): 6 at 1200px and up, 3 from 621px to 1199px, 1 at 620px and below. */
-.wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
+/* "Ways to buy" cards (owner's designs, Dec 1, 2026): a grey frame with three columns from 1024px, two from
+   621px and one at 620px and below. */
 .ladder {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
   margin: 0;
-  padding: 0;
+  padding: 8px;
+  border-radius: var(--radius-frame);
+  background: var(--color-frame);
   list-style: none;
 }
 
 .step {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 8px;
-  border-radius: var(--radius-panel);
-  background: var(--color-frame);
+  min-width: 0;
+  padding: 28px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
 }
 
-/* Prototype .lstep.hi: the recommended step */
+/* The highlighted card is dark; its button follows the dark-panel button style (REF-17) */
 .hi {
-  background: #fff7f2;
-  box-shadow: inset 0 0 0 1.5px var(--color-accent);
+  background: var(--color-dark);
+  color: var(--color-on-dark);
 }
 
 .top {
   display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px 14px;
-  border-radius: calc(var(--radius-panel) - 6px);
-  background: var(--color-surface);
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
 }
 
-.ln {
-  font-size: 11px;
-  line-height: 1.3;
+.group {
+  font-size: 13px;
+  line-height: 20px;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-ink-muted);
 }
 
-.title {
-  font-size: 18px;
-  line-height: 1.25;
+.badge {
+  /* The accent darkened to stay readable as small text on white */
+  color: color-mix(in srgb, var(--color-accent) 78%, var(--color-ink));
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 500;
 }
 
-.text {
-  flex: 1;
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--color-ink-muted);
-}
-
-/* Prototype .lp: 22px price; the placeholder label stays at label size */
-.lp {
-  display: flex;
-  align-items: center;
-  min-height: 30px;
-  padding-top: 4px;
-  overflow-wrap: anywhere;
-}
-
-.lp span {
-  font-size: 22px;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-.lpLabel span {
-  font-size: 14px;
-  line-height: 1.35;
-  font-weight: 500;
+/* A price shown in the badge uses the badge's text size */
+.badge span {
+  font: inherit;
   letter-spacing: 0;
 }
 
-.base {
-  display: flex;
+.title {
+  margin-top: 14px;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
-/* Narrow six-column cards (about 177px at 1200px and up): tight button padding so every label stays on
-   one line (REF-7, REF-15) */
-.base > * {
-  gap: 4px;
-  padding-inline: 4px;
+.text {
+  margin-top: 12px;
+  margin-bottom: 28px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-ink-muted);
+}
+
+.hi .group,
+.hi .text {
+  color: color-mix(in srgb, var(--color-on-dark) 78%, var(--color-dark));
+}
+
+.step .cta {
+  align-self: flex-start;
+  max-width: 100%;
+  min-height: 44px;
+  margin-top: auto;
+  line-height: 1.25;
   white-space: normal;
   text-align: center;
 }
 
-/* Prototype .lnote */
-.note {
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--color-ink-muted);
-}
-
-.note b {
-  color: var(--color-ink);
-  font-weight: 500;
-}
-
-.note a {
-  color: var(--color-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-@media (max-width: 1199px) {
+@media (max-width: 1023px) {
   .ladder {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 620px) {
   .ladder {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 359px) {
+  .step {
+    padding: 22px 18px;
   }
 }

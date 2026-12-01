@@ -1,11 +1,10 @@
-import Button from "@/components/ui/Button/Button";
-import Frame from "@/components/ui/Frame/Frame";
+import { bookForm } from "@/app/company/bookForm";
+import ContactPanels from "@/components/sections/shared/ContactPanels/ContactPanels";
 import Section from "@/components/ui/Section/Section";
+import { companyPages } from "@/data/companyPages";
 import { leadForm } from "@/data/site";
-import { VOX_HREF } from "@/lib/actions";
 import { block, blocksByTag, display, homeSection } from "@/lib/content";
 import ContactForm from "./ContactForm";
-import styles from "./Contact.module.css";
 
 export default function Contact() {
   const section = homeSection(15);
@@ -20,35 +19,18 @@ export default function Contact() {
 
   return (
     <Section aria-labelledby="home-contact-title">
-      <Frame className={styles.layout}>
-        <header className={styles.intro}>
-          <span className={styles.eyebrow}>{block(section, "span.eyebrow").text}</span>
-          <h2 id="home-contact-title" className={styles.title}>
-            {block(section, "h2.big").text}
-          </h2>
-          <p className={styles.lead}>{block(section, "p.lead").text}</p>
-          <p className={styles.discovery}>
-            <strong>{block(section, "b").text}</strong>
-            <span>{block(section, "span").text}</span>
-          </p>
-          <Button href={VOX_HREF} variant="secondary" className={styles.ask}>
-            {block(section, "button.btn").text}
-          </Button>
-        </header>
-        <div className={styles.card}>
-          <h3 className={styles.cardTitle}>{block(section, "h3").text}</h3>
-          <ContactForm
-            labels={{ name, email, company, interest, budget, start, tools, message }}
-            interestDefault={interestOptions.find((option) => !option.group).text}
-            interestGroups={groups}
-            budgetOptions={options.filter((option) => option.field === "budget").map(({ text }) => text)}
-            startOptions={options.filter((option) => option.field === "start").map(({ text }) => text)}
-            toolsPlaceholder={block(section, "input[placeholder]").text}
-            submitLabel={block(section, "button.btn", 1).text}
-            note={display(block(section, "p"))}
-          />
-        </div>
-      </Frame>
+      <ContactPanels title={bookForm(companyPages.book).title} titleId="home-contact-title">
+        <ContactForm
+          labels={{ name, email, company, interest, budget, start, tools, message }}
+          interestDefault={interestOptions.find((option) => !option.group).text}
+          interestGroups={groups}
+          budgetOptions={options.filter((option) => option.field === "budget").map(({ text }) => text)}
+          startOptions={options.filter((option) => option.field === "start").map(({ text }) => text)}
+          toolsPlaceholder={block(section, "input[placeholder]").text}
+          submitLabel={block(section, "button.btn", 1).text}
+          note={display(block(section, "p"))}
+        />
+      </ContactPanels>
     </Section>
   );
 }

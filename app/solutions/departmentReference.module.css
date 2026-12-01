@@ -267,7 +267,7 @@
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   padding: 11px 14px;
   border-radius: var(--radius-button-sm);
   background: var(--color-surface);
@@ -320,13 +320,4 @@
 .buy li[data-state]:focus-within {
   transform: none;
   transition: none;
-}
-
-/* Six columns in the 1100px width are about 8px narrower than elsewhere: trim only the buttons' side space so
-   each label stays on one line */
-@media (min-width: 1200px) {
-  .buy li > div:last-child > * {
-    gap: 4px;
-    padding-inline: 2px;
-  }
 }

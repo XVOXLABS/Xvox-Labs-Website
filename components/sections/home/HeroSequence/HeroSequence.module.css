@@ -6,8 +6,9 @@
 }
 
 .stick {
-  --row-width: 98cqw;
-  --agent-width: min(470px, var(--row-width) / 4);
+  /* 98% of the stage, times ROW_SCALE (heroMotion.js) */
+  --row-width: 76.44cqw;
+  --agent-width: min(366.6px, var(--row-width) / 4);
   --header-space: calc(var(--header-height) + var(--header-offset));
   position: sticky;
   top: 0;
@@ -51,7 +52,7 @@
   z-index: 1;
   padding-inline: 16px;
   text-align: center;
-  transform: translateY(clamp(76px, 12vh, 130px));
+  transform: translateY(clamp(36px, 8vh, 128px));
   will-change: transform;
 }
 
@@ -71,7 +72,7 @@
   vertical-align: -0.06em;
   border-radius: 0.18em;
   background: var(--color-ink);
-  box-shadow: 0 0.1em 0.25em -0.08em rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0.05em 0.12em -0.05em rgba(0, 0, 0, 0.3);
   transform: rotate(-6deg);
   transition:
     transform 0.4s,
@@ -129,9 +130,11 @@
   width: min(92vw, 24ch);
   margin: 0;
   font-size: clamp(30px, 4.6vw, 58px);
+  font-weight: 400;
   line-height: 1.18;
   letter-spacing: -0.03em;
   text-align: center;
+  text-wrap: wrap;
   transform: translate(-50%, -50%) translateY(58vh);
   will-change: transform;
 }
@@ -245,7 +248,7 @@
     --agent-width: calc(var(--row-width) / 3.8);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(16px, 1fr) auto calc(18px + var(--agent-width) * var(--tallest-agent-ratio) * 0.8) minmax(0, 1fr);
+    grid-template-rows: minmax(16px, 4fr) auto calc(18px + var(--agent-width) * var(--tallest-agent-ratio) * 0.8) minmax(0, 6fr);
     padding-bottom: var(--header-space);
   }
 
@@ -274,7 +277,7 @@
     position: relative;
     height: auto;
     overflow: visible;
-    padding: clamp(76px, 12vh, 130px) 0 var(--section-pad-y);
+    padding: clamp(32px, 6vh, 64px) 0 var(--section-pad-y);
   }
 
   .hero {

@@ -35,8 +35,7 @@ div.grid {
   }
 }
 
-.arrow,
-.arrowDark {
+.arrow {
   position: absolute;
   right: 12px;
   bottom: 12px;
@@ -96,8 +95,7 @@ div.grid {
   border-radius: 22px;
 }
 
-.grid .arrow,
-.grid .arrowDark {
+.grid .arrow {
   right: 16px;
   bottom: 16px;
   width: 48px;

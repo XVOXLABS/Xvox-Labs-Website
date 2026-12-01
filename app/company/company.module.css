@@ -2,6 +2,11 @@
   padding-block-start: 0;
 }
 
+/* Contact page: the form frame starts just under the header, like other page heads */
+.book {
+  padding-block-start: clamp(24px, 4vw, 56px);
+}
+
 .following[id] {
   scroll-margin-block-start: calc(var(--header-height) + 2 * var(--header-offset));
 }
@@ -19,6 +24,13 @@
   min-height: 44px;
   white-space: normal;
   text-align: center;
+}
+
+/* Narrow phones: slightly less side padding keeps a pair of arrow buttons on one row. */
+@media (max-width: 340px) {
+  .actions.actions :is(a, button) {
+    padding-inline: 14px;
+  }
 }
 
 .closing.closing {

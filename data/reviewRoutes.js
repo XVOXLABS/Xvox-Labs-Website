@@ -1,7 +1,7 @@
 import { agents } from "./agents.js";
 import { departments } from "./departments.js";
 import { items } from "./marketplace.js";
-import { servicePillars, services as serviceRecords } from "./services.js";
+import { serviceHref, servicePillars, services as serviceRecords } from "./services.js";
 import { bundles, solutions as solutionRecords } from "./solutions.js";
 import { page as home } from "./pages/home.js";
 import { page as howItWorks } from "./pages/how-it-works.js";
@@ -91,7 +91,7 @@ export const reviewGroups = [
         return [
           detail(`#svc-${pillar.id}`, href, pillar.name, "/services", "service-pillar", servicePillarTemplate, servicePillarText, pillar),
           ...serviceRecords.filter((record) => record.pillar === pillar.id).map((record) => detail(
-            `#service-${record.id}`, `${href}/${record.id}`, record.title, href,
+            `#service-${record.id}`, serviceHref(record), record.title, href,
             "service", serviceTemplate, serviceText, record,
           )),
         ];
@@ -140,6 +140,7 @@ export const reviewGroups = [
 ];
 
 export const prototypeRoutes = reviewGroups.flatMap(({ entries }) => entries);
+export const serviceSectionAction = "Open service section";
 
 export const prototypeAliases = {
   "#agents": "#how",

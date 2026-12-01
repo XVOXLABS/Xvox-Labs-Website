@@ -33,7 +33,7 @@ export const page = {
         {
           "tag": "a.btn",
           "text": "Safe AI Review ↗",
-          "href": "/services/safe/safe-review",
+          "href": "/services/safe#safe-review",
           "prototypeHref": "#service-safe-review"
         }
       ]
@@ -148,7 +148,7 @@ export const page = {
         {
           "tag": "a.btn",
           "text": "Safe AI Review ↗",
-          "href": "/services/safe/safe-review",
+          "href": "/services/safe#safe-review",
           "prototypeHref": "#service-safe-review"
         },
         {

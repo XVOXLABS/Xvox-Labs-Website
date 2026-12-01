@@ -27,10 +27,21 @@ export const phase = (p) => clamp(p / 0.85) * 0.5;
 // HeroSequence.module.css must use the same values.
 export const PHONE_GAP_RATIO = 0.7;
 
+// The starting row is drawn a little smaller than the prototype's (owner, Dec 1, 2026): agent size and
+// spacing shrink together, so the row stays centred with the same overlap between neighbours.
+export const ROW_SCALE = 0.78;
+// Share of the spare height left above the heading on desktop and tablet (within limits), and above the
+// whole group on phones. The CSS fallbacks in HeroSequence.module.css use matching values.
+export const HERO_TOP_SHARE = 0.35;
+export const HERO_TOP_MIN = 36;
+export const HERO_TOP_MAX = 128;
+export const PHONE_TOP_SHARE = 0.4;
+
 // Agent size and spacing in the starting row (prototype S0 / gap), by stage width.
 export function agentRow(width) {
   const narrow = width < 600;
-  const size = narrow ? (width * 0.98) / (1 + 4 * PHONE_GAP_RATIO) : Math.min(470, (width * 0.98) / 4);
-  const gap = narrow ? size * PHONE_GAP_RATIO : (width * 0.98 - size) / 4;
+  const row = width * 0.98 * ROW_SCALE;
+  const size = narrow ? row / (1 + 4 * PHONE_GAP_RATIO) : Math.min(470 * ROW_SCALE, row / 4);
+  const gap = narrow ? size * PHONE_GAP_RATIO : (row - size) / 4;
   return { narrow, size, gap };
 }

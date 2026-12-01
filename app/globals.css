@@ -23,8 +23,6 @@
   --color-tag: rgba(255, 255, 255, 0.8);
   --color-control: #f0f0f0; /* inactive tab */
   --color-control-active: #111111; /* active tab */
-  /* Edge that keeps a button visible on a dark panel */
-  --edge-on-dark: inset 0 0 0 1px rgba(250, 250, 250, 0.22);
   /* The prototype's hairline */
   --color-line: #e7e7e7;
   --color-icon-button: #fcfcfd; /* light icon button (card arrow) */

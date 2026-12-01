@@ -25,6 +25,7 @@ import { BlueprintButton, DepartmentFilter, DepartmentWork, SolutionsBooking } f
 import styles from "./solutions.module.css";
 import EnquiryButton from "@/components/ui/EnquiryButton/EnquiryButton";
 import { PURCHASE_ENABLED } from "@/lib/commerce";
+import ArrowLabel, { Arrow } from "@/components/ui/Arrow/Arrow";
 
 function section(entry, index) {
   return entry.sections.find((part) => part.index === index).blocks;
@@ -78,7 +79,7 @@ function SolutionCard({ solution }) {
       <Category color={solution.category.color}>{solution.category.name}</Category>
       <h3>{solution.title}</h3>
       <p className={styles.muted}>{solution.description}</p>
-      <span className={styles.cardEnd} aria-hidden="true">→</span>
+      <span className={styles.cardEnd} aria-hidden="true"><Arrow /></span>
     </Card>
   );
 }
@@ -116,7 +117,7 @@ export function HubSections({ entry }) {
             <Card key={department.id} href={tiles[i].href} className={`${styles.tile} ${styles.departmentCard}`}>
               <span className={styles.tileImage}>
                 <Image src={department.image} alt="" fill sizes="(max-width: 809px) 100vw, (max-width: 1023px) 50vw, (max-width: 1199px) 33vw, 336px" />
-                <span className={styles.imageArrow} aria-hidden="true">↗</span>
+                <span className={styles.imageArrow} aria-hidden="true"><Arrow /></span>
               </span>
               <Category color={department.color}>{`0${i + 1} / ${department.name}`}</Category>
               <h3>{department.pain}</h3>
@@ -130,7 +131,7 @@ export function HubSections({ entry }) {
         <DepartmentFilter options={options} label={block(filter, "span.eyebrow").text} cards={cards} />
       </Section>
       <Section className={styles.following}>
-        <Card className={styles.callout}>
+        <Card className={styles.callout} data-surface="dark">
           <div>
             <h2>{block(custom, "h4").text}</h2>
             <p>{block(custom, "p").text}</p>
@@ -164,11 +165,7 @@ export function DepartmentSections({ entry }) {
   const work = section(entry, 2);
   const buy = section(entry, 3);
   const book = block(hero, "a.btn");
-  const note = block(buy, "p.note");
-  const noteLink = block(buy, "a");
   const draftUnit = block(buy, "small").text;
-  // As on the homepage and Pricing (decision A3), the sentence about prices "to set" stays hidden.
-  const noteSentences = note.text.slice(0, -noteLink.text.length).trim().split(/(?<=\.)\s+/).filter((text) => !text.includes("“to set”"));
   const closing = section(entry, 5);
   const closingBook = block(closing, "a.btn");
   const flows = solutions.slice(0, 4).map((solution) => ({
@@ -199,8 +196,7 @@ export function DepartmentSections({ entry }) {
       <DepartmentSection variant="buy">
         <DepartmentHead eyebrow={block(buy, "span.eyebrow").text} title={block(buy, "h2.big").text} />
         <div>
-          <BuyingLadder about={department.name} stepLabels={blocksByTag(buy, "span.ln").map(({ text }) => text)}
-            note={{ sentences: noteSentences, link: noteLink }} />
+          <BuyingLadder about={department.name} />
           <DraftPrices steps={ladder.filter(({ priceStatus }) => priceStatus === "to-set").map(({ title }) => ({
             name: title, unit: title === "Hire" ? draftUnit : null,
           }))} />
@@ -237,7 +233,7 @@ function Comparison({ blocks, solution }) {
         </div>
         <div className={styles.facts}>
           <Card><h3>{headings[3].text}</h3><ul className={styles.tools}>{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul></Card>
-          <Card><h3>{headings[4].text}</h3><p>{data.text.slice(0, -trust.text.length)}<Link href={trust.href}>{trust.text}</Link></p></Card>
+          <Card><h3>{headings[4].text}</h3><p>{data.text.slice(0, -trust.text.length)}<Link href={trust.href}><ArrowLabel>{trust.text}</ArrowLabel></Link></p></Card>
         </div>
         <Card tint={solution.category.tint} className={styles.proof}>
           <Category>{blocksByTag(blocks, "span.chip", { includeHidden: true })[0].text}</Category>
@@ -286,7 +282,7 @@ function BuyingPaths({ blocks, solution, blueprint }) {
         <Image src={vox.image} alt="" width={48} height={48} />
         <div>
           <b>{block(blocks, "b").text}</b>
-          <p>{note.text.slice(0, -link.text.length)}<Link href={link.href}>{link.text}</Link></p>
+          <p>{note.text.slice(0, -link.text.length)}<Link href={link.href}><ArrowLabel>{link.text}</ArrowLabel></Link></p>
         </div>
         <Button href={VOX_HREF}>{block(blocks, "button.btn", 1).text}</Button>
       </Card>

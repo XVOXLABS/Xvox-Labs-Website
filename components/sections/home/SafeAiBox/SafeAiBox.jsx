@@ -17,7 +17,7 @@ export default function SafeAiBox({ className }) {
   const [trust, review] = blocksByTag(s, "a.btn");
   return (
     <Section className={className}>
-      <Appear className={styles.box}>
+      <Appear className={styles.box} data-surface="dark">
         <div className={styles.copy}>
           <Category dot={false} className={styles.eyebrow}>
             {block(s, "span.eyebrow").text}

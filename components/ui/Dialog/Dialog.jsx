@@ -9,6 +9,8 @@ import styles from "./Dialog.module.css";
 // | "center" (centred modal, native <dialog> centring).
 export default function Dialog({ open, onClose, labelledBy, placement = "drawer", className = "", children }) {
   const ref = useRef(null);
+  // A press that starts inside (for example selecting text) and ends on the backdrop is not a backdrop click.
+  const pressedOutside = useRef(true);
 
   useEffect(() => {
     const dialog = ref.current;
@@ -24,8 +26,12 @@ export default function Dialog({ open, onClose, labelledBy, placement = "drawer"
       className={`${styles.dialog} ${styles[placement]} ${className}`.trim()}
       onClose={onClose}
       onCancel={onClose}
+      onPointerDown={(e) => {
+        pressedOutside.current = e.target === ref.current;
+      }}
       onClick={(e) => {
-        if (e.target === ref.current) onClose();
+        if (e.target === ref.current && pressedOutside.current) onClose();
+        pressedOutside.current = true;
       }}
     >
       {children}

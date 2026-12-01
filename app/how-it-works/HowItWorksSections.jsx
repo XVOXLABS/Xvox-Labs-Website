@@ -18,6 +18,7 @@ import { DepartmentWork } from "../solutions/SolutionsInteractions";
 import { AgentArt, AgentQuickViews, ModelSelector } from "./AgentInteractions";
 import styles from "./how-it-works.module.css";
 import SafeAiBox from "@/components/sections/home/SafeAiBox/SafeAiBox";
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 
 function Head({ blocks, title = "h2.big", lead = false, ...props }) {
   return <SectionHead eyebrow={block(blocks, "span.eyebrow").text} title={block(blocks, title).text}
@@ -49,7 +50,7 @@ function Team({ directory, banner }) {
               <h3>{record.name}</h3>
               <p>{record.result}</p>
               <AgentArt agent={record} className={styles.cardArt} />
-              <span className={styles.cardArrow} aria-hidden="true">→</span>
+              <span className={styles.cardArrow} aria-hidden="true"><Arrow /></span>
             </Card>
           ))}
           <Button href={VOX_HREF} className={styles.voxCard}>
@@ -59,7 +60,7 @@ function Team({ directory, banner }) {
               <span>{block(directory, "p").text}</span>
             </span>
             <AgentArt agent={vox} className={styles.cardArt} />
-            <span className={styles.cardArrow} aria-hidden="true">→</span>
+            <span className={styles.cardArrow} aria-hidden="true"><Arrow /></span>
           </Button>
         </Frame>
       </Section>

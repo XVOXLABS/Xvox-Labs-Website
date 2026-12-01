@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { VOX_HREF, isExternal, openVox } from "@/lib/actions";
 import styles from "./Button.module.css";
+import { Arrow, splitArrow } from "@/components/ui/Arrow/Arrow";
 
 // Buttons (Framer styles):
 //   primary   black, light text        secondary  grey, dark text
@@ -10,14 +11,14 @@ import styles from "./Button.module.css";
 // href: internal route -> <Link>; "#vox" -> opens the Vox chat; external -> new tab; none -> <button>.
 export default function Button({ href, variant = "primary", full = false, arrow = false, className = "", children, onClick, type = "button", ...rest }) {
   const classes = `${styles.button} ${styles[variant]} ${full ? styles.full : ""} ${className}`.trim();
+  // A trailing (or leading "back") arrow character in the label is shown as the shared icon.
+  const { text, direction } = splitArrow(children);
+  const icon = direction === "left" ? null : direction ?? (arrow ? "right" : null);
   const content = (
     <>
-      <span>{children}</span>
-      {arrow ? (
-        <span className={styles.arrow} aria-hidden="true">
-          →
-        </span>
-      ) : null}
+      {direction === "left" ? <Arrow direction="left" /> : null}
+      <span>{text}</span>
+      {icon ? <Arrow direction={icon} className={styles.arrow} /> : null}
     </>
   );
 

@@ -7,6 +7,7 @@ import {
   prototypeRoutes,
   reviewAnchor,
   reviewGroups,
+  serviceSectionAction,
 } from "@/data/reviewRoutes";
 import Frame from "@/components/ui/Frame/Frame";
 import Section from "@/components/ui/Section/Section";
@@ -61,13 +62,14 @@ function SourceBlocks({ blocks }) {
 function ReviewRecord({ entry }) {
   const parent = routesByHref.get(entry.parentHref);
   const ready = implemented.has(entry.href);
+  const destination = entry.hash.startsWith("#service-") ? serviceSectionAction : "Open page";
   return (
     <details id={reviewAnchor(entry.hash)} className={styles.record} data-prototype-destination>
       <summary>{entry.title} <code>{entry.hash}</code></summary>
       <div className={styles.recordBody}>
         {entry.record?.priceStatus === "placeholder" ? <p><span className={styles.label}>Sample</span></p> : null}
         <p>
-          {ready ? <Link href={entry.href}>Open page <code>{entry.href}</code></Link> : <>Planned page <code>{entry.href}</code></>}
+          {ready ? <Link href={entry.href}>{destination} <code>{entry.href}</code></Link> : <>Planned page <code>{entry.href}</code></>}
         </p>
         {parent ? <p>Parent page <a href={`#${reviewAnchor(parent.hash)}`}><code>{parent.href}</code></a></p> : null}
         <p>Source <code>{entry.source}</code></p>

@@ -119,4 +119,9 @@
   .grid > :first-child {
     grid-column: 1 / -1;
   }
+
+  /* Room for the longest link and its arrow on one line at 320px */
+  .grid {
+    column-gap: 20px;
+  }
 }

@@ -9,7 +9,7 @@ import { VOX_HREF } from "@/lib/actions";
 import { agentImageSize } from "@/lib/agentImages";
 import { block, blocksByTag, homeSection } from "@/lib/content";
 import AgentPopup from "../../shared/AgentPopup/AgentPopup";
-import { DONE_AT, SETTLE, SMOOTHING, START_ROTATION, agentRow, clamp, eio, eout, phase } from "./heroMotion";
+import { DONE_AT, HERO_TOP_MAX, HERO_TOP_MIN, HERO_TOP_SHARE, PHONE_TOP_SHARE, SETTLE, SMOOTHING, START_ROTATION, agentRow, clamp, eio, eout, phase } from "./heroMotion";
 import styles from "./HeroSequence.module.css";
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
@@ -86,7 +86,7 @@ export default function HeroSequence() {
       let wallY = 0;
       flyers.forEach((f, i) => {
         const fh = f.offsetHeight || size;
-        const mobTop = narrow ? Math.max(16, (Hv - mobVis - fh * 0.8 - 18) / 2) : 0;
+        const mobTop = narrow ? Math.max(16, (Hv - mobVis - fh * 0.8 - 18) * PHONE_TOP_SHARE) : 0;
         const x0 = W / 2 + (i - 2) * gap - size / 2;
         const y0 = narrow ? mobTop + mobVis + 18 : Hv - fh * 0.58;
         const s0 = i === 2 ? 1 + 0.09 * eout(clamp(q / 0.06)) : 1;
@@ -103,7 +103,9 @@ export default function HeroSequence() {
       const vt = h1m ? h1m.offsetTop : 0;
       const vb = ctm ? ctm.offsetTop + ctm.offsetHeight : hero.offsetHeight;
       const head = Hv - wallY * (narrow ? 0.62 : 0.58) + wallY * 0.06;
-      const top = narrow ? Math.max(16, (Hv - mobVis - wallY * 0.8 - 18) / 2) - vt : Math.max(20 - vt, ((head - (vb - vt)) / 2) * 0.7 - vt);
+      const top = narrow
+        ? Math.max(16, (Hv - mobVis - wallY * 0.8 - 18) * PHONE_TOP_SHARE) - vt
+        : Math.max(HERO_TOP_MIN, Math.min(HERO_TOP_MAX, (head - (vb - vt)) * HERO_TOP_SHARE)) - vt;
       // Use the same layout origin before and after hydration. Only the painted position moves.
       hero.style.transform = `translateY(${top - hero.offsetTop - lift}px)`;
       const lit = Math.round(clamp((q - 0.1) / 0.32) * words.length);
@@ -214,7 +216,7 @@ export default function HeroSequence() {
           </div>
         </div>
 
-        <p ref={sentRef} className={styles.sent}>
+        <h2 ref={sentRef} className={styles.sent}>
           {sentence.map((phrase, i) => (
             <Fragment key={phrase}>
               {i > 0 ? (
@@ -232,7 +234,7 @@ export default function HeroSequence() {
               ))}
             </Fragment>
           ))}
-        </p>
+        </h2>
 
         {team.map((agent, i) => {
           const [w, h] = agentImageSize[agent.id].still;

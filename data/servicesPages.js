@@ -4,17 +4,13 @@ import { servicePillars } from "./services.js";
 import { solutionInfo, solutionsBySlug } from "./solutionsPages.js";
 
 export const servicesHub = prototypeRoutes.find(({ hash }) => hash === "#services");
-export const serviceAreas = prototypeRoutes.filter(({ hash }) => hash.startsWith("#svc-"));
-export const serviceDetails = prototypeRoutes.filter(({ hash }) => hash.startsWith("#service-"));
+const serviceAreas = prototypeRoutes.filter(({ hash }) => hash.startsWith("#svc-"));
+const serviceSections = prototypeRoutes.filter(({ hash }) => hash.startsWith("#service-"));
 export const serviceAreaById = new Map(serviceAreas.map((entry) => [entry.record.id, entry]));
-const detailsByHref = new Map(serviceDetails.map((entry) => [entry.href, entry]));
-
-export function serviceDetail(area, id) {
-  return detailsByHref.get(`/services/${area}/${id}`);
-}
+const sectionsById = new Map(serviceSections.map((entry) => [entry.record.id, entry]));
 
 export function servicesForArea(area) {
-  return serviceAreaById.get(area).record.serviceIds.map((id) => serviceDetail(area, id));
+  return serviceAreaById.get(area).record.serviceIds.map((id) => sectionsById.get(id));
 }
 
 export function serviceRelated(entry) {
@@ -22,10 +18,10 @@ export function serviceRelated(entry) {
   return {
     solutions: solutions.map((slug) => solutionsBySlug.get(slug)).filter(Boolean).map(solutionInfo),
     items: items.filter((item) => item.solutions.some((slug) => solutions.includes(slug))).slice(0, 4),
-    services: servicesForArea(entry.record.pillar).filter(({ hash }) => hash !== entry.hash).slice(0, 4),
   };
 }
 
+// SERVICES-2 (Dec 1, 2026): labels and navigation copy for the owner-approved Option D layout.
 export const servicesText = {
   areaCard: "Service",
   explore: "Explore {name}",
@@ -34,17 +30,28 @@ export const servicesText = {
   bookPath: "Not sure yet",
   priceNote: "Fixed after a 30-minute call.",
   draftPriceTitle: "Set by the team before launch",
-  related: "Related solutions",
-  relatedTitle: "Pair it with automation.",
-  marketplace: "In the marketplace",
-  marketplaceTitle: "Ready-made pieces.",
   sampleCatalogue: "Sample catalogue",
-  moreIn: "More in {name}",
-  otherServices: "Other services.",
+  serviceIndex: "Services in {name}",
+  indexTitle: "Pick the help you need.",
+  automationIntro: "Four human-led services, plus packaged automation when you don’t need a custom build.",
+  deliverables: "What you get",
+  relatedMaterials: "Pair it with automation and ready-made pieces",
+  relatedSolutionLabel: "Solution",
+  otherServices: "Other services",
+  bookingBannerTitle: "Human-led projects with clear scope.",
+  reviewDetails: "Review checks, packages, sample report and FAQ",
   packagedAutomation: {
+    id: "packaged-automation",
     title: "Packaged automation",
+    heading: "Don’t need a custom build?",
     summary: "Ready solutions by department, staffed by agents.",
+    action: "Browse Solutions",
     href: "/solutions",
+  },
+  shortTitles: {
+    "custom-agents": "Custom agents",
+    orchestration: "AI orchestration",
+    training: "Team enablement",
   },
 };
 
@@ -54,6 +61,7 @@ export const servicesText = {
 // The review manifest keeps the original flat extraction as well.
 export const safeReview = {
   serviceName: "Safe AI Review",
+  bannerTitle: "Is your AI ready to ship?",
   selfCheckHref: "/safe-ai/self-check",
   initialPath: "Full Review",
   builders: ["Lovable", "Bolt", "Cursor", "n8n", "Custom GPTs", "Claude projects", "Your own code"],

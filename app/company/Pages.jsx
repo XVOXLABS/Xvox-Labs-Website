@@ -6,7 +6,6 @@ import Accordion from "@/components/ui/Accordion/Accordion";
 import Button from "@/components/ui/Button/Button";
 import Frame from "@/components/ui/Frame/Frame";
 import Section from "@/components/ui/Section/Section";
-import { leadForm } from "@/data/site";
 import { companyText as T, placeholderNote, sectionBlocks } from "@/data/companyPages";
 import { pricingDisplay } from "@/data/pricing";
 import { VOX_HREF } from "@/lib/actions";
@@ -14,8 +13,11 @@ import { PURCHASE_ENABLED } from "@/lib/commerce";
 import { block, blocksByTag, display, homeSection } from "@/lib/content";
 import ContactForm from "@/components/sections/home/Contact/ContactForm";
 import { WaitlistForm, TopicLink } from "./Interactions";
+import { bookForm } from "./bookForm";
+import ContactPanels from "@/components/sections/shared/ContactPanels/ContactPanels";
 import { Cell, Cells, Closing, Intro, PlaceholderNote } from "./Shared";
 import styles from "./company.module.css";
+import ArrowLabel, { Arrow } from "@/components/ui/Arrow/Arrow";
 
 const TINTS = ["p1", "p2", "p3", "p4"];
 
@@ -60,11 +62,9 @@ function CompareTable({ blocks }) {
 }
 
 export function PricingPage({ entry }) {
-  const [head, ladder, compare, review, market, faq, closing] = [0, 1, 2, 3, 4, 5, 6].map((i) => sectionBlocks(entry, i));
+  const [head, , compare, review, market, faq, closing] = [0, 1, 2, 3, 4, 5, 6].map((i) => sectionBlocks(entry, i));
   // Decision A3 (ladder footnote) applied to this page: sentences about prices "to set" stay hidden.
   const withoutToSet = (text) => text.split(/(?<=\.)\s+/).filter((t) => !t.includes("“to set”")).join(" ");
-  const link = blocksByTag(ladder, "a").find((b) => b.href === "/pricing");
-  const sentences = withoutToSet(block(ladder, "p.note").text.replace(link.text, "")).split(/(?<=\.)\s+/).map((t) => t.trim()).filter(Boolean);
   const [reviewPackages, selfCheck] = blocksByTag(review, "a.btn");
   return (
     <>
@@ -73,8 +73,7 @@ export function PricingPage({ entry }) {
         <Button href={block(head, "a.btn").href} variant="secondary">{block(head, "a.btn").text}</Button>
       </Intro>
       <Section id="hire" className={styles.following}>
-        <BuyingLadder about={T.pricingLadderAbout} stepLabels={blocksByTag(ladder, "span.ln").map((b) => b.text)}
-          note={{ sentences, link: { text: link.text, href: link.href } }} />
+        <BuyingLadder about={T.pricingLadderAbout} />
       </Section>
       <Section className={styles.following}>
         <SectionHead eyebrow={block(compare, "span.eyebrow").text} title={block(compare, "h2.big").text} />
@@ -109,50 +108,13 @@ export function PricingPage({ entry }) {
 
 // ---- /book ----------------------------------------------------------------------------------
 export function BookPage({ entry }) {
-  const head = sectionBlocks(entry, 0);
-  const body = sectionBlocks(entry, 1);
-  // Options belong to the label before them (Interested in, Budget, Start).
-  const byLabel = [];
-  for (const b of body) {
-    if (b.tag === "label") byLabel.push({ label: b.text, options: [] });
-    else if (b.tag === "option") byLabel.at(-1).options.push(b.text);
-  }
-  const [name, email, company, interest, budget, start, tools, message] = byLabel.map(({ label }) => label);
-  const home = homeSection(15);
-  const groupOf = new Map(home.filter((b) => b.field === "interest" && b.group).map((b) => [b.text, b.group]));
-  const interestOptions = byLabel[3].options;
-  const groups = Object.entries(leadForm.groups).map(([key, label]) => ({
-    label,
-    options: interestOptions.slice(1).filter((text) => (groupOf.get(text) ?? "other") === key),
-  }));
+  const { title, fields } = bookForm(entry);
   return (
-    <>
-      <Intro blocks={head} size="wide" />
-      <Section className={styles.following}>
-        <Frame className={styles.layout}>
-          <div className={styles.aside}>
-            <div className={styles.callout}>
-              <h2>{block(body, "h4").text}</h2>
-              <ul className={styles.steps}>{blocksByTag(body, "li").map((li) => <li key={li.text}>{li.text}</li>)}</ul>
-            </div>
-            <div><Button href={VOX_HREF} variant="secondary" className={styles.tall}>{block(body, "button.btn").text}</Button></div>
-          </div>
-          <div className={styles.card}>
-            <h2 className={styles.cardTitle}>{block(body, "h3").text}</h2>
-            <ContactForm
-              labels={{ name, email, company, interest, budget, start, tools, message }}
-              interestDefault={interestOptions[0]}
-              interestGroups={groups}
-              budgetOptions={byLabel[4].options}
-              startOptions={byLabel[5].options}
-              toolsPlaceholder={block(body, "input[placeholder]").text}
-              submitLabel={blocksByTag(body, "button.btn").at(-1).text}
-              note={display(block(home, "p"))}
-            />
-          </div>
-        </Frame>
-      </Section>
-    </>
+    <Section className={styles.book}>
+      <ContactPanels title={title} level={1}>
+        <ContactForm {...fields} />
+      </ContactPanels>
+    </Section>
   );
 }
 
@@ -217,7 +179,7 @@ export function AboutPage({ entry }) {
       <Section className={styles.following}>
         <Cells cols={3}>
           {links.map(({ title, text }, i) => (
-            <Cell key={title} as={Link} href={T.aboutLinks[i]}><h3>{title}</h3><p>{text}</p></Cell>
+            <Cell key={title} as={Link} href={T.aboutLinks[i]}><h3><ArrowLabel>{title}</ArrowLabel></h3><p>{text}</p></Cell>
           ))}
         </Cells>
       </Section>
@@ -231,7 +193,6 @@ export function BlogPage({ entry }) {
   const [head, list, closing] = [0, 1, 2].map((i) => sectionBlocks(entry, i));
   const chips = list.filter(({ tag }) => tag === "span.chip");
   const reads = blocksByTag(list, "span");
-  const arrows = blocksByTag(list, "b");
   return (
     <>
       <Intro blocks={head} size="wide" reveal={false} />
@@ -241,7 +202,7 @@ export function BlogPage({ entry }) {
             <Cell key={text} tint={TINTS[i]} as="article">
               <span className={styles.chip}>{chips[i].text}</span>
               <h3>{text}</h3>
-              <p className={styles.read}><span>{reads[i].text}</span><span aria-hidden="true">{arrows[i].text}</span></p>
+              <p className={styles.read}><span>{reads[i].text}</span><Arrow /></p>
             </Cell>
           ))}
         </Cells>

@@ -21,6 +21,7 @@ import { priceLabel } from "@/lib/pricing";
 import styles from "./AgentPopup.module.css";
 import EnquiryButton from "@/components/ui/EnquiryButton/EnquiryButton";
 import { PURCHASE_ENABLED } from "@/lib/commerce";
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 
 const solutionBySlug = Object.fromEntries(solutions.map((s) => [s.slug, s]));
 
@@ -115,7 +116,7 @@ function PopupBody({ agent, onClose, initialTab }) {
                   <small>{mission.name}</small>
                   {slot.job}
                 </span>
-                <span aria-hidden="true">→</span>
+                <Arrow />
               </Link>
             ))
           ) : (
@@ -136,7 +137,7 @@ function PopupBody({ agent, onClose, initialTab }) {
                 <small>{t.useCase}</small>
                 {solutionBySlug[slug].pain}
               </span>
-              <span aria-hidden="true">→</span>
+              <Arrow />
             </Link>
           ))}
           <Link href={`/marketplace?agent=${agent.id}`} onClick={onClose}>
@@ -144,7 +145,7 @@ function PopupBody({ agent, onClose, initialTab }) {
               <small>{t.marketplace}</small>
               {fill(t.marketplaceCount, { count: agentItems.length })}
             </span>
-            <span aria-hidden="true">→</span>
+            <Arrow />
           </Link>
         </div>
       ),

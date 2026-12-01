@@ -5,6 +5,9 @@ import Header from "@/components/layout/Header/Header";
 import Toast from "@/components/layout/Toast/Toast";
 import VoxChat from "@/components/layout/VoxChat/VoxChat";
 import "./globals.css";
+import ContactModal from "@/components/sections/shared/ContactModal/ContactModal";
+import { companyPages } from "@/data/companyPages";
+import { bookForm } from "./company/bookForm";
 import { PURCHASE_ENABLED } from "@/lib/commerce";
 
 // Inter: the primary font for the whole site (SIL Open Font License 1.1).
@@ -36,6 +39,7 @@ export default function RootLayout({ children }) {
         <Footer />
         {PURCHASE_ENABLED ? <CartDrawer /> : null}
         <VoxChat />
+        <ContactModal {...bookForm(companyPages.book)} />
         <Toast />
       </body>
     </html>

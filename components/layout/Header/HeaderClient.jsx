@@ -100,9 +100,9 @@ export default function HeaderClient({ nav, menus, mobile }) {
   };
 
   return (
-    <header ref={headerRef} className={styles.header} data-mobile-open={mobileOpen ? "true" : "false"}>
+    <header ref={headerRef} data-site-header="" className={styles.header} data-mobile-open={mobileOpen ? "true" : "false"}>
       <div className={styles.bar}>
-        <Logo image priority />
+        <Logo image priority onNavigate={closeAll} />
 
         <nav className={styles.desktopNav} aria-label="Main">
           <ul role="list" className={styles.pill}>

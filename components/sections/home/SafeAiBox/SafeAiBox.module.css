@@ -58,16 +58,18 @@
   margin-top: 24px;
 }
 
-/* Prototype .btn.go (accent) and .box .btn.ghost (#222), at the standard button size */
+/* The accent variant at the standard button size */
 .actions .go {
   min-height: 39px;
   padding: 12px 18px;
   border-radius: var(--radius-button);
 }
 
-/* Both buttons sit on the dark panel */
-.actions a {
-  box-shadow: var(--edge-on-dark);
+/* Narrow two-column panel: slightly less side padding keeps both buttons on one row. */
+@media (min-width: 810px) and (max-width: 899px) {
+  .actions.actions a {
+    padding-inline: 14px;
+  }
 }
 
 /* Prototype .sagefig + .sagecard */

@@ -1,5 +1,6 @@
 "use client";
 
+import { MessageSquarePlus } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
@@ -9,19 +10,19 @@ import { solutions } from "@/data/solutions";
 import { flow, greeting, keymap, questions } from "@/data/vox";
 import Dialog from "@/components/ui/Dialog/Dialog";
 import useReducedMotion from "@/hooks/useReducedMotion";
-import { OPEN_VOX_EVENT } from "@/lib/actions";
+import { OPEN_VOX_EVENT, openContact } from "@/lib/actions";
 import { focusIsLost, restoreFocusIfLost } from "@/lib/focus";
-import { Confirm, DetailsForm, QuickReplies, Report, Slots } from "./VoxParts";
+import { QuickReplies, Report } from "./VoxParts";
 import styles from "./VoxChat.module.css";
 
 const t = (match) => voxChat.find((b) => b.text === match)?.text;
-const STAGES = ["Chat", "Plan", "Details", "Time"].map(t);
+const STAGES = ["Chat", "Plan"].map(t);
 const KEYS = keymap.map((k) => [new RegExp(k.pattern, k.flags), k.solution]);
 const bySlug = Object.fromEntries(solutions.map((s) => [s.slug, s]));
 // Prototype render(): the chat is closed on a route change at 560px and below; on wider screens it stays open.
 const NARROW = "(max-width: 560px)";
 
-const fresh = () => ({ phase: "chat", mode: "ai", step: 0, answers: {}, transcript: [], who: null, slot: null });
+const fresh = () => ({ phase: "chat", mode: "ai", step: 0, answers: {}, transcript: [] });
 
 // Prototype localReport: match everything the visitor said against the keymap, up to three solutions.
 function localReport(transcript) {
@@ -41,9 +42,9 @@ function localReport(transcript) {
 }
 
 // Vox assistant: floating "Ask Vox" launcher (with the one-time scroll nudge) and the guided
-// conversation from the prototype: Chat (5 questions) → Plan (report) → Details (form) → Time (slots).
+// conversation from the prototype: Chat (5 questions) → Plan (report). Booking opens the contact popup.
 // AI replies are Phase 8: as in the prototype without AI, the first answer switches Vox to guided questions.
-// Frontend only: nothing is sent or stored, and the confirmation says so.
+// Frontend only: nothing in the chat is sent or stored.
 export default function VoxChat() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -58,7 +59,8 @@ export default function VoxChat() {
   const [nudge, setNudge] = useState(false);
   const [nudged, setNudged] = useState(false);
   const [footerInView, setFooterInView] = useState(false);
-  const [agentOverlap, setAgentOverlap] = useState(false);
+  const [launcherOverlap, setLauncherOverlap] = useState(false);
+  const serviceCategory = pathname.startsWith("/services/");
   const [msgs, setMsgs] = useState([]);
   const [stage, setStage] = useState(0);
   const [guided, setGuided] = useState(false);
@@ -122,7 +124,7 @@ export default function VoxChat() {
     const id = push({ kind: "typing", text: flow.building });
     later(() => {
       drop(id);
-      push({ kind: "report", report: localReport(c.transcript), booked: false });
+      push({ kind: "report", report: localReport(c.transcript) });
     }, flow.delays.report);
   };
 
@@ -150,37 +152,6 @@ export default function VoxChat() {
     else switchToScript();
   };
 
-  const showDetails = (reportId) => {
-    patch(reportId, { booked: true });
-    chat.current.phase = "details";
-    setStage(2);
-    push({ kind: "vox", text: flow.details.prompt });
-    push({ kind: "details", who: null });
-  };
-
-  const showSlots = (formId, who) => {
-    chat.current.who = who;
-    patch(formId, { who });
-    chat.current.phase = "slots";
-    setStage(3);
-    push({ kind: "vox", text: flow.slots.prompt });
-    push({ kind: "slots", picked: null, done: false });
-  };
-
-  const pickSlot = (slotsId, label) => {
-    const c = chat.current;
-    if (c.slot) return;
-    c.slot = label;
-    patch(slotsId, { picked: label });
-    later(() => {
-      patch(slotsId, { done: true });
-      c.phase = "done";
-      push({ kind: "done", who: c.who, slot: c.slot });
-      setInputOn(false);
-      setPlaceholder("");
-    }, flow.delays.slot);
-  };
-
   const reset = () => {
     timers.current.forEach((id) => window.clearTimeout(id));
     timers.current.length = 0;
@@ -189,6 +160,12 @@ export default function VoxChat() {
     setDraft("");
     if (inputRef.current) inputRef.current.style.height = "";
     startChat();
+  };
+
+  // Header button: a fresh conversation, ready for the first answer.
+  const newConversation = () => {
+    reset();
+    window.setTimeout(() => inputRef.current?.focus(), 0);
   };
 
   const openChat = (fromLauncher = false) => {
@@ -202,6 +179,12 @@ export default function VoxChat() {
     }, 300);
   };
   const close = () => setOpen(false);
+  // "Book a discovery call" leaves the chat and opens the site's contact popup.
+  const bookCall = () => {
+    toLauncher.current = true;
+    close();
+    window.setTimeout(openContact, 0);
+  };
   // A link inside the chat closes it and may leave the page, so focus goes to the launcher, which stays.
   const closeForLink = () => {
     toLauncher.current = true;
@@ -255,14 +238,17 @@ export default function VoxChat() {
 
   useEffect(() => {
     const launcher = launcherRef.current;
-    if (pathname !== "/" || !launcher) return undefined;
+    if ((pathname !== "/" && !serviceCategory) || !launcher) return undefined;
     const phones = window.matchMedia("(max-width: 809px)");
-    const targets = document.querySelectorAll("main [data-agent-target]");
     let observer;
 
     const observeCorner = () => {
       observer?.disconnect();
-      if (!phones.matches || !targets.length) return;
+      if (serviceCategory ? phones.matches : !phones.matches) return;
+      const targets = document.querySelectorAll(serviceCategory
+        ? ":is(main, footer) :is(h1,h2,h3,h4,h5,p,a,button,li,summary)"
+        : "main [data-agent-target]");
+      if (!targets.length) return;
       // Observe only the launcher's fixed footprint. Its size stays readable while hidden.
       const { right, bottom } = getComputedStyle(launcher);
       const insetRight = parseFloat(right);
@@ -276,7 +262,7 @@ export default function VoxChat() {
           if (isIntersecting) covered.add(target);
           else covered.delete(target);
         }
-        setAgentOverlap(covered.size > 0);
+        setLauncherOverlap(covered.size > 0);
       }, { rootMargin });
       targets.forEach((target) => observer.observe(target));
     };
@@ -287,11 +273,12 @@ export default function VoxChat() {
       observer?.disconnect();
       window.removeEventListener("resize", observeCorner);
     };
-  }, [open, pathname]);
+  }, [open, pathname, serviceCategory]);
 
   // Prototype: show the nudge once, after scrolling past 900px, if the chat was never opened.
+  // The automatic bubble is wider than the Services launcher and would cover its content.
   useEffect(() => {
-    if (nudged) return undefined;
+    if (nudged || serviceCategory) return undefined;
     const onScroll = () => {
       if (window.scrollY > askVox.nudgeAfterScrollY) {
         setNudged(true);
@@ -300,7 +287,7 @@ export default function VoxChat() {
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [nudged]);
+  }, [nudged, serviceCategory]);
 
   useEffect(() => {
     if (!nudge) return undefined;
@@ -347,13 +334,7 @@ export default function VoxChat() {
           />
         );
       case "report":
-        return <Report report={m.report} booked={m.booked} onBook={() => showDetails(m.id)} onNavigate={closeForLink} />;
-      case "details":
-        return <DetailsForm who={m.who} onDone={(who) => showSlots(m.id, who)} />;
-      case "slots":
-        return <Slots picked={m.picked} done={m.done} onPick={(label) => pickSlot(m.id, label)} />;
-      case "done":
-        return <Confirm who={m.who} slot={m.slot} onClose={close} onNavigate={closeForLink} />;
+        return <Report report={m.report} onBook={bookCall} onNavigate={closeForLink} />;
       default:
         return <p className={styles.message}>{m.text}</p>;
     }
@@ -368,12 +349,13 @@ export default function VoxChat() {
           className={styles.fab}
           onClick={() => openChat(true)}
           data-footer={footerInView ? "in" : "out"}
-          data-agent-overlap={pathname === "/" && agentOverlap ? "true" : undefined}
+          data-agent-overlap={pathname === "/" && launcherOverlap ? "true" : undefined}
+          data-service-overlap={serviceCategory && launcherOverlap ? "true" : undefined}
         >
           <Image src={vox.image} alt="" width={38} height={38} className={styles.face} />
           <span className={styles.label}>{askVox.label}</span>
           <span className={styles.dot} aria-hidden="true" />
-          {nudge ? <span className={styles.nudge} aria-hidden="true">{askVox.nudge}</span> : null}
+          {nudge && !serviceCategory ? <span className={styles.nudge} aria-hidden="true">{askVox.nudge}</span> : null}
         </button>
       ) : null}
 
@@ -386,8 +368,8 @@ export default function VoxChat() {
               <span className={styles.dot} aria-hidden="true" /> {guided ? flow.guidedLabel : flow.aiLabel}
             </small>
           </div>
-          <button type="button" className={styles.icon} aria-label="Start over" title="Start over" onClick={reset}>
-            {t("↺")}
+          <button type="button" className={styles.icon} aria-label="New conversation" title="New conversation" onClick={newConversation}>
+            <MessageSquarePlus size={16} strokeWidth={2} aria-hidden="true" focusable="false" />
           </button>
           <button type="button" className={styles.icon} aria-label="Close assistant" onClick={close}>
             {t("✕")}

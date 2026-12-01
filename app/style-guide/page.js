@@ -20,6 +20,7 @@ import Marquee from "@/components/motion/Marquee/Marquee";
 import StyleGuideTabs from "./StyleGuideTabs";
 import styles from "./page.module.css";
 import { PURCHASE_ENABLED } from "@/lib/commerce";
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 
 // Internal review page for the Phase 3 design system. Not for the public site:
 // excluded from search engines and to be removed (or kept blocked) before launch.
@@ -119,7 +120,7 @@ export default function StyleGuidePage() {
           </Button>
           <Button variant="accent">Send</Button>
           <IconButton tone="dark">+</IconButton>
-          <IconButton tone="light">→</IconButton>
+          <IconButton tone="light"><Arrow /></IconButton>
         </div>
         <div className={styles.row}>
           {scout.traits.map((t) => (

@@ -1,0 +1,27 @@
+/* Always drawn at 16px. The negative block margin keeps buttons and rows at their earlier height. */
+.arrow {
+  display: inline-block;
+  flex: none;
+  max-width: none;
+  margin-block: -2px;
+  vertical-align: middle;
+}
+
+/* Inside running text: 8px from the word, centred on the line without changing its height. */
+.keep {
+  white-space: nowrap;
+}
+
+.keep .arrow {
+  position: relative;
+  inset-block-start: -0.08em;
+  margin-block: -3px;
+}
+
+.keep .after {
+  margin-inline-start: 8px;
+}
+
+.keep .before {
+  margin-inline-end: 8px;
+}

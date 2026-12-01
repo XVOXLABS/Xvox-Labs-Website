@@ -1,0 +1,66 @@
+/* "Ways to buy" heading and width (owner's designs, Dec 1, 2026): a 1148px column with 24px sides, the label
+   beside the heading on desktop and above it below 1024px. */
+.container.container {
+  max-width: calc(1148px + 48px);
+  gap: 56px;
+  padding-inline: 24px;
+}
+
+.head.head {
+  grid-template-columns: 256px minmax(0, 1fr);
+}
+
+.head > div:first-child > span {
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.head h2 {
+  font-size: 64px;
+  line-height: 1.05;
+}
+
+/* Two lines beside the label, as designed */
+@media (min-width: 1024px) {
+  .head h2 {
+    max-width: 10em;
+  }
+}
+
+.head p {
+  max-width: 560px;
+  font-size: 18px;
+  line-height: 27px;
+}
+
+@media (max-width: 1199px) {
+  .head h2 {
+    font-size: 52px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .container.container {
+    gap: 48px;
+  }
+
+  .head.head {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 22px;
+  }
+
+  .head h2 {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 620px) {
+  .container.container {
+    gap: 40px;
+  }
+
+  .head h2 {
+    font-size: clamp(28px, 9vw, 35px);
+  }
+}

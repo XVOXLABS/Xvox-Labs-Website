@@ -4,11 +4,47 @@
 
 `AGENTS.md` (imported above) holds the rules and workflow every agent must follow. This file holds what the project is, what is done, what is approved and what comes next. Detailed design tables, the section mapping, the URL map and the roadmap live in [`BUILD_PLAN.md`](BUILD_PLAN.md); this file links to them instead of copying them.
 
-Last verified against the code and Git: **Nov 27, 2026**, on `phase-4-homepage`: REF-14 (`80edb77`) and REF-15 (`f643717`) committed locally, not pushed (current status below, §12, §13). Other sections reflect the date stated in them.
+**Read "Release (Dec 1, 2026)" first; it supersedes earlier status notes.** Last verified against the code and Git on **Dec 1, 2026** on `phase-4-homepage`. The Services restructure and Option D category redesign are in the working tree (SERVICES-1 and SERVICES-2 below). REF-14 (`80edb77`) and REF-15 (`f643717`) remain local commits. Other sections reflect the date stated in them.
+
+## Release (Dec 1, 2026)
+
+The owner explicitly authorised committing all completed work, pushing `phase-4-homepage`, merging it into `main` (history preserved, no force push) and the Production deployment, for team review. Git and the Vercel dashboard are authoritative for the release commit and deployment result. This section supersedes the later "uncommitted", "not pushed" and "Production contact sending is disabled" notes.
+
+**Included:** SERVICES-1 and SERVICES-2 (below), REF-14 and REF-15, the Services button alignment fix, and:
+
+- **REF-16, arrows:** one shared `components/ui/Arrow` (lucide `ArrowRight`/`Left`/`Down`, 16px, stroke 2, 8px spacing) in buttons, links and cards. `lucide-react` 1.74.0 added. Kept: play, restart and exchange symbols, chevrons, the homepage week list markers and arrows inside running text.
+- **REF-17, buttons on dark panels:** white with black text, orange on hover and press (`data-surface="dark"`).
+- **Homepage:** hero text lower and mascot row at 78% of the prototype size (`ROW_SCALE`); lighter hero tile shadow; team sentence "Your AI team: researches, writes content, handles SEO, follows up, and checks it all before you approve."; closing section shows only "Get your AI plan"; the logo scrolls to the top on the homepage; white card arrows.
+- **Ways to buy (owner's designs):** six cards in three, two or one columns on the homepage, Pricing and department pages, with groups, badges and new button texts; no level bars; no footnote.
+- **Navbar:** Pricing removed from the header and mobile menu (page, route and footer link kept).
+- **Contact design:** the same two-panel design on the homepage, `/book` and a site-wide popup. Navbar "Book a call" goes to `/book`; other contact links open the popup. The popup has no Subject field (the topic or title is sent as the subject). The `/book` "What happens on the call" list and old headings were replaced by the design.
+- **Ask Vox:** "New conversation" button; "Book a discovery call" opens the contact popup, replacing the in-chat details form and time slots (the progress bar shows Chat and Plan).
+
+**Release checks (final build):** lint, the 107-page build and `git diff --check` pass. Smoke test of 105 routes at 390 and 1440 px plus popup, navbar and Ask Vox checks: 230/234, the four being `/checkout` and `/privacy` falling under the test's text-length threshold; no console errors. Final hero check 65/65 at 13 sizes. Run during the day on earlier builds of the same work: contact design 215/215, Ways to buy 786/786, navbar 46/46, contact links 858 to 959 clicked with no application failure.
+
+**Not completed (deferred by the owner for after the release):** the dark-button state suite, the all-page arrow sweep, the simulated-provider contact suite on the final form, the older feature suites and a full accessibility scan. A homepage suite reported 168/187: its sentence comparison and its "mascots must not overlap" rule do not suit the restored prototype layout.
+
+**Open before relying on the live site:**
+
+- **Production contact sending is ON** (`GET /api/contact` returned `{"enabled":true}` on Dec 1). Recipient, Resend domain verification and delivery are unverified and the privacy notice is a placeholder. The release did not change any environment or Resend setting. Confirm that `CONTACT_FORM_TO` and `CONTACT_FORM_FROM` are not set in Vercel.
+- `PuzzleStage.jsx` can log "Cannot read properties of null" after leaving the homepage (present before this release).
+- Three descriptions in `data/services.js` show "?" instead of an apostrophe.
+- The popup and page fields use the design's light borders, below the earlier 3:1 field-edge contrast.
+- `npm audit` reported a critical advisory (`cross-spawn`); not investigated.
+
+## Current status (Dec 1, 2026)
+
+**SERVICES-1.** The All Services overview and four category pages are implemented locally. The 21 individual service routes are now sections with permanent redirects from their old URLs. The mega menu, mobile category links, overview cards, site-wide CTAs and review index point to the current destinations. Related solutions, marketplace items and the Safe AI Review checks, packages, sample report and FAQ remain available within their service sections.
+
+The scope is Phase 2.2 Services, implemented on the existing `phase-4-homepage` branch. The working tree already contained local arrow and dependency changes when this work began. See §8 for the full service mapping and §11 for verification.
+
+**SERVICES-2.** All four category pages use the owner’s Option D layout. The sticky desktop index becomes a horizontal selector below 1200 px. Numbered service cards retain the existing service copy, deliverables and CTAs. Compact related cards retain their destination and enquiry context. The workflow, category links and closing CTA use the shared design system. See §8 and §11.
+
+**Services button alignment (Dec 1, 2026, requested; uncommitted).** `app/services/services.module.css` only: related-card “Contact Our Team” buttons fill the card width and sit at the bottom; Safe AI Review package buttons are centred, not underlined, bottom-aligned, and their cards are at least 12rem wide so labels do not wrap in the checked layouts. Checked on the development server at 320, 390, 810, 1024, 1200, 1440 and 1920 px on all five Services pages: every related and package button passed width and bottom alignment, no horizontal overflow or console errors. Lint and `git diff --check` pass; the production build was not rerun. Open: three descriptions in `data/services.js` show “?” in place of an apostrophe (agency’s, team’s twice). The button icon consistency task remains in progress.
 
 ## Current status (Nov 27, 2026)
 
-Read this first. Where an older note in this file says work is “uncommitted” or “not pushed”, this section is current.
+This is the full-site baseline before SERVICES-1. It supersedes earlier status notes for the work it covers.
 
 **Git.** Committed on the local `phase-4-homepage` on top of `c0f4a64`, each approved by the owner on Nov 27 and **not pushed or deployed**:
 
@@ -116,7 +152,7 @@ app/            layout.js (Inter, header/footer shell, metadata), page.js (homep
                 api/contact/ (contact form endpoint),
                 style-guide/ (noindex component gallery), review/ (prototype source index),
                 solutions/ (hub, five departments and 23 details),
-                services/ (hub, four areas and 21 details),
+                services/ (overview, four category pages and 21 anchored service sections),
                 how-it-works/ (hub and six agent profiles),
                 marketplace/ (hub with filters, sort and search, and 44 item pages),
                 pricing/ book/ trust/ about/ careers/ blog/ results/ privacy/ studio/ talent/ inbox/ notfound/
@@ -402,6 +438,25 @@ Checks (build `gD122XgqjDkrNgnbIjpiY` unless noted): lint, 128-page build and `g
 
 ## 8. Approved decisions (do not change without approval)
 
+### SERVICES-1 — Services reorganisation (Dec 1, 2026)
+
+The All Services entry opens `/services`. Category pages keep their existing URLs. The service section ID is the existing service slug, so `/services/{area}#{service-id}` is the canonical service link. `next.config.mjs` generates a 308 redirect from each known `/services/{area}/{service-id}` URL. Unknown category or service combinations return 404. The desktop Services mega menu links directly to the sections. The mobile menu retains its overview and category links, and every category page has service shortcuts. The Safe AI self-check stays at `/safe-ai/self-check`.
+
+| Category | Exact service title and section anchor |
+| --- | --- |
+| Design & Product · `/services/design` | AI-driven UX research `#ux-research` · UX, performance and accessibility audit `#ux-audit` · Product and UX design `#product-design` · UI and visual design `#ui-design` · Website design and build `#web` · Design systems and DesignOps `#design-system` · Nano tools and MVPs `#nano-tools` · White-label support for agencies `#white-label` |
+| AI Automation · `/services/ai` | Custom agents and workflows `#custom-agents` · AI workspace setup `#ai-setup` · Multi-tool AI orchestration `#orchestration` · Team enablement and training `#training` |
+| Brand & Marketing · `/services/brand` | SEO and AEO `#seo-aeo` · Brand identity `#brand-identity` · Brand assets and guidelines `#brand-assets` · Launch asset kits `#launch-kit` · Social media creatives `#social-creatives` · Content systems `#content-systems` |
+| Safe AI · `/services/safe` | Safe AI Review `#safe-review` · AI usage policy and guardrails `#ai-policy` · Release-by-release reviews `#release-reviews` |
+
+Keep the exact titles, two concise sentences grounded in existing capability, and the three existing deliverables for each service in `data/services.js`. Preserve relevant existing CTAs and booking context. SERVICES-1 placed related cards and the Safe AI Review details in disclosures. See SERVICES-2 for the current category layout. The approved claims and purchasing rules still apply. The anchored sections supersede the prototype’s standalone service details and the older Phase 2.2 route table.
+
+### SERVICES-2 — Option D category design (Dec 1, 2026)
+
+The owner’s Option D desktop screenshot is the visual reference for the four existing category pages. Use a sticky numbered service rail from 1200 px and a horizontal selector below that width. The selector highlights the section in view. A jump preserves the URL fragment, places the section below the sticky header and moves keyboard focus to it. Clicks scroll smoothly with motion enabled. Phones stack service copy and deliverables.
+
+Use the existing titles, summaries, descriptions, deliverables and CTAs. Show existing related resources as compact cards, with product enquiries preserving their booking topics. Keep the Safe AI Review details expandable. The dedicated dark banner points to Solutions in AI Automation, the free self-check in Safe AI, and booking in Design & Product and Brand & Marketing. AI Automation’s banner has the additional `#packaged-automation` anchor. This design supersedes the previous category layout and the earlier related-card disclosures. The existing routes, service anchors, approved claims rules, shared navbar and controls, purchase rules and heading-marker decisions still apply.
+
 **Phase 2 (Nov 21):** prices: only $1,500 (blueprints) and Free (AI plan) published; everything else "Contact Us to Discuss Pricing" (originals kept in `data/` `priceStatus` and the inventory) · placeholder blocks hidden (`hidden: true`), incl. homepage proof section and footer note · Studio links stay on internal `/studio` (external URL pending) · no legal placeholder text (Terms, Cookies, Marketplace Terms pending) · flat solution URLs · URL map approved.
 
 **Team-review pricing.** Original prototype sample prices and draft pricing notes are approved review content. Preserve their original values and identify them as sample or draft where they appear in review. The published pricing rule above still applies, including “Contact Us to Discuss Pricing” for Services and Solutions. The five optional visitor Budget ranges remain as approved in K5.
@@ -504,7 +559,7 @@ Checks (build `gD122XgqjDkrNgnbIjpiY` unless noted): lint, 128-page build and `g
 - **Final QA list (three deferred accessibility findings, shared components from earlier steps, deferred by the owner, Nov 24, 2026):** (1) the Team-at-Work flag checkbox is 18 px, below the 24 px WCAG 2.2 target size (`components/sections/shared/Orchestration`); (2) the Team-at-Work run log is a scrollable region with no focusable content, so it is not keyboard-focusable (axe `scrollable-region-focusable`, same component); (3) the + toggle on `ItemCard` is 34 px (homepage Marketplace preview and Marketplace pages). Also noted: the ladder footnote link "See pricing →" (17 px) and the two Safe AI box buttons (39 px). Do not fix these while building feature phases.
 - The logo file is about 480 KB for a 144 px slot. A smaller export would load faster; it needs an owner-supplied or owner-approved file.
 - `metadataBase` uses Vercel's `VERCEL_URL` when available, with a localhost fallback. The app still requests no indexing for review. The production domain is pending (B12).
-- Existing App Router pages are `/`, `/style-guide`, `/review`, the 29 Solutions routes, the 26 Services routes and the seven Agent routes, the Marketplace hub with its 44 item routes, the 12 Phase 2.5 company pages, and the Phase 3 routes `/build`, `/checkout` and `/safe-ai/self-check`. Outside the review index, links to unbuilt Phase 5 routes still return 404 (accepted, A5). Agent handoffs to `/build`, `/book`, `/marketplace`, product pages, `/pricing`, `/trust` and `/checkout` retain their planned URLs and applicable context.
+- Existing App Router pages are `/`, `/style-guide`, `/review`, the 29 Solutions routes, the Services overview and four category pages, the seven Agent routes, the Marketplace hub with its 44 item routes, the 12 Phase 2.5 company pages, and the Phase 3 routes `/build`, `/checkout` and `/safe-ai/self-check`. Outside the review index, links to unbuilt Phase 5 routes still return 404 (accepted, A5). Agent handoffs to `/build`, `/book`, `/marketplace`, product pages, `/pricing`, `/trust` and `/checkout` retain their planned URLs and applicable context.
 - The review index exposes prototype sample prices and original copy for team review. The approved homepage applies the existing pricing rules.
 - `BUILD_PLAN.md` records the checkpoint, local Services and Agent routes, and remaining team-review phases.
 - Business content differences prototype vs blueprint (B1–B13 in `BUILD_PLAN.md`) are still pending.
@@ -522,6 +577,14 @@ Checks (build `gD122XgqjDkrNgnbIjpiY` unless noted): lint, 128-page build and `g
 - Visual-review screenshots per step: `reference/visual-review/phase4/stepN/` (git-ignored, local only).
 
 ## 11. Testing and QA (per step)
+
+**SERVICES-2 verification (Dec 1, 2026).** The 107-page production build, lint and `git diff --check` passed. Chrome and HTTP passed 1,227 layout and navigation assertions at 320, 360, 390, 430, 810, 1024, 1200 and 1440 px, plus 14 CTA and accessibility assertions at 390 and 1440 px. Checks included active selector updates, sticky rail, keyboard focus, reduced motion, smooth scrolling, legacy redirects, direct fragments and history. All four category pages passed the scoped accessibility scans at both widths, including the expanded Safe AI Review. Booking, Ask Vox, packaged automation, the self-check and resource enquiry topics were verified locally. Compared AI Automation screenshots at 390 and 1440 px with Option D. Corrected the project-workflow grid at 320 px and the Safe AI package buttons at 1024 px before the final run.
+
+**SERVICES-1 verification (Dec 1, 2026).** Lint, the 107-page production build and `git diff --check` passed. Chrome and HTTP passed all 592 targeted checks at 320, 390, 810, 1024, 1200 and 1440 px. This covered all 21 direct anchors and in-page shortcuts at every width, all 21 mega-menu service links at both desktop widths, the mobile menu and All Services, the four category pages, expanded content, keyboard focus, repeated selection, refresh and browser history. All 21 legacy URLs returned 308, 41 distinct Services content destinations returned 200, and unknown combinations returned 404. The source audit confirmed all 21 titles, summaries and deliverable lists match the earlier records. No targeted Services failures remain.
+
+The updated mobile menu regression passed 174/174 using a temporary copy of the archived script. It covered touch and keyboard navigation, scroll locking, focus return and accessibility scans of the open menu.
+
+The historical Services suite expects the former standalone pages. An archived navbar test was stopped after it overwrote eight ignored screenshots under `reference/visual-review/release/navbar/`. Seven regenerated files match same-width files in the earlier visual archive byte for byte. The older 320 px copy differs, and the previous release screenshot’s exact bytes could not be verified. The archived scripts themselves were preserved.
 
 - `npm run lint` and `npm run build` clean.
 - Browser checks at 390, 810, 1024, 1200, 1440 (+320): content matches `data/` word for word, links, interactions, keyboard, focus ring, ARIA, reduced motion, no horizontal overflow, no console errors.
@@ -552,7 +615,7 @@ Checks (build `gD122XgqjDkrNgnbIjpiY` unless noted): lint, 128-page build and `g
 
 Do not repeat completed work. Commit, push, deployment, Production promotion, Vercel settings, DNS, a merge into `main` and any change to the Framer website each need explicit owner approval.
 
-1. **Push:** REF-14 and REF-15 are committed locally; wait for the owner’s separate approval to push.
+1. **Services review.** The owner can review the local SERVICES-1 and SERVICES-2 diff. Approval to edit `BUILD_PLAN.md` is separate. Its Services route map and acceptance criteria should cover the four category pages, 21 sections, redirect checks and Option D layout. REF-14 and REF-15 are already committed locally. Any push still needs the owner’s separate approval.
 2. **Remaining prototype differences** (current status): change only if the owner approves.
 3. **Content checklist:** change content only with the owner’s answers and approval; never fill in company information.
 4. **Outdated tests:** update or retire them only with approval.

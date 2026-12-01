@@ -395,7 +395,7 @@ export const page = {
         {
           "tag": "a.btn",
           "text": "See review packages ↗",
-          "href": "/services/safe/safe-review",
+          "href": "/services/safe#safe-review",
           "prototypeHref": "#service-safe-review"
         },
         {

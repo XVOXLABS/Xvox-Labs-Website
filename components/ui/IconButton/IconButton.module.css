@@ -16,7 +16,7 @@
   color: var(--color-on-dark);
 }
 
-/* Card arrow (Framer): 40 x 30, soft shadow, 20px icon */
+/* Card arrow (Framer): 40 x 30, soft shadow, 16px icon (REF-16) */
 .light {
   width: 40px;
   height: 30px;
@@ -24,10 +24,4 @@
   background: var(--color-icon-button);
   color: var(--color-ink);
   box-shadow: var(--shadow-control);
-  font-size: 20px;
-}
-
-.light :global(svg) {
-  width: 20px;
-  height: 20px;
 }

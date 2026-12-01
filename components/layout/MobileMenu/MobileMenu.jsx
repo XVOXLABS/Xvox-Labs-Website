@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { VOX_HREF, openCart, openVox } from "@/lib/actions";
 import styles from "./MobileMenu.module.css";
 import { PURCHASE_ENABLED } from "@/lib/commerce";
+import ArrowLabel from "@/components/ui/Arrow/Arrow";
 
 // Menu at 1120px and below (Artifacts prototype .menu): a card with the link groups side by side.
 // All prototype menu groups and links are kept (data/navigation.js -> lib/navigation).
@@ -30,11 +31,11 @@ export default function MobileMenu({ id, open, groups, cartLabel, cartCount, onN
           openVox();
         }}
       >
-        {link.label}
+        <ArrowLabel>{link.label}</ArrowLabel>
       </button>
     ) : (
       <Link href={link.href} className={styles.row} onClick={onNavigate}>
-        {link.label}
+        <ArrowLabel>{link.label}</ArrowLabel>
       </Link>
     );
 

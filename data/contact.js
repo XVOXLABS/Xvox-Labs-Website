@@ -29,3 +29,18 @@ export const contactEmail = {
     "path": "Path"
   }
 };
+
+// The contact popup (owner's designs, Dec 1, 2026). Its title and field labels come from the /book page.
+// The popup has no Subject field: the subject sent is the topic of the button that opened it, or the title.
+export const contactPopup = {
+  "eyebrow": "Discovery call",
+  "steps": ["Tell us a little.", "A person replies with a time.", "We talk for 30 minutes."],
+  "lead": "Tell us a little, and a person replies with a time.",
+  "voxNote": "Rather not fill in a form? Vox can ask the questions instead.",
+  "voxButton": "Ask Vox",
+  "voxButtonPhone": "Rather chat? Ask Vox",
+  "optional": "(optional)",
+  "moreTitle": "Add more detail",
+  "placeholders": { "name": "Your name", "email": "you@company.com", "company": "Company name", "phone": "+91", "message": "A sentence or two is plenty." },
+  "close": "Close contact form"
+};

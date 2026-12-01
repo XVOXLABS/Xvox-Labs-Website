@@ -6,6 +6,7 @@ import Section from "@/components/ui/Section/Section";
 import { interactive } from "@/data/pages/home";
 import { blocksByTag, homeSection } from "@/lib/content";
 import styles from "./ForkCards.module.css";
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 
 // Section 5: "I need a team." / "I need one thing." (prototype forkSection).
 // Two tall cards with full-width artwork anchored to the bottom (prototype .fork; the second card's
@@ -16,8 +17,8 @@ export default function ForkCards() {
   const headings = blocksByTag(s, "h3");
   const texts = blocksByTag(s, "p.muted");
   const items = [
-    { image: "/images/team.webp", width: 1100, height: 471, alt: interactive.imageAlt.forkTeam, arrow: "↗", tone: "light" },
-    { image: "/images/x-12.webp", width: 736, height: 1104, alt: "", arrow: "→", tone: "dark", one: true },
+    { image: "/images/team.webp", width: 1100, height: 471, alt: interactive.imageAlt.forkTeam, },
+    { image: "/images/x-12.webp", width: 736, height: 1104, alt: "", one: true },
   ];
   return (
     <Section className={styles.section}>
@@ -32,8 +33,8 @@ export default function ForkCards() {
                 <p className={styles.text}>{texts[i].text}</p>
                 <Image src={item.image} alt={item.alt} width={item.width} height={item.height}
                   sizes="(max-width: 760px) 100vw, 542px" className={`${styles.picture} ${item.one ? styles.stones : ""}`.trim()} />
-                <IconButton tone={item.tone} className={styles.arrow}>
-                  {item.arrow}
+                <IconButton tone="light" className={styles.arrow}>
+                  <Arrow />
                 </IconButton>
               </Link>
             </Appear>

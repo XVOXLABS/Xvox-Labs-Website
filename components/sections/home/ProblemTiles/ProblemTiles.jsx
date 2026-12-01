@@ -10,6 +10,7 @@ import { block, blocksByTag, homeSection } from "@/lib/content";
 import SectionHead from "../../shared/SectionHead/SectionHead";
 import NotSureTile from "./NotSureTile";
 import styles from "./ProblemTiles.module.css";
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 
 const SIZES = "(max-width: 809px) 100vw, (max-width: 1199px) 50vw, 360px";
 
@@ -31,7 +32,7 @@ export default function ProblemTiles() {
               <span className={styles.media}>
                 <Image src={d.image} alt="" fill sizes={SIZES} className={styles.img} />
                 <IconButton tone="light" className={styles.arrow}>
-                  ↗
+                  <Arrow />
                 </IconButton>
               </span>
               <Category color={d.color}>{`0${i + 1} / ${d.name}`}</Category>

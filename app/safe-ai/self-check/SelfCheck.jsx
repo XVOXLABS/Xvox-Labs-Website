@@ -7,6 +7,7 @@ import { leadForm } from "@/data/site";
 import { fill } from "@/lib/content";
 import { savePreference } from "@/lib/preference";
 import styles from "./selfcheck.module.css";
+import ArrowLabel from "@/components/ui/Arrow/Arrow";
 
 const EMAIL = /^\S+@\S+\.\S+$/;
 
@@ -59,7 +60,7 @@ export default function SelfCheck({ checks, questions }) {
         <div role="group" aria-label={T.answerGroup} className={styles.answers}>
           {T.answers.map(({ label, value }) => <Button key={label} variant="secondary" onClick={() => answer(value)}>{label}</Button>)}
         </div>
-        {index ? <button type="button" className={styles.link} onClick={back}>{T.back}</button> : null}
+        {index ? <button type="button" className={styles.link} onClick={back}><ArrowLabel>{T.back}</ArrowLabel></button> : null}
       </div>
     );
   }

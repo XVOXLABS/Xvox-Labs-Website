@@ -6,11 +6,11 @@ import { block, display, homeSection } from "@/lib/content";
 import styles from "./ClosingCta.module.css";
 
 // Section 16: "Start with a two-minute plan." (prototype finalCTA).
-// The lead uses the approved K4 wording (no follow-up promise while nothing is sent).
+// The lead uses the approved K4 wording (no follow-up promise while nothing is sent). Only the plan button
+// is shown here (owner, Dec 1, 2026).
 export default function ClosingCta() {
   const s = homeSection(16);
   const ask = block(s, "button.btn");
-  const book = block(s, "a.btn");
   return (
     <Section>
       <SectionHeader
@@ -22,9 +22,6 @@ export default function ClosingCta() {
         action={
           <div className={styles.actions}>
             <Button href={VOX_HREF}>{ask.text}</Button>
-            <Button href={book.href} variant="secondary">
-              {book.text}
-            </Button>
           </div>
         }
       />

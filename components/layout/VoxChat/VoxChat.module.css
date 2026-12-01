@@ -632,6 +632,17 @@ dialog.dialog {
     visibility: hidden;
     pointer-events: none;
   }
+
+  /* Services exposes Vox in the page flow, clear of the content and bottom safe area. */
+  :global(body:has(main [data-service-index])) .fab {
+    display: none;
+  }
+}
+
+/* On wider Services pages, keep the launcher available whenever its corner is clear. */
+.fab[data-service-overlap="true"]:not(:focus-visible) {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 /* The mobile menu reaches the bottom of the screen, so the launcher steps aside while it is open

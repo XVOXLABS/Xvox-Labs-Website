@@ -529,7 +529,7 @@ export const page = {
         {
           "tag": "a.btn",
           "text": "Custom agents ›",
-          "href": "/services/ai/custom-agents",
+          "href": "/services/ai#custom-agents",
           "prototypeHref": "#service-custom-agents"
         }
       ]

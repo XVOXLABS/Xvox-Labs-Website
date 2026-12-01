@@ -20,6 +20,7 @@ import { AgentClosing } from "./HowItWorksSections";
 import styles from "./how-it-works.module.css";
 import EnquiryButton from "@/components/ui/EnquiryButton/EnquiryButton";
 import { PURCHASE_ENABLED } from "@/lib/commerce";
+import ArrowLabel, { Arrow } from "@/components/ui/Arrow/Arrow";
 
 function Chips({ items }) {
   return <ul className={styles.chips}>{items.map((text) => <li key={text}>{text}</li>)}</ul>;
@@ -28,7 +29,7 @@ function Chips({ items }) {
 function Hero({ agent, back, worksWith, quote, hire, marketplace, count }) {
   return (
     <Section className={styles.profileTop}>
-      <Link href={back.href} className={styles.back}>{back.text}</Link>
+      <Link href={back.href} className={styles.back}><ArrowLabel>{back.text}</ArrowLabel></Link>
       <div className={styles.profileHero}>
         <Card tint={agent.tint} className={styles.portrait}>
           {quote ? <blockquote>{quote}</blockquote> : null}
@@ -100,7 +101,7 @@ function BuyingPaths({ blocks, agent, blueprint, title }) {
       </details> : null}
       <Card className={styles.unsure}>
         <Image src={vox.image} alt="" width={48} height={48} />
-        <div><strong>{block(blocks, "b").text}</strong><p>{unsure.slice(0, -pricing.text.length)}<Link href={pricing.href}>{pricing.text}</Link></p></div>
+        <div><strong>{block(blocks, "b").text}</strong><p>{unsure.slice(0, -pricing.text.length)}<Link href={pricing.href}><ArrowLabel>{pricing.text}</ArrowLabel></Link></p></div>
         <Button href={VOX_HREF}>{block(blocks, "button.btn", 1).text}</Button>
       </Card>
     </Section>
@@ -138,7 +139,7 @@ export default function AgentProfile({ entry }) {
           <Card className={styles.cellHead}><h3>{block(skills, "h4").text}</h3><ul className={styles.list}>{agent.skills.map((text) => <li key={text}>{text}</li>)}</ul></Card>
           <Card className={styles.cellHead}><h3>{block(skills, "h4", 1).text}</h3>
             <ul className={styles.jobs}>{jobs.map(({ mission, name, job }) => (
-              <li key={`${mission}-${job}`}><Link href={`/build?mission=${mission}`}><span><small>{name}</small>{job}</span><span aria-hidden="true">→</span></Link></li>
+              <li key={`${mission}-${job}`}><Link href={`/build?mission=${mission}`}><span><small>{name}</small>{job}</span><Arrow /></Link></li>
             ))}</ul>
           </Card>
           <Card className={styles.cellHead}><h3>{block(skills, "h4", 2).text}</h3><Chips items={agent.tools} /><p>{block(skills, "p.muted").text}</p></Card>
@@ -159,7 +160,7 @@ export default function AgentProfile({ entry }) {
           {related.map((solution) => <Card key={solution.href} href={solution.href} className={styles.relatedCard}>
             <Category color={solution.category.color}>{solution.category.name}</Category><h3>{solution.title}</h3>
             <p className={styles.muted}>{solution.description}</p>
-            <span className={styles.relatedEnd} aria-hidden="true">→</span>
+            <span className={styles.relatedEnd} aria-hidden="true"><Arrow /></span>
           </Card>)}
         </Frame>
       </Section>

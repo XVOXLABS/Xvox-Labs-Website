@@ -28,7 +28,6 @@
 .accent {
   min-height: 52px;
   padding: 0 22px;
-  gap: 10px;
   border-radius: var(--radius-badge);
 }
 
@@ -61,13 +60,29 @@
   }
 }
 
+/* Every button on a dark panel (REF-17): white with black text and icon, orange on hover and while pressed.
+   Mark the panel with data-surface="dark". The text stays black on orange for contrast (about 6:1). */
+:global([data-surface="dark"]) .button.button {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+:global([data-surface="dark"]) .button.button:active {
+  background: var(--color-accent);
+}
+
+@media (hover: hover) {
+  :global([data-surface="dark"]) .button.button:hover {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+}
+
 .full {
   width: 100%;
 }
 
 .arrow {
-  display: inline-block;
-  font-size: 13px;
   transition: transform var(--dur-fast) var(--ease-out);
 }
 

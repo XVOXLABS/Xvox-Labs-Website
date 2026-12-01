@@ -842,7 +842,7 @@ export const page = {
         {
           "tag": "a.btn",
           "text": "Safe AI Review ↗",
-          "href": "/services/safe/safe-review",
+          "href": "/services/safe#safe-review",
           "prototypeHref": "#service-safe-review"
         },
         {
@@ -887,7 +887,7 @@ export const page = {
         {
           "tag": "a.icard",
           "text": "Placeholder ↗ Safe AI Review Sample Safe AI report",
-          "href": "/services/safe/safe-review",
+          "href": "/services/safe#safe-review",
           "prototypeHref": "#service-safe-review",
           "hidden": true,
           "reason": "placeholder proof card (proof section hidden until real samples exist)"
@@ -1643,14 +1643,16 @@ export const interactive = {
     "hint": "Scroll to lock them together.",
     "hintSolved": "One team, one shared brief."
   },
-  // Hero team sentence (prototype PAGES.home): the phrases around the five agent slots, in order.
-  // Slot i (Scout, Quill, Beacon, Relay, Sage) sits before phrase i + 1. Joined with spaces they
-  // equal the extracted p.mani text.
-  "heroSentence": ["Your team:", "researches,", "writes,", "gets you found,", "follows up, and", "checks it all before you approve."],
+  // Homepage team sentence: the wording replaces the prototype sentence kept in the p.mani block (owner,
+  // Dec 1, 2026). The phrases surround the five agent slots, in order: slot i (Scout, Quill, Beacon,
+  // Relay, Sage) sits before phrase i + 1.
+  "heroSentence": ["Your AI team:", "researches,", "writes content,", "handles SEO,", "follows up, and", "checks it all before you approve."],
   // Marketplace "Featured" tab: the prototype's fixed list, in order. Type tabs show the first 8 of that type.
   "featuredItems": ["bp-leads-go-cold", "sk-brand-voice", "au-lead-router", "tl-lead-inbox", "tp-content-calendar", "sk-aeo-audit", "au-crm-sync", "tl-agent-monitor"],
   // Saved topic for /book: "About" set by the homepage ladder buttons ("Home page|{step title}").
   "ladderAbout": "Home page",
+  // Lead under the "Ways to buy" heading (owner's designs, Dec 1, 2026).
+  "ladderLead": "Every option shows how much we take on, from a free plan to a team that runs it for you.",
   // Service-area cards (prototype pillarCard): chip label, overflow chip and footer link.
   "serviceCard": { "label": "Service", "more": "+{count} more", "explore": "Explore {name}" },
   // Image alt text from the prototype homepage (forkSection). Other homepage images use alt="".

@@ -46,6 +46,20 @@ Read this file before any task. Then read [`CLAUDE.md`](CLAUDE.md) (project know
 - Purchase UI is switched off (FINAL-1, executed Nov 25, 2026): `PURCHASE_ENABLED = false` in `lib/commerce.js`. New or changed pages show no money amounts, cart, buy or payment UI; purchase actions are **“Contact Our Team”** linking to `/book`. The Pricing page, its route and its navigation links stay: only its amounts and purchase actions are replaced. Never remove a page to hide pricing. Keep the cart, checkout and price code, add no online payment, leave unrelated CTAs unchanged, and turn the switch on only with explicit approval. See `CLAUDE.md` §8.
 - While the purchase UI is off, show no published or sample prices (descriptive copy such as “Free” stays). The earlier pricing rule (only **Free** and **$1,500**, otherwise **“Contact Us to Discuss Pricing”**) applies again if the switch is turned on. Original prices stay in `data/`. See `CLAUDE.md` §8.
 
+**Services (SERVICES-1, Dec 1, 2026)**
+
+- All Services is the overview at `/services`. Keep exactly these four category pages. Use `/services/{area}#{service-id}` for every individual service link and preserve the known legacy redirects in `next.config.mjs`.
+
+| Category route | Service section IDs in order |
+| --- | --- |
+| Design & Product · `/services/design` | `ux-research`, `ux-audit`, `product-design`, `ui-design`, `web`, `design-system`, `nano-tools`, `white-label` |
+| AI Automation · `/services/ai` | `custom-agents`, `ai-setup`, `orchestration`, `training` |
+| Brand & Marketing · `/services/brand` | `seo-aeo`, `brand-identity`, `brand-assets`, `launch-kit`, `social-creatives`, `content-systems` |
+| Safe AI · `/services/safe` | `safe-review`, `ai-policy`, `release-reviews` |
+
+- Keep exact titles, concise descriptions grounded in existing capabilities, supported deliverables, and applicable existing CTAs in the service sections. The full title mapping is in `CLAUDE.md` §8. Preserve the mega menu, mobile category links, self-check, booking context and sticky-header clearance on service jumps.
+- The approved Option D reference governs the four category layouts (SERVICES-2). Keep the numbered desktop rail, compact mobile selector, active-section tracking, reduced-motion support, deliverable panels, and related resource cards. The AI Automation banner also supports `#packaged-automation`. See `CLAUDE.md` §8.
+
 **Core behaviour**
 1. Don't assume. Don't hide confusion. Surface trade-offs.
 2. Minimum code that solves the problem. Nothing speculative.
@@ -101,8 +115,14 @@ Framer is **not** a design reference: do not use it unless the owner asks for it
 11. The second homepage card’s picture is full width (FORK-1).
 12. No decorative icon or dot appears before section headings: the reference’s label tiles, squares and dots are removed; the label text and its spacing stay (REF-14). Coloured dots on card labels stay.
 13. Mission board: empty job slots keep a dark dashed border and the info button keeps a 44 px target; the board sentence says pieces are highlighted in orange (REF-15).
+14. Services: four categories and 21 anchored sections supersede the prototype’s individual service pages (SERVICES-1).
+15. The owner’s Option D screenshot supersedes the prototype’s visual layout for the four Services category pages (SERVICES-2). Existing site-wide design rules still apply there.
 
-The prototype wins on every page and section for design and layout (REF-11). Do not add visual treatments of your own; where an approved exception causes a problem, report it and ask.
+16. Owner decisions of Dec 1, 2026 (details in `CLAUDE.md` "Release (Dec 1, 2026)"): one shared arrow icon (REF-16); white buttons with orange hover on dark panels (REF-17); the "Ways to buy" cards and the contact design follow the owner's own screenshots; Pricing is not in the navbar; the hero mascots are smaller than the prototype's.
+
+**Contact links:** navbar "Book a call" opens `/book`; every other link to `/book` opens the shared contact popup (`components/sections/shared/ContactModal`). Use the shared `ContactForm` and `ContactPanels`; never add a second contact form or sending path.
+
+The prototype governs design and layout with the approved exceptions above (REF-11). Where an approved exception causes a problem, report it and ask.
 
 ## D. Mandatory workflow
 
@@ -144,7 +164,7 @@ The prototype wins on every page and section for design and layout (REF-11). Do 
 - Update `AGENTS.md` only when universal rules or the workflow change.
 - When reporting changed files, list every file (expand untracked directories) and state the count, so manifests and counts agree.
 - Never mark planned, partial or untested work as complete. Use "in progress" and list what is left.
-- The latest verified test results, known failures and test script locations are in `CLAUDE.md` “Current status” (Nov 27, 2026, with REF-15: 16,898 of 16,990 checks; 46 outdated expectations, 10 known defects, 4 fade-in flags, 32 geometry baseline differences from REF-15). A copy of the scripts and logs is in `D:\Xvox Labs\Xvox-Labs-testing\`. When a test expects a superseded design, report it separately from defects; never delete or overwrite the original script, and never change unrelated components only to make a test pass.
+- SERVICES-2 passed 1,241 targeted checks across eight widths, with scoped accessibility scans at 390 and 1440 px. See `CLAUDE.md` §11 for the test coverage and the historical results. The old Services suite assumes standalone pages. The Nov 27 full-site baseline and known failures remain in `CLAUDE.md` “Current status (Nov 27, 2026)”. A copy of the historical scripts and logs is in `D:\Xvox Labs\Xvox-Labs-testing\`. When a test expects a superseded design, report it separately from defects; never delete or overwrite the original script, and never change unrelated components only to make a test pass.
 - Record every new approved decision (with its ID and date) in `CLAUDE.md` §8.
 - Keep the three files consistent; link to details instead of copying them.
 

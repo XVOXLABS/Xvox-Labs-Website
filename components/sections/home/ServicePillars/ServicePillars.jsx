@@ -9,6 +9,7 @@ import { servicePillars, services } from "@/data/services";
 import { block, blocksByTag, homeSection } from "@/lib/content";
 import SectionHead from "../../shared/SectionHead/SectionHead";
 import styles from "./ServicePillars.module.css";
+import ArrowLabel, { Arrow } from "@/components/ui/Arrow/Arrow";
 
 const serviceById = Object.fromEntries(services.map((sv) => [sv.id, sv]));
 const MAX_CHIPS = 4;
@@ -47,7 +48,7 @@ export default function ServicePillars() {
                 </span>
                 <span className={styles.more}>
                   <span>{t.explore.replace("{name}", p.name)}</span>
-                  <b aria-hidden="true">→</b>
+                  <Arrow />
                 </span>
               </Card>
             </Appear>
@@ -56,7 +57,7 @@ export default function ServicePillars() {
       </Frame>
       <p className={styles.note}>
         {before}
-        <Link href={studio.href}>{studio.text}</Link>
+        <Link href={studio.href}><ArrowLabel>{studio.text}</ArrowLabel></Link>
         {after}
       </p>
     </Section>

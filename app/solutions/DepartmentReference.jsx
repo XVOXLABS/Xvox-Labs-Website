@@ -4,6 +4,7 @@ import RevealWords from "@/components/sections/shared/RevealWords/RevealWords";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
 import SolutionStagger from "./SolutionStagger";
 import styles from "./departmentReference.module.css";
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 
 // A section below the cards: the reference's content width and vertical spacing.
 export function DepartmentSection({ variant, children }) {
@@ -35,7 +36,7 @@ export function DepartmentChips({ links }) {
       {links.map(({ href, name }) => (
         <Link key={href} href={href} className={styles.chip}>
           {name}
-          <span aria-hidden="true">→</span>
+          <Arrow />
         </Link>
       ))}
     </div>
@@ -94,7 +95,7 @@ export default function DepartmentReference({ breadcrumbs, eyebrow, title, lead,
                 <p>{solution.description}</p>
                 <span className={styles.more}>
                   <span className={styles.arrow} aria-hidden="true">
-                    →
+                    <Arrow />
                   </span>
                 </span>
               </Link>

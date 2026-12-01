@@ -28,7 +28,7 @@ export default function MarketplaceHub() {
   const book = block(body, "a.btn");
   const sortLabel = block(body, "label.note").text.replace(/\s*Featured.*$/, "");
   const install = (
-    <div className={styles.installCta}>
+    <div className={styles.installCta} data-surface="dark">
       <div>
         <h2>{blocksByTag(body, "h4").at(-1).text}</h2>
         <p>{block(body, "p").text}</p>

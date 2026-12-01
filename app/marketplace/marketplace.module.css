@@ -239,7 +239,6 @@
 }
 
 .installCta :is(a, button) {
-  box-shadow: var(--edge-on-dark);
   min-height: 44px;
   white-space: normal;
   text-align: center;

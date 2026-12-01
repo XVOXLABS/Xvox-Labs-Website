@@ -26,6 +26,13 @@
   gap: 8px;
 }
 
+/* Phones: slightly less side padding keeps the button beside its footer text. */
+@media (max-width: 429px) {
+  .flowFooter > a {
+    padding-inline: 9px;
+  }
+}
+
 .following {
   padding-block-start: 0;
 }
@@ -107,8 +114,10 @@
 .cardEnd {
   display: flex;
   align-self: stretch;
+  align-items: center;
   justify-content: flex-end;
   gap: 8px;
+  min-height: 24px;
   margin-block-start: auto;
 }
 
@@ -180,10 +189,6 @@
   margin-top: 4px;
   font-size: 14px;
   color: #9a9a9a;
-}
-
-.callout.callout a {
-  box-shadow: var(--edge-on-dark);
 }
 
 .unsure {

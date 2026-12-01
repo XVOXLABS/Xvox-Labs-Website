@@ -1,0 +1,194 @@
+/* Owner's designs (Dec 1, 2026): a grey rounded frame holding two white panels, introduction left and form
+   right; below 861px the panels stack. Used by the contact popup, the homepage section and the contact page. */
+.frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 10px;
+  border-radius: var(--radius-frame);
+  background: var(--color-frame);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 404fr) minmax(0, 546fr);
+  gap: 10px;
+  min-height: 0;
+}
+
+.intro,
+.panel {
+  min-width: 0;
+  min-height: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  padding: 44px 32px 32px;
+}
+
+.panel {
+  padding: 32px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.title {
+  max-width: 10em;
+  margin-top: 26px;
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.lead,
+.phone {
+  display: none;
+}
+
+.steps {
+  display: grid;
+  gap: 16px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.steps span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--tint-p2);
+  /* The accent darkened to stay readable on the tint */
+  color: color-mix(in srgb, var(--color-accent) 70%, var(--color-ink));
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.vox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.vox p {
+  width: 100%;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-ink-muted);
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.vox .voxButton {
+  min-height: 44px;
+  background: var(--tint-p2);
+}
+
+@media (hover: hover) {
+  .vox .voxButton:hover {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+}
+
+/* Stacked: the introduction first, then the form */
+@media (max-width: 860px) {
+  .columns {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .intro,
+  .panel {
+    flex: none;
+  }
+
+  .intro {
+    align-items: flex-start;
+    padding: 28px 24px 20px;
+  }
+
+  .panel {
+    padding: 24px;
+  }
+
+  .eyebrow,
+  .steps,
+  .vox p,
+  .wide {
+    display: none;
+  }
+
+  .title {
+    margin-top: 0;
+    font-size: clamp(22px, 6.8vw, 26px);
+  }
+
+  .lead {
+    display: block;
+    margin-top: 14px;
+    color: var(--color-ink-muted);
+    font-size: 14.5px;
+    line-height: 23px;
+  }
+
+  .phone {
+    display: inline;
+  }
+
+  .vox {
+    margin-top: 0;
+    padding-top: 14px;
+  }
+}
+
+@media (max-width: 620px) {
+  .intro,
+  .panel {
+    border-radius: 20px;
+  }
+
+  .intro {
+    padding: 20px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+}

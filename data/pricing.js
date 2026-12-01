@@ -3,6 +3,9 @@
 // Decision (Nov 21, 2026): $1,500 (blueprint) and "Free" are published; every other price is internal only.
 // Approved change (owner, Nov 26, 2026; CLAUDE.md REF-9): unverified delivery durations, speed claims, result
 // figures and agent quotes are removed or reworded. Records that held only such text are empty strings.
+// Approved change (owner, Dec 1, 2026): the "Ways to buy" cards follow the owner's designs. Each ladder step
+// has a group, an optional badge and the designed button text; "Credited to the build" moved from the Paid
+// audit text to its badge. The designs' level bars were removed at the owner's request (Dec 1, 2026).
 
 export const pricingDisplay = {
   "rule": "Only published prices are shown. Placeholder or unset prices show the label and CTA below. Original values stay in data for internal reference.",
@@ -21,6 +24,7 @@ export const pricingDisplay = {
 export const ladder = [
   {
     "title": "Free AI plan",
+    "group": "Start here",
     "text": "Vox maps your problem in about two minutes.",
     "price": "Free",
     "priceStatus": "published",
@@ -30,7 +34,9 @@ export const ladder = [
   },
   {
     "title": "Paid audit",
-    "text": "Mapping your process, tools and approvals. Credited to the build.",
+    "group": "Start here",
+    "badge": "Credited to the build",
+    "text": "Mapping your process, tools and approvals.",
     "price": null,
     "priceStatus": "to-set",
     "cta": "Book an audit",
@@ -39,6 +45,7 @@ export const ladder = [
   },
   {
     "title": "Download",
+    "group": "You run it",
     "text": "Take the blueprint. You run it.",
     "price": "$1,500",
     "priceStatus": "published",
@@ -48,28 +55,31 @@ export const ladder = [
   },
   {
     "title": "Implement",
+    "group": "You run it",
     "text": "We build it inside your tools or cloud.",
     "price": null,
     "priceStatus": "to-set",
-    "cta": "Book a call",
+    "cta": "Plan the build",
     "action": "book",
     "highlight": true
   },
   {
     "title": "Hire",
+    "group": "We run it",
     "text": "We host, run and maintain it for you.",
     "price": null,
     "priceStatus": "to-set",
-    "cta": "Book a call",
+    "cta": "Talk to our team",
     "action": "book",
     "highlight": false
   },
   {
     "title": "Custom",
+    "group": "We run it",
     "text": "More agents, your rules, built around you.",
     "price": null,
     "priceStatus": "to-set",
-    "cta": "Book a call",
+    "cta": "Scope a custom build",
     "action": "book",
     "highlight": false
   }

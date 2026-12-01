@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Check, Workflow } from "lucide-react";
 import ItemCard from "@/components/sections/shared/ItemCard/ItemCard";
 import SectionHead from "@/components/sections/shared/SectionHead/SectionHead";
 import Accordion from "@/components/ui/Accordion/Accordion";
@@ -10,22 +11,27 @@ import Price from "@/components/ui/Price/Price";
 import Section from "@/components/ui/Section/Section";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
 import { pricingDisplay } from "@/data/pricing";
+import { itemTypes } from "@/data/marketplace";
+import { enquiry } from "@/data/enquiry";
 import { checks } from "@/data/safe-ai";
-import { areasInOrder, safeReview as safe, serviceAreaById, serviceRelated, servicesForArea, servicesText as T } from "@/data/servicesPages";
+import { askVox } from "@/data/site";
+import { areasInOrder, safeReview as safe, serviceRelated, servicesForArea, servicesText as T } from "@/data/servicesPages";
 import { VOX_HREF } from "@/lib/actions";
 import { block, blocksByTag, fill } from "@/lib/content";
+import ServiceIndex from "./ServiceIndex";
 import ServiceBooking from "./ServiceBooking";
 import styles from "./services.module.css";
 import EnquiryButton from "@/components/ui/EnquiryButton/EnquiryButton";
 import { PURCHASE_ENABLED } from "@/lib/commerce";
+import ArrowLabel, { Arrow } from "@/components/ui/Arrow/Arrow";
 
 function section(entry, index) {
   return entry.sections.find((part) => part.index === index).blocks;
 }
 
-function ServiceHero({ eyebrow, title, lead, breadcrumbs, children }) {
+function ServiceHero({ eyebrow, title, lead, breadcrumbs, className, children }) {
   return (
-    <Section>
+    <Section className={className}>
       {breadcrumbs ? (
         <nav aria-label="Breadcrumb" className={styles.crumbs}>
           <ol>
@@ -35,31 +41,22 @@ function ServiceHero({ eyebrow, title, lead, breadcrumbs, children }) {
           </ol>
         </nav>
       ) : null}
-      <SectionHeader level={1} title={title} lead={lead} eyebrow={<Category>{eyebrow}</Category>}
+      <SectionHeader level={1} title={title} lead={lead} eyebrow={<Category dot={false}>{eyebrow}</Category>}
         action={<div className={styles.actions}>{children}</div>} />
     </Section>
   );
 }
 
-function Closing({ blocks }) {
+function Closing({ blocks, className }) {
   const book = block(blocks, "a.btn");
   return (
-    <Section>
+    <Section className={className}>
       <SectionHeader layout="closing" title={block(blocks, "h2").text} lead={block(blocks, "p.lead").text}
           action={<div className={styles.actions}>
             <Button href={VOX_HREF}>{block(blocks, "button.btn").text}</Button>
             <Button href={book.href} variant="secondary">{book.text}</Button>
           </div>} />
     </Section>
-  );
-}
-
-function ServiceRow({ href, title, summary }) {
-  return (
-    <Card href={href} className={styles.row}>
-      <div><h3>{title}</h3><p className={styles.muted}>{summary}</p></div>
-      <span className={styles.arrow} aria-hidden="true">›</span>
-    </Card>
   );
 }
 
@@ -88,7 +85,7 @@ export function Hub({ entry }) {
                   {rows.slice(0, 4).map((row) => <li key={row.href}>{row.title}</li>)}
                   {rows.length > 4 ? <li>{fill(T.more, { count: rows.length - 4 })}</li> : null}
                 </ul>
-                <span className={styles.cardEnd}>{fill(T.explore, record)} <span aria-hidden="true">→</span></span>
+                <span className={styles.cardEnd}>{fill(T.explore, record)} <Arrow /></span>
               </Card>
             );
           })}
@@ -96,10 +93,10 @@ export function Hub({ entry }) {
         <Card href={block(studio, "a.studio").href} className={styles.studio}>
           <div>
             <Category dot={false}>{T.sisterCompany}</Category>
-            <h2>{block(studio, "h3").text}</h2>
+            <h2><ArrowLabel>{block(studio, "h3").text}</ArrowLabel></h2>
             <p className={styles.muted}>{block(studio, "p.muted").text}</p>
           </div>
-          <span className={styles.arrow} aria-hidden="true">↗</span>
+          <span className={styles.arrow} aria-hidden="true"><Arrow /></span>
         </Card>
       </Section>
       <Section className={styles.following}>
@@ -123,17 +120,56 @@ export function Area({ entry }) {
   const steps = blocksByTag(process, "strong");
   const descriptions = blocksByTag(process, "span");
   const numbers = blocksByTag(process, "b");
+  const services = servicesForArea(area.id).map((entry, index) => ({
+    entry,
+    id: entry.record.id,
+    href: entry.href,
+    title: T.shortTitles[entry.record.id] ?? entry.title,
+    number: String(index + 1).padStart(2, "0"),
+  }));
+  const packaged = isAI ? {
+    ...T.packagedAutomation,
+    href: `${entry.href}#${T.packagedAutomation.id}`,
+    number: String(services.length + 1).padStart(2, "0"),
+  } : null;
+  const navEntries = services.map(({ id, href, title, number }) => ({ id, href, title, number }));
+  if (packaged) navEntries.push(packaged);
+  const isSafe = area.id === "safe";
+  const secondary = entry.computedText[isAI ? 2 : 1];
+  const categoryLabel = block(hero, "a");
   return (
     <>
-      <ServiceHero eyebrow={area.name} title={area.line} lead={lead} breadcrumbs={[block(hero, "a"), { text: area.name }]}>
+      <ServiceHero className={styles.areaHero} eyebrow={area.name} title={area.line} lead={lead} breadcrumbs={[categoryLabel, { text: area.name }]}>
         <ServiceBooking href={book.href} about={area.name} path={T.bookPath}>{book.text}</ServiceBooking>
-        <Button href={area.id === "safe" ? safe.selfCheckHref : VOX_HREF} variant="secondary">{entry.computedText[isAI ? 2 : 1]}</Button>
+        <Button href={isSafe ? safe.selfCheckHref : VOX_HREF} variant="secondary">{secondary}</Button>
+        {isSafe ? (
+          <Button href={VOX_HREF} variant="secondary" className={styles.mobileVox} arrow>{askVox.label}</Button>
+        ) : null}
       </ServiceHero>
-      <Section className={styles.following}>
-        <Frame>
-          {servicesForArea(area.id).map(({ href, record }) => <ServiceRow key={href} {...record} href={href} />)}
-          {isAI ? <ServiceRow {...T.packagedAutomation} /> : null}
-        </Frame>
+      <Section className={styles.areaServices} containerClassName={styles.areaServiceContainer}>
+        <div className={styles.overview}>
+          <SectionHead eyebrow={categoryLabel.text} title={T.indexTitle} className={styles.overviewHeading} />
+          {isAI ? <p className={styles.serviceLead}>{T.automationIntro}</p> : null}
+        </div>
+        <div className={styles.serviceLayout}>
+          <ServiceIndex entries={navEntries} label={fill(T.serviceIndex, area)} />
+          <Frame>
+            {services.map(({ id, entry, number }) => <ServiceSection key={id} entry={entry} number={number} />)}
+            {packaged ? (
+              <CategoryBanner id={packaged.id} number={packaged.number} title={packaged.heading} summary={packaged.summary}>
+                <Button href={T.packagedAutomation.href} variant="secondary" arrow>{packaged.action}</Button>
+              </CategoryBanner>
+            ) : isSafe ? (
+              <CategoryBanner title={safe.bannerTitle}>
+                <Button href={safe.selfCheckHref} variant="secondary">{secondary}</Button>
+              </CategoryBanner>
+            ) : (
+              <CategoryBanner title={T.bookingBannerTitle}>
+                <ServiceBooking href={book.href} about={area.name} path={T.bookPath} variant="secondary">{book.text}</ServiceBooking>
+              </CategoryBanner>
+            )}
+          </Frame>
+        </div>
       </Section>
       <Section className={styles.following}>
         <SectionHead eyebrow={block(process, "span.eyebrow").text} title={block(process, "h2.big").text} />
@@ -141,20 +177,45 @@ export function Area({ entry }) {
           {steps.map(({ text }, i) => (
             <Card as="li" key={text} className={styles.step}>
               <b className={styles.arrow}>{numbers[i].text}</b>
-              <p><strong>{text}</strong>{descriptions[i].text.slice(text.length)}</p>
+              <h3>{text}</h3>
+              <p className={styles.muted}>{descriptions[i].text.slice(text.length).trim()}</p>
             </Card>
           ))}
         </Frame>
       </Section>
-      <Section className={styles.following}>
-        <div className={styles.siblings}>
+      <Section className={styles.following} containerClassName={styles.otherServices}>
+        <Category dot={false}>{T.otherServices}</Category>
+        <nav className={styles.siblings} aria-label={T.otherServices}>
           {areasInOrder.filter(({ href }) => href !== entry.href).map(({ href, title }) =>
-            <Link key={href} href={href}>{title}<span aria-hidden="true">→</span></Link>)}
-          <Link href={studio.href}>{studio.text}</Link>
-        </div>
+            <Link key={href} href={href}><ArrowLabel direction="right">{title}</ArrowLabel></Link>)}
+          <Link href={studio.href}><ArrowLabel>{studio.text}</ArrowLabel></Link>
+        </nav>
       </Section>
-      <Closing blocks={section(entry, 4)} />
+      <Closing className={styles.areaClosing} blocks={section(entry, 4)} />
     </>
+  );
+}
+
+function CategoryBanner({ id, number, title, summary, children }) {
+  const headingId = id ? `${id}-heading` : undefined;
+  return (
+    <Card
+      as="section"
+      id={id}
+      aria-labelledby={headingId}
+      tabIndex={id ? -1 : undefined}
+      data-service-section={id ? "" : undefined}
+      className={styles.categoryBanner}
+      data-surface="dark"
+      padding="lg"
+    >
+      <div>
+        {number ? <span className={styles.serviceNumber} aria-hidden="true">{number}</span> : null}
+        <h3 id={headingId}>{title}</h3>
+        {summary ? <p>{summary}</p> : null}
+      </div>
+      {children}
+    </Card>
   );
 }
 
@@ -167,32 +228,37 @@ function DraftPrice({ note }) {
   );
 }
 
-function RelatedSolutions({ entries }) {
+function ResourceCard({ href, title, description, type, item }) {
   return (
-    <Section className={styles.following}>
-      <SectionHead eyebrow={T.related} title={T.relatedTitle} />
-      <Frame className={styles.three}>
-        {entries.map((solution) => (
-          <Card key={solution.slug} href={solution.href} className={styles.stack}>
-            <Category color={solution.category.color}>{solution.category.name}</Category>
-            <h3>{solution.title}</h3>
-            <p className={styles.muted}>{solution.description}</p>
-            <span className={`${styles.cardEnd} ${styles.arrowOnly}`} aria-hidden="true">→</span>
-          </Card>
-        ))}
-      </Frame>
-    </Section>
+    <Card as="article" className={styles.resource}>
+      <Link href={href} className={styles.resourceLink}>
+        <span className={styles.resourceTile} style={{ backgroundColor: `var(--tint-${type?.tint ?? "p2"})` }}>
+          <span className={styles.resourceType}>{type?.name ?? T.relatedSolutionLabel}</span>
+          <span className={styles.resourceGlyph} aria-hidden="true">{type?.glyph ?? <Workflow size={28} />}</span>
+        </span>
+        <h5>{title}</h5>
+        <p className={styles.muted}>{description}</p>
+      </Link>
+      {item ? (
+        <ServiceBooking href={enquiry.href} about={item.name} path={type.name} variant="small" className={styles.resourceEnquiry}>{enquiry.label}</ServiceBooking>
+      ) : null}
+    </Card>
   );
 }
 
-function RelatedItems({ items }) {
+function RelatedResources({ solutions, items }) {
   const samples = items.filter(({ priceStatus }) => priceStatus === "placeholder");
   return (
-    <Section className={styles.following}>
-      <SectionHead eyebrow={T.marketplace} title={T.marketplaceTitle} />
-      <Frame className={styles.four}>
-        {items.map((item) => <ItemCard key={item.id} item={item} />)}
-      </Frame>
+    <div className={styles.resources}>
+      <h4 className={styles.panelLabel}>{T.relatedMaterials}</h4>
+      <div className={styles.resourceGrid} data-count={solutions.length + items.length}>
+        {solutions.map((solution) => (
+          <ResourceCard key={solution.slug} href={solution.href} title={solution.title} description={solution.description} />
+        ))}
+        {items.map((item) => PURCHASE_ENABLED ? <ItemCard key={item.id} item={item} compact /> : (
+          <ResourceCard key={item.id} href={`/marketplace/${item.id}`} title={item.name} description={item.description} type={itemTypes[item.type]} item={item} />
+        ))}
+      </div>
       {PURCHASE_ENABLED && samples.length ? (
         <details className={styles.note}>
           <summary>{T.sampleCatalogue}</summary>
@@ -200,139 +266,139 @@ function RelatedItems({ items }) {
             <li key={id}><Link href={`/marketplace/${id}`}>{name}</Link> · ${price.toLocaleString("en-US")}{unit === "/month" ? " / month" : ""}</li>)}</ul>
         </details>
       ) : null}
-    </Section>
+    </div>
   );
 }
 
-export function Detail({ entry }) {
+function ServiceSection({ entry, number }) {
   const service = entry.record;
-  const area = serviceAreaById.get(service.pillar);
   const hero = section(entry, 0);
   const book = block(hero, "a.btn");
-  // The second computed line is the prototype's "Timeline" label, which is not shown.
-  const [deliverables, , price] = entry.computedText;
+  const [, , price] = entry.computedText;
+  const isReview = service.id === "safe-review";
   const related = serviceRelated(entry);
+  const headingId = `${service.id}-heading`;
   return (
-    <>
-      <ServiceHero eyebrow={area.title} title={service.title} lead={service.summary}
-        breadcrumbs={[block(hero, "a"), { text: area.title, href: area.href }, { text: service.title }]}>
-        <ServiceBooking href={book.href} about={service.title} path={T.bookPath}>{book.text}</ServiceBooking>
-        <Button href={VOX_HREF} variant="secondary">{block(hero, "button.btn").text}</Button>
-      </ServiceHero>
-      <Section className={styles.following}>
-        <Frame>
-          <div className={styles.three}>
-            {service.deliverables.map((text, i) => (
-              <Card key={text} tint={`p${(i % 4) + 1}`} className={styles.deliverable}>
-                <Category>{deliverables}</Category>
-                <h2>{text}</h2>
-              </Card>
-            ))}
+    <Card as="section" id={service.id} aria-labelledby={headingId} tabIndex={-1} data-service-section padding="lg" className={styles.service}>
+      <header className={styles.serviceHeader}>
+        <span className={styles.serviceNumber} aria-hidden="true">{number}</span>
+        <h3 id={headingId}>{service.title}</h3>
+        <p className={styles.muted}>{service.summary}</p>
+      </header>
+      <div className={styles.serviceBody}>
+        <div className={styles.serviceCopy}>
+          <p className={styles.serviceLead}>{service.description}</p>
+          <div className={styles.actions}>
+            {isReview ? (
+              <>
+                <Button href={safe.selfCheckHref}>{entry.computedText[2]}</Button>
+                <ServiceBooking href={book.href} about={service.title} path={safe.initialPath} variant="secondary">{entry.computedText[3]}</ServiceBooking>
+              </>
+            ) : (
+              <>
+                <ServiceBooking href={book.href} about={service.title} path={T.bookPath}>{book.text}</ServiceBooking>
+                <Button href={VOX_HREF} variant="secondary">{block(hero, "button.btn").text}</Button>
+              </>
+            )}
           </div>
-          {PURCHASE_ENABLED ? (
-            <div className={styles.one}>
-              <Card>
-                <h2>{price}</h2><Price showCta={false} status="to-set" />
-                <DraftPrice note={T.priceNote} />
-              </Card>
-            </div>
-          ) : null}
-        </Frame>
-      </Section>
-      {related.solutions.length ? <RelatedSolutions entries={related.solutions} /> : null}
-      {related.items.length ? <RelatedItems items={related.items} /> : null}
-      <Section className={styles.following}>
-        <SectionHead eyebrow={fill(T.moreIn, area.record)} title={T.otherServices} />
-        <Frame>
-          {related.services.map(({ href, record }) => <ServiceRow key={href} {...record} href={href} />)}
-        </Frame>
-      </Section>
-      <Closing blocks={section(entry, 3)} />
-    </>
+        </div>
+        <div className={styles.deliverables}>
+          <h4 className={styles.panelLabel}>{T.deliverables}</h4>
+          <ul className={styles.activities} role="list">
+            {service.deliverables.map((text) => <li key={text}><Check size={16} aria-hidden="true" focusable="false" />{text}</li>)}
+          </ul>
+        </div>
+      </div>
+      {isReview ? <SafeReviewDetails entry={entry} /> : null}
+      {!isReview && PURCHASE_ENABLED ? (
+        <div className={styles.note}>
+          <h4>{price}</h4><Price showCta={false} status="to-set" />
+          <DraftPrice note={T.priceNote} />
+        </div>
+      ) : null}
+      {!isReview && (related.solutions.length || related.items.length) ? <RelatedResources {...related} /> : null}
+    </Card>
   );
 }
 
-export function SafeReview({ entry }) {
+function DetailHeading({ eyebrow, ...props }) {
+  return <SectionHeader level={4} size="h2" reveal eyebrow={<Category dot={false}>{eyebrow}</Category>} {...props} />;
+}
+
+function SafeReviewDetails({ entry }) {
   const hero = section(entry, 0);
-  const parent = serviceAreaById.get(entry.record.pillar);
-  const [title, lead, selfCheck, book] = entry.computedText;
   const copy = (prefix) => entry.computedText.find((text) => text.startsWith(prefix));
   const verdict = copy("Verdict: ");
   const bookHref = block(hero, "a.btn").href;
   return (
-    <>
-      <ServiceHero eyebrow={parent.title} title={title} lead={lead}
-        breadcrumbs={[block(hero, "a"), { text: parent.title, href: parent.href }, { text: entry.title }]}>
-        <Button href={safe.selfCheckHref}>{selfCheck}</Button>
-        <ServiceBooking href={bookHref} about={safe.serviceName} path={safe.initialPath} variant="secondary">{book}</ServiceBooking>
-      </ServiceHero>
-      <Section className={styles.following}>
+    <details className={styles.note}>
+      <summary>{T.reviewDetails}</summary>
+      <div className={styles.detailGroup}>
         <div className={styles.builders}>
           <span className={styles.muted}>{copy("Built with")}</span>
           <ul className={styles.chips}>{safe.builders.map((builder) => <li key={builder}>{builder}</li>)}</ul>
         </div>
-      </Section>
-      <Section className={styles.following}>
-        <SectionHead eyebrow={copy("Five checks")} title={copy("What we look")} />
-        <Frame className={styles.five}>
-          {checks.map(({ name, text }, i) => (
-            <Card key={name} tint={`p${(i % 4) + 1}`} className={styles.stack}>
-              <h3>{name}</h3><p>{text}</p>
-            </Card>
-          ))}
-        </Frame>
-      </Section>
-      <Section className={styles.following}>
-        <SectionHead layout="center" eyebrow={copy("Packages")} title={copy("From a quick scan")} />
-        <Frame className={styles.five}>
-          {safe.packages.map((pack) => (
-            <Card key={pack.name} tint={pack.highlight ? "p2" : undefined} className={styles.stack}>
-              <h3>{pack.name}</h3>
-              <p>{pack.text}</p>
-              <Price showCta={false} status={pack.price ? "published" : "to-set"} price={pack.price} />
-              {pack.price ? <Button href={safe.selfCheckHref} full variant="secondary">{pack.cta}</Button> : PURCHASE_ENABLED ?
-                <ServiceBooking href={bookHref} about={safe.serviceName} path={pack.path} full variant={pack.highlight ? "primary" : "secondary"}>{pack.cta}</ServiceBooking>
-                : <EnquiryButton about={safe.serviceName} path={pack.path} full variant={pack.highlight ? "primary" : "secondary"} />}
-              {pack.price ? null : <DraftPrice note={pack.draftUnit} />}
-            </Card>
-          ))}
-        </Frame>
-      </Section>
-      <Section className={styles.following}>
-        <SectionHead eyebrow={copy("The report")} title={copy("What you get back")} />
-        <Frame className={styles.two}>
-          <Card className={styles.stack}>
-            <Category>{copy("Sample report")}</Category>
-            <h3>{verdict.slice(0, -safe.report.verdict.length)}<span className={styles.verdict}>{safe.report.verdict}</span></h3>
-            <p className={styles.muted}>{copy("Customer support agent")}</p>
-            <ul className={styles.scores}>
-              {checks.map(({ name }, i) => (
-                <li key={name}>
-                  <span>{name}</span>
-                  <meter min="0" max="100" value={safe.report.scores[i]} aria-label={name} />
-                  <b>{safe.report.scores[i]}</b>
-                </li>
-              ))}
-            </ul>
-          </Card>
-          <Card className={styles.stack}>
-            <h3>{copy("Top findings")}</h3>
-            <ol className={styles.findings}>{safe.report.findings.map(({ severity, text }) => (
-              <li key={text}><b className={styles.severity}>{severity}</b> {text}</li>
-            ))}</ol>
-            <p className={styles.muted}>{copy("Each finding comes")}</p>
-          </Card>
-        </Frame>
-        <p className={styles.muted}>{copy("We call it a review")}</p>
-      </Section>
-      <Section className={styles.following}>
-        <div className={styles.two}>
-          <SectionHead eyebrow={copy("FAQ")} title={copy("About the review.")} lead={copy("Still unsure?")}
-            action={<Button href={VOX_HREF} variant="secondary">{block(hero, "button.btn").text}</Button>} />
-          <Accordion items={safe.faq} numbered={false} defaultOpen={-1} />
+        <div className={styles.detailGroup}>
+          <DetailHeading eyebrow={copy("Five checks")} title={copy("What we look")} />
+          <Frame className={styles.five}>
+            {checks.map(({ name, text }, i) => (
+              <Card key={name} tint={`p${(i % 4) + 1}`} className={styles.stack}>
+                <h5>{name}</h5><p>{text}</p>
+              </Card>
+            ))}
+          </Frame>
         </div>
-      </Section>
-      <Closing blocks={section(entry, 3)} />
-    </>
+        <div className={styles.detailGroup}>
+          <DetailHeading layout="center" eyebrow={copy("Packages")} title={copy("From a quick scan")} />
+          <Frame className={styles.five}>
+            {safe.packages.map((pack) => (
+              <Card key={pack.name} tint={pack.highlight ? "p2" : undefined} className={styles.stack}>
+                <h5>{pack.name}</h5>
+                <p>{pack.text}</p>
+                <Price showCta={false} status={pack.price ? "published" : "to-set"} price={pack.price} />
+                {pack.price ? <Button href={safe.selfCheckHref} full variant="secondary">{pack.cta}</Button> : PURCHASE_ENABLED ?
+                  <ServiceBooking href={bookHref} about={safe.serviceName} path={pack.path} full variant={pack.highlight ? "primary" : "secondary"}>{pack.cta}</ServiceBooking>
+                  : <EnquiryButton about={safe.serviceName} path={pack.path} full variant={pack.highlight ? "primary" : "secondary"} />}
+                {pack.price ? null : <DraftPrice note={pack.draftUnit} />}
+              </Card>
+            ))}
+          </Frame>
+        </div>
+        <div className={styles.detailGroup}>
+          <DetailHeading eyebrow={copy("The report")} title={copy("What you get back")} />
+          <Frame className={styles.two}>
+            <Card className={styles.stack}>
+              <Category>{copy("Sample report")}</Category>
+              <h5>{verdict.slice(0, -safe.report.verdict.length)}<span className={styles.verdict}>{safe.report.verdict}</span></h5>
+              <p className={styles.muted}>{copy("Customer support agent")}</p>
+              <ul className={styles.scores}>
+                {checks.map(({ name }, i) => (
+                  <li key={name}>
+                    <span>{name}</span>
+                    <meter min="0" max="100" value={safe.report.scores[i]} aria-label={name} />
+                    <b>{safe.report.scores[i]}</b>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+            <Card className={styles.stack}>
+              <h5>{copy("Top findings")}</h5>
+              <ol className={styles.findings}>{safe.report.findings.map(({ severity, text }) => (
+                <li key={text}><b className={styles.severity}>{severity}</b> {text}</li>
+              ))}</ol>
+              <p className={styles.muted}>{copy("Each finding comes")}</p>
+            </Card>
+          </Frame>
+          <p className={styles.muted}>{copy("We call it a review")}</p>
+        </div>
+        <div className={styles.detailGroup}>
+          <div className={styles.two}>
+            <DetailHeading eyebrow={copy("FAQ")} title={copy("About the review.")} lead={copy("Still unsure?")}
+              action={<Button href={VOX_HREF} variant="secondary">{block(hero, "button.btn").text}</Button>} />
+            <Accordion items={safe.faq} numbered={false} defaultOpen={-1} className={styles.reviewFaq} />
+          </div>
+        </div>
+      </div>
+    </details>
   );
 }

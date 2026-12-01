@@ -4,6 +4,7 @@
 // removed because the durations are not verified.
 // Approved change (owner, Nov 26, 2026; CLAUDE.md REF-9): unverified delivery durations, speed claims, result
 // figures and agent quotes are removed or reworded. Records that held only such text are empty strings.
+// SERVICES-1 (Dec 1, 2026): added section descriptions grounded in the existing summaries and deliverables.
 
 export const servicePillars = [
   {
@@ -69,12 +70,17 @@ export const servicePillars = [
   }
 ];
 
+export function serviceHref({ pillar, id }) {
+  return `/services/${pillar}#${id}`;
+}
+
 export const services = [
   {
     "id": "ux-research",
     "pillar": "design",
     "title": "AI-driven UX research",
     "summary": "Interviews, surveys and analytics, synthesised with AI and checked by researchers.",
+    "description": "Use interviews, surveys and analytics to understand how people use your product. Researchers check the AI-assisted synthesis before it informs personas and journey maps.",
     "deliverables": [
       "Research plan and recruiting",
       "Interview and survey synthesis",
@@ -87,6 +93,7 @@ export const services = [
     "pillar": "design",
     "title": "UX, performance and accessibility audit",
     "summary": "A ranked list of what blocks your users, with the fix for each.",
+    "description": "Find where usability, accessibility or site speed gets in the way of users. The audit ranks the issues and recommends a fix for each.",
     "deliverables": [
       "Heuristic and accessibility review",
       "Speed and Core Web Vitals check",
@@ -101,6 +108,7 @@ export const services = [
     "pillar": "design",
     "title": "Product and UX design",
     "summary": "Flows and screens designed around the tasks people come to do.",
+    "description": "Design product flows around the tasks people come to do. Use wireframes, prototypes and usability testing to work through how those tasks should feel on screen.",
     "deliverables": [
       "User flows",
       "Wireframes and prototypes",
@@ -113,6 +121,7 @@ export const services = [
     "pillar": "design",
     "title": "UI and visual design",
     "summary": "Interfaces that look finished and stay consistent.",
+    "description": "Define the visual direction for your interface and apply it across detailed screens. Component specifications give the people building the interface a consistent design to work from.",
     "deliverables": [
       "Visual direction",
       "High-fidelity screens",
@@ -125,6 +134,7 @@ export const services = [
     "pillar": "design",
     "title": "Website design and build",
     "summary": "Sites structured around what visitors need, set up for search and AI answers.",
+    "description": "Plan the site around what visitors need to find and do. We design and build it with a content structure that supports search and AI answer engines.",
     "deliverables": [
       "Sitemap and content plan",
       "Design and build in Framer, Webflow or code",
@@ -139,6 +149,7 @@ export const services = [
     "pillar": "design",
     "title": "Design systems and DesignOps",
     "summary": "Tokens, components and the workflow that keeps them used.",
+    "description": "Document shared design decisions as tokens and reusable components. Set up a DesignOps workflow so the team can use and maintain the system in day-to-day work.",
     "deliverables": [
       "Tokens and component library",
       "Documentation",
@@ -154,6 +165,7 @@ export const services = [
     "pillar": "design",
     "title": "Nano tools and MVPs",
     "summary": "Small tools built around one problem. Some are already in the marketplace.",
+    "description": "Start with one clearly defined problem and build a small tool around it. Depending on the project, we hand over the working tool or host it.",
     "deliverables": [
       "Problem framing",
       "A working tool",
@@ -166,6 +178,7 @@ export const services = [
     "pillar": "design",
     "title": "White-label support for agencies",
     "summary": "Design and AI capacity under your agency’s name.",
+    "description": "Add design and AI capacity under your agency?s name. Dedicated designers work within your existing process and brand, with flexible monthly capacity.",
     "deliverables": [
       "Dedicated designers",
       "Your process and brand",
@@ -178,6 +191,7 @@ export const services = [
     "pillar": "ai",
     "title": "Custom agents and workflows",
     "summary": "Agents built around your process, your tools and your approval rules.",
+    "description": "Map your process and build agents and workflows around the tools your team uses. Human approval checkpoints and Sage checks follow the rules you set for the workflow.",
     "deliverables": [
       "Process mapping",
       "Agent and workflow build",
@@ -192,6 +206,7 @@ export const services = [
     "pillar": "ai",
     "title": "AI workspace setup",
     "summary": "Claude, ChatGPT, Grok or Muse set up properly for your team: projects, skills, connectors and permissions.",
+    "description": "Configure your team?s AI workspace around the way people work and the access they need. Set up projects, skills, custom instructions and connections to the tools your team uses.",
     "deliverables": [
       "Workspace and permissions",
       "Skills and custom instructions",
@@ -204,6 +219,7 @@ export const services = [
     "pillar": "ai",
     "title": "Multi-tool AI orchestration",
     "summary": "Make the AI tools you already pay for work together, end to end.",
+    "description": "Review how your existing AI tools fit into a single workflow. We design and test the handoffs between tools, then hand the workflow over to your team.",
     "deliverables": [
       "Tool audit",
       "Orchestration design",
@@ -218,6 +234,7 @@ export const services = [
     "pillar": "ai",
     "title": "Team enablement and training",
     "summary": "Hands-on sessions so your team uses AI well, and safely.",
+    "description": "Give people hands-on practice with AI for the work they do in their role. Workshops cover prompts, skills and when to apply your team?s usage policy.",
     "deliverables": [
       "Role-based workshops",
       "Prompt and skill libraries",
@@ -230,6 +247,7 @@ export const services = [
     "pillar": "brand",
     "title": "SEO and AEO",
     "summary": "Get found on Google and quoted in AI answers from ChatGPT, Perplexity, Gemini and Claude.",
+    "description": "Review the technical setup of your site for search and structure pages around the questions people ask. Track search visibility and citations in AI answers to see how the content is being found.",
     "deliverables": [
       "Technical SEO audit and fixes",
       "Answer-ready pages and structured data",
@@ -244,6 +262,7 @@ export const services = [
     "pillar": "brand",
     "title": "Brand identity",
     "summary": "Positioning, logo, colour and type that hold together.",
+    "description": "Define how your brand is positioned, then translate that direction into a logo, colour and typography system. Brand guidelines capture those decisions for future design work.",
     "deliverables": [
       "Brand strategy",
       "Identity system",
@@ -258,6 +277,7 @@ export const services = [
     "pillar": "brand",
     "title": "Brand assets and guidelines",
     "summary": "Templates and rules so every teammate and every agent stays on brand.",
+    "description": "Give teammates and agents a shared set of templates, assets and writing guidance. An organised asset library and a voice and tone guide make the rules easier to apply across materials.",
     "deliverables": [
       "Template library",
       "Voice and tone guide",
@@ -272,6 +292,7 @@ export const services = [
     "pillar": "brand",
     "title": "Launch asset kits",
     "summary": "Everything a product launch needs, designed as one set.",
+    "description": "Create a coordinated set of visuals for a product launch. The same design direction runs through landing page assets, emails and ad creatives.",
     "deliverables": [
       "Launch visuals",
       "Landing page assets",
@@ -286,6 +307,7 @@ export const services = [
     "pillar": "brand",
     "title": "Social media creatives",
     "summary": "On-brand posts and carousels on a steady rhythm.",
+    "description": "Create a monthly set of on-brand posts and carousels. Your team gets reusable templates and an approval workflow for reviewing new creative.",
     "deliverables": [
       "Monthly creative set",
       "Templates for your team",
@@ -300,6 +322,7 @@ export const services = [
     "pillar": "brand",
     "title": "Content systems",
     "summary": "A content engine your team runs, with Quill and Scout doing the heavy lifting.",
+    "description": "Set up a content strategy, calendar and workflow your team can run. Configure Scout for research and Quill for content tasks within that workflow.",
     "deliverables": [
       "Content strategy",
       "Calendar and workflow",
@@ -315,6 +338,7 @@ export const services = [
     "pillar": "safe",
     "title": "Safe AI Review",
     "summary": "Is your AI ready to ship? We check it and give a clear verdict.",
+    "description": "We check your AI agent or app across five areas and give a verdict on whether it is ready to ship. The report brings together scores, ranked findings and a plan for fixes.",
     "deliverables": [
       "Verdict: ship, fix or don’t ship",
       "Scores across five areas",
@@ -330,6 +354,7 @@ export const services = [
     "pillar": "safe",
     "title": "AI usage policy and guardrails",
     "summary": "Clear rules for how your team and your agents use AI.",
+    "description": "Set clear rules for how staff and agents use AI in your organisation. Capture those rules in a policy and a short staff guide, with guardrail settings for the tools in scope.",
     "deliverables": [
       "Policy document",
       "Staff one-pager",
@@ -344,6 +369,7 @@ export const services = [
     "pillar": "safe",
     "title": "Release-by-release reviews",
     "summary": "A Safe AI check before every major release.",
+    "description": "Review your AI before each major release and check for regressions. Track how findings change from one release to the next in a trend report.",
     "deliverables": [
       "A review per release",
       "Regression checks",
