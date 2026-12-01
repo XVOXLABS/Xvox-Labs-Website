@@ -8,7 +8,7 @@
 
 ## Release (Dec 1, 2026)
 
-The owner explicitly authorised committing all completed work, pushing `phase-4-homepage`, merging it into `main` (history preserved, no force push) and the Production deployment, for team review. Git and the Vercel dashboard are authoritative for the release commit and deployment result. This section supersedes the later "uncommitted", "not pushed" and "Production contact sending is disabled" notes.
+**Current instruction (owner, Dec 1, latest): release work happens only on `home-prive`; push only `origin/home-prive` and deploy it as a Vercel Preview. Do not push or merge to `main`, and do not deploy to Production.** This replaces an earlier instruction the same day that authorised a merge into `main` and a Production deployment; neither was done (`main` stays `9ab7d7e`). The work was committed as `59c2962`, pushed to `phase-4-homepage` under that earlier instruction, and `home-prive` was created from it. Git and the Vercel dashboard are authoritative for commits and deployment results. This section supersedes the later "uncommitted", "not pushed" and "Production contact sending is disabled" notes.
 
 **Included:** SERVICES-1 and SERVICES-2 (below), REF-14 and REF-15, the Services button alignment fix, and:
 
@@ -24,7 +24,7 @@ The owner explicitly authorised committing all completed work, pushing `phase-4-
 
 **Not completed (deferred by the owner for after the release):** the dark-button state suite, the all-page arrow sweep, the simulated-provider contact suite on the final form, the older feature suites and a full accessibility scan. A homepage suite reported 168/187: its sentence comparison and its "mascots must not overlap" rule do not suit the restored prototype layout.
 
-**Open before relying on the live site:**
+**Open before relying on a deployed site:**
 
 - **Production contact sending is ON** (`GET /api/contact` returned `{"enabled":true}` on Dec 1). Recipient, Resend domain verification and delivery are unverified and the privacy notice is a placeholder. The release did not change any environment or Resend setting. Confirm that `CONTACT_FORM_TO` and `CONTACT_FORM_FROM` are not set in Vercel.
 - `PuzzleStage.jsx` can log "Cannot read properties of null" after leaving the homepage (present before this release).

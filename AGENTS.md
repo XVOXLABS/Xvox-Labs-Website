@@ -120,6 +120,8 @@ Framer is **not** a design reference: do not use it unless the owner asks for it
 
 16. Owner decisions of Dec 1, 2026 (details in `CLAUDE.md` "Release (Dec 1, 2026)"): one shared arrow icon (REF-16); white buttons with orange hover on dark panels (REF-17); the "Ways to buy" cards and the contact design follow the owner's own screenshots; Pricing is not in the navbar; the hero mascots are smaller than the prototype's.
 
+**Current release branch (owner, Dec 1, 2026):** `home-prive`, Vercel Preview only. No push or merge to `main` and no Production deployment without new explicit approval.
+
 **Contact links:** navbar "Book a call" opens `/book`; every other link to `/book` opens the shared contact popup (`components/sections/shared/ContactModal`). Use the shared `ContactForm` and `ContactPanels`; never add a second contact form or sending path.
 
 The prototype governs design and layout with the approved exceptions above (REF-11). Where an approved exception causes a problem, report it and ask.
