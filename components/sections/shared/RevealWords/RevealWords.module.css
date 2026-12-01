@@ -11,3 +11,7 @@
 .dark[data-state="out"] .word {
   color: #8a8a8a;
 }
+
+.whole {
+  white-space: nowrap;
+}

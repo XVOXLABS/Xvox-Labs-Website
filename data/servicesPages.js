@@ -21,11 +21,13 @@ export function serviceRelated(entry) {
   };
 }
 
-// SERVICES-2 (Dec 1, 2026): labels and navigation copy for the owner-approved Option D layout.
+// SERVICES-3 (Dec 1, 2026): labels and navigation copy for the owner's category page reference.
 export const servicesText = {
-  areaCard: "Service",
+  // Overview page (owner's design, Dec 1, 2026): supporting text beside the heading, and the one dot colour that
+  // differs from the area's own (Safe AI is purple there, Relay's agent colour).
+  hubLead: "Human-led projects in design, AI automation, brand and Safe AI.",
+  areaDots: { safe: "#8A5CF6" },
   explore: "Explore {name}",
-  more: "+{count} more",
   sisterCompany: "Sister company",
   bookPath: "Not sure yet",
   priceNote: "Fixed after a 30-minute call.",
@@ -35,7 +37,10 @@ export const servicesText = {
   indexTitle: "Pick the help you need.",
   automationIntro: "Four human-led services, plus packaged automation when you don’t need a custom build.",
   deliverables: "What you get",
-  relatedMaterials: "Pair it with automation and ready-made pieces",
+  relatedMaterials: "Similar in the Marketplace",
+  seeAll: { label: "See all", href: "/marketplace" },
+  onThisPage: "On this page",
+  serviceCount: "{count} services",
   relatedSolutionLabel: "Solution",
   otherServices: "Other services",
   bookingBannerTitle: "Human-led projects with clear scope.",
@@ -47,11 +52,6 @@ export const servicesText = {
     summary: "Ready solutions by department, staffed by agents.",
     action: "Browse Solutions",
     href: "/solutions",
-  },
-  shortTitles: {
-    "custom-agents": "Custom agents",
-    orchestration: "AI orchestration",
-    training: "Team enablement",
   },
 };
 

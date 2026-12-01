@@ -40,6 +40,10 @@ Read this file before any task. Then read [`CLAUDE.md`](CLAUDE.md) (project know
 - Never invent business information, pricing, claims or functionality. If something is missing, ask.
 - Do not change approved designs, content, wording, prices or behaviour without approval.
 - Content lives in `data/` (copied verbatim from the prototype); never type content inside components. Approved removals and rewordings are noted at the top of the changed files.
+- Section headings: use `SectionHeader`/`SectionHead` so labelled headings get the shared two-column layout; do not build separate heading layouts.
+- Exception (owner, Dec 1, 2026): the services headings on the homepage and `/services` follow the owner's reference with their own layout (SERVICES-4, SERVICES-5).
+- Exception (owner, Dec 1, 2026): the homepage How it works label carries an orange dot (HOW-1).
+- Corner radius: use only `--radius-frame`, `--radius-card`, `--radius-inner`, `--radius-control` (all buttons and fields) and `--radius-tag`, plus 50% and 999px for existing circles and pills (`CLAUDE.md`, "Corner radius scale").
 - Design values live as tokens in `app/globals.css`; components use tokens, not new raw values, unless the value is documented.
 - Demo mode: where there is no approved backend, forms, the quiz, the cart and the checkout never claim that something was sent, saved, emailed, ordered or paid. Use the demo wording (“Demo mode: nothing was stored in this view.”). The contact form (approved backend) may say a message was sent only after the server confirms that the email provider accepted it; while sending is switched off it stays in demo mode. API keys are read only on the server from environment variables; never hardcode them. Never store visitor submissions without approval, and never log them. See `CLAUDE.md` §8.
 - Logo: use the owner-supplied file `public/brand/xvox-logo.png` exactly as it is (no recolouring, redrawing, cropping or re-saving). It appears in the header only; the footer keeps the text “Xvox Labs” unless the owner approves otherwise.
@@ -58,7 +62,7 @@ Read this file before any task. Then read [`CLAUDE.md`](CLAUDE.md) (project know
 | Safe AI · `/services/safe` | `safe-review`, `ai-policy`, `release-reviews` |
 
 - Keep exact titles, concise descriptions grounded in existing capabilities, supported deliverables, and applicable existing CTAs in the service sections. The full title mapping is in `CLAUDE.md` §8. Preserve the mega menu, mobile category links, self-check, booking context and sticky-header clearance on service jumps.
-- The approved Option D reference governs the four category layouts (SERVICES-2). Keep the numbered desktop rail, compact mobile selector, active-section tracking, reduced-motion support, deliverable panels, and related resource cards. The AI Automation banner also supports `#packaged-automation`. See `CLAUDE.md` §8.
+- The owner's category page reference governs the four category layouts (SERVICES-3, supersedes Option D). Keep the "On this page" panel, the per-service description, deliverables and marketplace cards, active-section tracking, reduced-motion support and `#packaged-automation`. See `CLAUDE.md` §8.
 
 **Core behaviour**
 1. Don't assume. Don't hide confusion. Surface trade-offs.

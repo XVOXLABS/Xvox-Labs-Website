@@ -4,6 +4,8 @@
 // hidden + reason "placeholder" = not shown publicly (decision Nov 21, 2026); text kept for reference.
 // Approved change (owner, Nov 26, 2026; CLAUDE.md REF-9): unverified delivery durations, speed claims, result
 // figures and agent quotes are removed or reworded. Records that held only such text are empty strings.
+// Approved change (owner, Dec 1, 2026): the services heading reads "Expert work, led by people."; the card
+// label and "+{count} more" chip text are removed with the new card design.
 
 export const page = {
   "prototypeRoute": "#home",
@@ -662,7 +664,7 @@ export const page = {
         },
         {
           "tag": "h2.big",
-          "text": "Expert work, when you need people too."
+          "text": "Expert work, led by people."
         },
         {
           "tag": "p.lead",
@@ -1654,7 +1656,9 @@ export const interactive = {
   // Lead under the "Ways to buy" heading (owner's designs, Dec 1, 2026).
   "ladderLead": "Every option shows how much we take on, from a free plan to a team that runs it for you.",
   // Service-area cards (prototype pillarCard): chip label, overflow chip and footer link.
-  "serviceCard": { "label": "Service", "more": "+{count} more", "explore": "Explore {name}" },
+  "serviceCard": { "explore": "Explore {name}" },
+  // How it works illustration (owner's design, Dec 1, 2026).
+  "howSteps": { "toggleLabel": "Approvals on" },
   // Image alt text from the prototype homepage (forkSection). Other homepage images use alt="".
   "imageAlt": {
     "forkTeam": "The Xvox agents working together around one table"

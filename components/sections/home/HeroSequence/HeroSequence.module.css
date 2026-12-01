@@ -52,7 +52,8 @@
   z-index: 1;
   padding-inline: 16px;
   text-align: center;
-  transform: translateY(clamp(36px, 8vh, 128px));
+  /* Close to the scripted position: just above the agent row (see heroMotion.js) */
+  transform: translateY(max(36px, calc(100vh - var(--header-space) - var(--agent-width) * 0.6 - var(--fs-display) * 2 - 200px)));
   will-change: transform;
 }
 
@@ -216,7 +217,7 @@
   left: 50%;
   bottom: -10px;
   padding: 5px 10px;
-  border-radius: 7px;
+  border-radius: var(--radius-tag);
   background: #222222;
   color: var(--color-on-dark);
   font-size: 12px;

@@ -3,7 +3,7 @@
   align-items: center;
   gap: 5px;
   padding: 10px 15px;
-  border-radius: var(--radius-badge);
+  border-radius: var(--radius-tag);
   background: var(--color-badge);
   color: var(--color-ink);
   font-size: 13px;

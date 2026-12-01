@@ -30,12 +30,14 @@ export const PHONE_GAP_RATIO = 0.7;
 // The starting row is drawn a little smaller than the prototype's (owner, Dec 1, 2026): agent size and
 // spacing shrink together, so the row stays centred with the same overlap between neighbours.
 export const ROW_SCALE = 0.78;
-// Share of the spare height left above the heading on desktop and tablet (within limits), and above the
-// whole group on phones. The CSS fallbacks in HeroSequence.module.css use matching values.
-export const HERO_TOP_SHARE = 0.35;
+// Where the hero text sits (owner's reference, Dec 1, 2026). Landscape: just above the agents peeking from
+// the bottom of the screen, HERO_GAP from the top of their row, but never below the middle of the screen
+// (on tall screens the agents then rise to stay HERO_GAP below the text) and never closer than HERO_TOP_MIN
+// to the header. Phones and portrait screens: text and agents form one group, with STACK_TOP_SHARE of the spare
+// height above it. The CSS fallbacks in HeroSequence.module.css use matching values.
+export const HERO_GAP = 26;
 export const HERO_TOP_MIN = 36;
-export const HERO_TOP_MAX = 128;
-export const PHONE_TOP_SHARE = 0.4;
+export const STACK_TOP_SHARE = 0.4;
 
 // Agent size and spacing in the starting row (prototype S0 / gap), by stage width.
 export function agentRow(width) {

@@ -48,7 +48,7 @@
   align-items: center;
   gap: 8px;
   padding-inline: 12px;
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   box-shadow: inset 0 0 0 1px var(--color-ink-faint);
 }
@@ -95,7 +95,7 @@
   min-height: 44px;
   padding: 8px 10px;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   background: none;
   color: var(--color-ink);
   font-size: 15px;
@@ -161,7 +161,7 @@
   min-height: 44px;
   padding: 8px 10px;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   background: var(--color-frame);
   color: var(--color-ink);
   font: inherit;
@@ -184,7 +184,7 @@
 
 .sourceNote {
   padding: 8px 16px;
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-inner);
   background: var(--color-frame);
 }
 
@@ -221,7 +221,7 @@
   align-items: center;
   gap: 16px;
   padding: 22px 24px;
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-card);
   background: var(--color-dark);
   color: var(--color-on-dark);
 }
@@ -276,7 +276,7 @@
 
 .chip {
   padding: 6px 12px;
-  border-radius: var(--radius-badge);
+  border-radius: var(--radius-tag);
   background: var(--color-frame);
   font-size: 13px;
 }
@@ -293,7 +293,7 @@
   place-items: center;
   min-height: 440px;
   overflow: hidden;
-  border-radius: var(--radius-frame);
+  border-radius: var(--radius-card);
 }
 
 .bigGlyph {
@@ -321,7 +321,7 @@
   gap: 14px;
   min-width: 0;
   padding: clamp(20px, 3vw, 34px);
-  border-radius: var(--radius-frame);
+  border-radius: var(--radius-card);
   background: var(--color-surface);
   overflow-wrap: anywhere;
 }
@@ -387,7 +387,7 @@
   flex: none;
   width: 20px;
   height: 20px;
-  border-radius: 6px;
+  border-radius: var(--radius-tag);
   background: var(--color-frame);
   font-size: 11px;
 }
@@ -400,7 +400,7 @@
 
 .tools li {
   padding: 6px 10px;
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-tag);
   background: var(--color-control);
 }
 
@@ -414,7 +414,7 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  border-radius: var(--radius-frame);
+  border-radius: var(--radius-card);
   padding: 26px;
 }
 
@@ -431,7 +431,7 @@
   gap: 12px;
   min-height: 44px;
   padding: 14px 16px;
-  border-radius: var(--radius-row);
+  border-radius: var(--radius-inner);
   background: var(--color-surface);
 }
 

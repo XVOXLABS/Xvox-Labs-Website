@@ -181,7 +181,7 @@
 @media (max-width: 620px) {
   .intro,
   .panel {
-    border-radius: 20px;
+    border-radius: var(--radius-card);
   }
 
   .intro {

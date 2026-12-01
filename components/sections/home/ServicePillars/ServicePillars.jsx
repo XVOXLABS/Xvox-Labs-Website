@@ -1,21 +1,19 @@
 import Link from "next/link";
 import Appear from "@/components/motion/Appear/Appear";
+import Button from "@/components/ui/Button/Button";
 import Card from "@/components/ui/Card/Card";
-import Category from "@/components/ui/Category/Category";
 import Frame from "@/components/ui/Frame/Frame";
 import Section from "@/components/ui/Section/Section";
 import { interactive } from "@/data/pages/home";
-import { servicePillars, services } from "@/data/services";
-import { block, blocksByTag, homeSection } from "@/lib/content";
-import SectionHead from "../../shared/SectionHead/SectionHead";
+import { servicePillars } from "@/data/services";
+import { servicesForArea, servicesText } from "@/data/servicesPages";
+import { block, blocksByTag, fill, homeSection } from "@/lib/content";
+import RevealWords from "../../shared/RevealWords/RevealWords";
 import styles from "./ServicePillars.module.css";
 import ArrowLabel, { Arrow } from "@/components/ui/Arrow/Arrow";
 
-const serviceById = Object.fromEntries(services.map((sv) => [sv.id, sv]));
-const MAX_CHIPS = 4;
-
-// Section 8: "Expert work, when you need people too." Four tinted service-area cards
-// (prototype pillarCard) and the Xvox Studio note (internal /studio route; external URL pending).
+// Section 8: heading and supporting text side by side, then four service-area cards in a grey frame
+// (owner's design, Dec 1, 2026) and the Xvox Studio note (internal /studio route; external URL pending).
 export default function ServicePillars() {
   const s = homeSection(8);
   const links = blocksByTag(s, "a.pil");
@@ -27,29 +25,33 @@ export default function ServicePillars() {
   const t = interactive.serviceCard;
   return (
     <Section>
-      <SectionHead layout="row" eyebrow={block(s, "span.eb2").text} title={block(s, "h2.big").text} lead={block(s, "p.lead").text} />
+      <header className={styles.head}>
+        <div>
+          <p className={styles.label}>{block(s, "span.eb2").text}</p>
+          <h2><RevealWords text={block(s, "h2.big").text} /></h2>
+        </div>
+        <p className={styles.lead}>{block(s, "p.lead").text}</p>
+      </header>
       <Frame className={styles.grid}>
         {servicePillars.map((p, i) => {
-          const chips = p.serviceIds.slice(0, MAX_CHIPS).map((id) => serviceById[id].title);
-          const extra = p.serviceIds.length - MAX_CHIPS;
+          const rows = servicesForArea(p.id);
+          const headingId = `home-area-${p.id}`;
           return (
             <Appear key={p.id} delay={i * 70} className={styles.cell}>
-              <Card href={links[i].href} tint={p.tint} className={styles.card}>
-                <Category color={p.color}>{t.label}</Category>
-                <h3 className={styles.title}>{p.name}</h3>
+              <Card as="article" padding="lg" aria-labelledby={headingId} className={styles.card}>
+                <p className={styles.meta}>
+                  <span className={styles.dot} style={{ background: servicesText.areaDots[p.id] ?? p.color }} aria-hidden="true" />
+                  <b>{String(i + 1).padStart(2, "0")}</b>
+                  <span>{fill(servicesText.serviceCount, { count: rows.length })}</span>
+                </p>
+                <h3 id={headingId} className={styles.title}>{p.name}</h3>
                 <p className={styles.text}>{p.line}</p>
-                <span className={styles.chips}>
-                  {chips.map((c) => (
-                    <span key={c} className={styles.chip}>
-                      {c}
-                    </span>
+                <ul className={`${styles.rows} ${rows.length > 4 ? styles.paired : ""}`.trim()} role="list">
+                  {rows.map((row) => (
+                    <li key={row.href}><Link href={row.href}><span>{row.title}</span><Arrow /></Link></li>
                   ))}
-                  {extra > 0 ? <span className={styles.chip}>{t.more.replace("{count}", extra)}</span> : null}
-                </span>
-                <span className={styles.more}>
-                  <span>{t.explore.replace("{name}", p.name)}</span>
-                  <Arrow />
-                </span>
+                </ul>
+                <Button href={links[i].href} className={styles.explore} arrow>{fill(t.explore, p)}</Button>
               </Card>
             </Appear>
           );

@@ -8,7 +8,7 @@
 }
 
 .item {
-  border-radius: var(--radius-row);
+  border-radius: var(--radius-inner);
   background: var(--color-surface);
 }
 
@@ -20,7 +20,7 @@
   padding: 24px;
   cursor: pointer;
   list-style: none;
-  border-radius: var(--radius-row);
+  border-radius: var(--radius-inner);
 }
 
 .summary::-webkit-details-marker {
@@ -40,7 +40,7 @@
   flex-shrink: 0;
   width: 32px;
   height: 32px;
-  border-radius: var(--radius-button-sm);
+  border-radius: var(--radius-control);
   background: var(--color-black);
 }
 

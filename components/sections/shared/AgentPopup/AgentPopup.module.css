@@ -13,7 +13,7 @@ dialog.dialog {
   max-height: calc(100dvh - 2 * var(--preview-inset));
   overflow: auto;
   overscroll-behavior: contain;
-  border-radius: 26px;
+  border-radius: var(--radius-frame);
   background: var(--color-bg);
 }
 
@@ -69,7 +69,7 @@ dialog.dialog::backdrop {
   width: 44px;
   height: 44px;
   border: 1px solid var(--preview-edge);
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   background: var(--color-frame);
   color: var(--color-ink);
   font-size: 14px;
@@ -90,7 +90,7 @@ dialog.dialog::backdrop {
   align-self: stretch;
   margin: 0;
   padding: 10px 13px;
-  border-radius: 14px 14px 14px 4px;
+  border-radius: var(--radius-inner) var(--radius-inner) var(--radius-inner) 4px;
   background: var(--color-surface);
   font-size: 14px;
   line-height: 21px;
@@ -164,7 +164,7 @@ dialog.dialog::backdrop {
 
 .cell {
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-inner);
   background: var(--color-bg);
 }
 
@@ -210,7 +210,7 @@ dialog.dialog::backdrop {
   flex: none;
   width: 20px;
   height: 20px;
-  border-radius: 6px;
+  border-radius: var(--radius-tag);
   background: var(--color-frame);
   font-size: 11px;
 }
@@ -223,7 +223,7 @@ dialog.dialog::backdrop {
 
 .chip {
   padding: 7px 10px;
-  border-radius: var(--radius-button-sm);
+  border-radius: var(--radius-tag);
   background: var(--color-bg);
   box-shadow: inset 0 0 0 1px var(--color-frame);
   font-size: 13px;
@@ -246,7 +246,7 @@ dialog.dialog::backdrop {
   gap: 12px;
   padding: 14px 16px;
   border: 1px solid var(--preview-edge);
-  border-radius: 14px;
+  border-radius: var(--radius-inner);
   background: var(--color-surface);
   color: var(--color-ink);
   font-size: 15px;

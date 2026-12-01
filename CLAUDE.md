@@ -6,6 +6,54 @@
 
 **Read "Release (Dec 1, 2026)" first; it supersedes earlier status notes.** Last verified against the code and Git on **Dec 1, 2026** on `phase-4-homepage`. The Services restructure and Option D category redesign are in the working tree (SERVICES-1 and SERVICES-2 below). REF-14 (`80edb77`) and REF-15 (`f643717`) remain local commits. Other sections reflect the date stated in them.
 
+## Footer update (Dec 1, 2026, requested; uncommitted on `home-prive`)
+
+The footer "Book a call" button is removed (navbar and other buttons unchanged; the footer data block stays). Latest layout (owner's design): a row under the columns holds the email form on the left and Instagram, YouTube and LinkedIn on the right; the wordmark is centred; a divider sits above the copyright. At 900px and below the brand block spans the full width, followed by that row and two link columns (`data/footer.js`, `SubscribeForm.jsx`, `SocialLinks.jsx`). **No subscription service exists:** the form validates the address, sends and stores nothing, and shows "Demo mode: this form doesn't send or store anything yet." The brand icons are inline SVG (lucide-react has none; no package added). At 620px and below the first column takes a full row. Footer checks (latest layout) 540/540 at 12 widths on three pages; lint, build and `git diff --check` pass.
+
+## Team Preview release 2 (Dec 1, 2026, requested)
+
+The owner asked to commit the approved work after `58da1f3` (footer, corner radius, hero position, section headings, SERVICES-3 to SERVICES-7, HOW-1 and the flat model chips) and push `home-prive` for a Vercel Preview only: no push or merge to `main`, no Production deployment, no change to Resend, email settings, environment variables or backend. The "uncommitted on `home-prive`" notes below describe the state before this release; Git is authoritative for the commit and Vercel for the deployment.
+
+## Flat model chips (Dec 1, 2026, requested; uncommitted on `home-prive`)
+
+The drop shadow under the model chips in the How it works model panel is removed. Nothing else changed.
+
+## HOW-1: homepage How it works section (Dec 1, 2026, owner's reference; uncommitted on `home-prive`)
+
+Four white cards in a grey frame (four across from 1200px, two from 810px, one below): orange number, heading, the existing text and a line illustration in a bordered box (checklist, stacked blocks, toggle labelled "Approvals on", report with a check). The tinted cards, gradients and hover lift are removed. The label has an orange dot (an exception to REF-14 for this section) and the heading is larger. The numbers use the accent darkened for contrast. The `/how-it-works` page is unchanged. Checks: 113/113 at 14 widths, including the button at 1440 and 390px and accessibility scans.
+
+## SERVICES-7: Other services cards (Dec 1, 2026, owner's reference; uncommitted on `home-prive`)
+
+The three "Other services" cards on each category page are white (the area tints are removed) in the same grey frame; content, filtering and links are unchanged. Between 810 and 899px the card side padding and link text are slightly smaller so each link stays on one line. Checks: 272/272 at 15 widths on all four pages, including links at 1440 and 390px and accessibility scans.
+
+## SERVICES-6: category page closing banner (Dec 1, 2026, owner's reference; uncommitted on `home-prive`)
+
+The four category pages end with a light peach panel (`--tint-p2`, frame radius): the existing heading, description and two buttons on the left and the Scout, Relay and Sage stills on the right from 810px, below the buttons on phones. "Book a call" is white on this panel and keeps the site hover. Shared component `components/sections/shared/ServiceCta`; it replaces the SERVICES-3 closing card. The `/services` overview and homepage closing blocks are unchanged. Checks: 318/318 at 13 widths, including popup, Ask Vox, hover and accessibility scans at 390 and 1440px.
+
+## SERVICES-5: homepage services section (Dec 1, 2026, owner's reference; uncommitted on `home-prive`)
+
+The homepage section uses the SERVICES-4 card design: orange-dot "Services" label, heading "Expert work, led by people." (replaces "Expert work, when you need people too."), the existing supporting text on the right from 810px, and four white cards in a grey frame with every service as a linked row and a black "Explore {name}" button. The tinted cards, tags and "+4 more" are removed; the Xvox Studio note stays. Its heading layout is its own, not the shared two-column one. Only `home/ServicePillars` and `data/pages/home.js` changed. Checks: 369/369 at 12 widths, including all links and accessibility scans at 390 and 1440px. The known `PuzzleStage` error was logged on each navigation away from the homepage.
+
+## SERVICES-4: overview page layout (Dec 1, 2026, owner's reference; uncommitted on `home-prive`)
+
+`/services` only: an orange-dot "Services" label and the heading on the left with the supporting text (`hubLead`, replacing the earlier lead) and the two existing buttons on the right; a grey frame of four white cards (dot, number, service count, description, one linked row per service to its section, black "Explore {name}" button). Safe AI's dot is purple on this page. The Studio band, ready-made heading and closing block are unchanged, and so is the homepage services section. Checks: 357/357 at 11 widths, including every row and button link and accessibility scans at 390 and 1440px.
+
+## SERVICES-3: category page layout (Dec 1, 2026, owner's reference; uncommitted on `home-prive`)
+
+Supersedes the SERVICES-2 (Option D) layout. Each of the four category pages: breadcrumb and hero with a compact "On this page" panel (service list and count, beside the title from 1024px); the existing "Pick the help you need." heading; one grey frame per service with the description card, the "What you get" card and, where related data exists, a "Similar in the Marketplace" card with "See all"; a light banner (packaged automation keeps `#packaged-automation`; it is no longer listed in the panel); the four steps; the page's closing words and buttons as one card; the other three categories as cards with service counts, and the Studio link. Routes, anchors, redirects, service text, buttons, Safe AI details and popup topics are unchanged. The sticky rail and horizontal selector are removed. The site has no dark theme. Checks: 1344/1344 across 9 widths, with scoped accessibility scans at 390 and 1440px.
+
+## Two-column section headings (Dec 1, 2026, requested; uncommitted on `home-prive`)
+
+Every section heading with a label (level 2, `stack` or `row` layout of `SectionHeader`) shows the label at the container's left edge and the heading block (heading, description, action) ending at its right edge, from 700px; below that they stack. `HugBlock.jsx` narrows the block to its longest line. Heroes, centred, side (heading beside a button) and closing headings, the two question lists beside accordions and the pricing questions column (`split={false}`) keep their layouts. This supersedes the owner's earlier stacked tablet heading for Ways to buy. Checked on all 105 routes at 320 to 1920px.
+
+## Hero position (Dec 1, 2026, owner's reference; uncommitted on `home-prive`)
+
+Positioning only (`HeroSequence` JSX, CSS, `heroMotion.js`). Landscape: the text block sits 26px above the agent row (`HERO_GAP`), no lower than the screen's middle (the agents then rise to follow it) and no closer than 36px to the header. Phones and portrait screens: text and agents form one group with the agents directly below the buttons. The scroll lift now always clears the whole text block. Checked at 13 sizes: scroll sequence and reduced motion 52/52.
+
+## Corner radius scale (Dec 1, 2026, requested; uncommitted on `home-prive`)
+
+One radius per kind of element, tokens in `app/globals.css`: `--radius-frame` 32px (24px below 810px) for section containers, grey frames and popups; `--radius-card` 24px for cards, large images and menu panels; `--radius-inner` 16px for boxes, rows and tiles inside a card; `--radius-control` 10px for every button, input, select, tab and menu item; `--radius-tag` 6px for labels, badges and non-button chips. Circles (50%), pills (999px), chat bubble tails, 2–3px decoration, the hero icon tile, illustration SVGs and panels joined inside one rounded container are the exceptions. The earlier panel, row, pill, badge, button, small-button and tab tokens are removed (this supersedes those prototype radii and the field and button radii of the contact design). The global focus style no longer changes an element's radius. Use only these tokens in new CSS. Owner request (same day): the How it works "An example implementation" frame uses the card radius (24px) and its white list the inner radius (16px); other grey frames stay at the frame radius.
+
 ## Release (Dec 1, 2026)
 
 **Current instruction (owner, Dec 1, latest): release work happens only on `home-prive`; push only `origin/home-prive` and deploy it as a Vercel Preview. Do not push or merge to `main`, and do not deploy to Production.** This replaces an earlier instruction the same day that authorised a merge into `main` and a Production deployment; neither was done (`main` stays `9ab7d7e`). The work was committed as `59c2962`, pushed to `phase-4-homepage` under that earlier instruction, and `home-prive` was created from it. Git and the Vercel dashboard are authoritative for commits and deployment results. This section supersedes the later "uncommitted", "not pushed" and "Production contact sending is disabled" notes.

@@ -39,7 +39,7 @@
   min-height: 44px;
   padding: 10px 14px;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--color-frame);
   color: var(--color-ink);
   font-size: 14px;
@@ -51,7 +51,7 @@
   place-items: center;
   width: 24px;
   height: 24px;
-  border-radius: 7px;
+  border-radius: var(--radius-tag);
   background: var(--color-surface);
   font-style: normal;
 }
@@ -88,7 +88,7 @@
   gap: 16px;
   min-width: 0;
   padding: clamp(14px, 2vw, 20px);
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-card);
   background: var(--color-surface);
   overflow-wrap: anywhere;
 }
@@ -152,7 +152,7 @@
   min-width: 0;
   min-height: 190px;
   padding: 12px;
-  border-radius: 16px;
+  border-radius: var(--radius-inner);
   background: var(--color-bg);
 }
 
@@ -174,7 +174,7 @@
   min-height: 96px;
   padding: 8px;
   border: 2px dashed color-mix(in srgb, var(--color-ink) 50%, var(--color-bg));
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: none;
   color: var(--color-ink-muted);
   font-size: 13px;
@@ -284,7 +284,7 @@ div.drop {
   position: relative;
   display: flex;
   align-items: stretch;
-  border-radius: 14px;
+  border-radius: var(--radius-inner);
   background: var(--color-bg);
   box-shadow: inset 0 0 0 1px var(--color-frame);
 }
@@ -296,7 +296,7 @@ div.drop {
   min-height: 52px;
   padding: 6px 4px 6px 10px;
   border: 0;
-  border-radius: 14px 0 0 14px;
+  border-radius: var(--radius-inner) 0 0 var(--radius-inner);
   background: none;
   color: var(--color-ink);
   font-size: 14px;
@@ -319,7 +319,7 @@ div.drop {
   inset-block-start: -9px;
   inset-inline-end: 6px;
   padding: 2px 6px;
-  border-radius: 5px;
+  border-radius: var(--radius-tag);
   background: var(--color-accent);
   color: var(--color-ink);
   font-size: 10px;
@@ -344,7 +344,7 @@ div.drop {
   width: 40px;
   height: 40px;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--color-frame);
 }
 
@@ -378,7 +378,7 @@ div.drop {
   width: max-content;
   max-width: min(280px, 80vw);
   padding: 10px 12px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--color-dark);
   color: var(--color-on-dark);
   font-size: 12px;
@@ -455,7 +455,7 @@ div.drop {
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--color-frame);
 }
 
@@ -479,7 +479,7 @@ div.drop {
 
 .chips li {
   padding: 6px 10px;
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-tag);
   background: var(--color-control);
   font-size: 13px;
 }
@@ -501,7 +501,7 @@ div.drop {
   align-self: flex-start;
   justify-self: start;
   padding: 4px 10px;
-  border-radius: var(--radius-badge);
+  border-radius: var(--radius-tag);
   background: var(--color-surface);
   font-size: 13px;
 }
@@ -521,7 +521,7 @@ div.drop {
   gap: 12px;
   min-height: 44px;
   padding: 12px 14px;
-  border-radius: var(--radius-row);
+  border-radius: var(--radius-inner);
   background: var(--color-surface);
 }
 

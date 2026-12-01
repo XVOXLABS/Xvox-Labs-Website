@@ -350,7 +350,7 @@ export function DetailSections({ entry }) {
       ) : null}
       <Section className={styles.following}>
         <div className={styles.faq}>
-          <SectionHead eyebrow={block(questions, "span.eyebrow").text} title={block(questions, "h2.big").text}
+          <SectionHead split={false} eyebrow={block(questions, "span.eyebrow").text} title={block(questions, "h2.big").text}
             lead={block(questions, "p.lead").text} action={<Button href={VOX_HREF} variant="secondary">{block(questions, "button.btn").text}</Button>} />
           <Accordion items={faq} numbered={false} defaultOpen={-1} />
         </div>

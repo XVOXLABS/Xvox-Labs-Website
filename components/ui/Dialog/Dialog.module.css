@@ -41,7 +41,7 @@
   width: min(400px, calc(100vw - 32px));
   height: min(640px, calc(100vh - 32px));
   margin: 0;
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-frame);
 }
 
 .sheet[open] {
@@ -82,6 +82,6 @@
     height: 100dvh;
     max-width: none;
     max-height: none;
-    border-radius: 0;
+    border-radius: var(--radius-frame);
   }
 }

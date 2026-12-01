@@ -57,16 +57,12 @@
   --ls-h3: -0.03em;
 
   /* Shape */
-  --radius-frame: 32px;
-  --radius-card: 24px;
-  --radius-panel: 20px;
-  --radius-row: 16px;
-  --radius-pill: 14px;
-  --radius-badge: 12px;
-  --radius-button: 10px;
-  --radius-button-sm: 8px;
-  --radius-tab: 9px;
-  --radius-tag: 5px;
+  /* Corner radius, one value per kind of element (owner, Dec 1, 2026). Circles use 50% and pills 999px. */
+  --radius-frame: 32px; /* section containers, grey frames, popups */
+  --radius-card: 24px; /* cards, large images, menu panels */
+  --radius-inner: 16px; /* boxes, rows and tiles inside a card */
+  --radius-control: 10px; /* every button, input, select, tab and menu item */
+  --radius-tag: 6px; /* small labels, badges and chips that are not buttons */
 
   /* Depth */
   --shadow-nav: rgba(39, 30, 90, 0.12) 0 2px 2px 0;
@@ -195,7 +191,6 @@ a {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: 6px;
 }
 
 /* Utilities */
@@ -217,7 +212,7 @@ a {
   left: 12px;
   z-index: 1000;
   padding: 12px 18px;
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-control);
   background: var(--color-black);
   color: var(--color-on-dark);
   font-size: 15px;

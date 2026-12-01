@@ -1,3 +1,26 @@
+/* Label with an orange dot, and a larger heading */
+.head .label {
+  gap: 10px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.875rem;
+  letter-spacing: 0;
+}
+
+.label::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.head h2 {
+  font-size: clamp(34px, 4.4vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
 div.grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -5,68 +28,89 @@ div.grid {
 
 .cell {
   display: flex;
+  min-width: 0;
 }
 
-/* Prototype .stp: tinted card, illustration panel rising from the bottom edge */
-.step {
+.step.step {
   width: 100%;
-  min-height: 340px;
-  padding: 26px 28px 0;
-  overflow: hidden;
-  gap: 6px;
+  min-width: 0;
+  gap: 0;
+  padding: 24px;
+}
+
+/* The accent, darkened so the small figures stay readable on white */
+.number {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 20px;
+  color: color-mix(in srgb, var(--color-accent) 78%, var(--color-ink));
 }
 
 .title {
-  font-size: 19px;
-  line-height: 24px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  margin-block-start: 12px;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 32px;
+  letter-spacing: -0.02em;
 }
 
 .text {
-  font-size: 14px;
-  line-height: 21px;
+  margin-block: 14px 16px;
+  font-size: 0.875rem;
+  line-height: 22px;
   color: var(--color-ink-muted);
 }
 
 .shot {
-  display: grid;
-  place-items: center;
-  flex: 1;
-  width: min(86%, 400px);
-  min-height: 200px;
-  margin: 24px auto 0;
+  display: block;
+  height: 192px;
+  margin-block-start: auto;
   overflow: hidden;
-  border-radius: 16px 16px 0 0;
-  background: var(--color-surface);
-  box-shadow:
-    0 18px 40px -18px rgba(0, 0, 0, 0.25),
-    0 0 0 6px rgba(255, 255, 255, 0.6);
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-inner);
+  background: var(--color-bg);
 }
 
 .shot svg {
-  width: 78%;
-  height: auto;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-@media (hover: hover) {
-  .step:hover .shot {
-    transform: translateY(-10px);
-  }
+.outline {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 4;
 }
 
-/* The "run" ring turns slowly (prototype: 16s); stopped by the global reduced-motion rule */
-.spin {
-  transform-box: view-box;
-  transform-origin: 110px 80px;
-  animation: spin 16s linear infinite;
+.grey {
+  fill: var(--color-line);
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+.ink {
+  fill: var(--color-ink);
+}
+
+.orange {
+  fill: var(--color-accent);
+}
+
+.white {
+  fill: var(--color-surface);
+}
+
+.tick {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.toggleLabel {
+  fill: var(--color-ink-muted);
+  font-size: 19px;
+  font-weight: 600;
 }
 
 @media (max-width: 1199px) {

@@ -17,7 +17,8 @@ export default function RevealWords({ text, tone = "light" }) {
     <span ref={ref} className={`${styles.words} ${styles[tone]}`} data-state={state}>
       {words.map((word, i) => (
         <span key={`${word}-${i}`} className={styles.word} style={{ "--i": i }}>
-          {word}
+          {/* A hyphenated word never breaks at its hyphen */}
+          {word.includes("-") ? <span className={styles.whole}>{word}</span> : word}
           {i < words.length - 1 ? " " : ""}
         </span>
       ))}

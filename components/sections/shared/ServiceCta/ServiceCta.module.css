@@ -1,0 +1,80 @@
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  padding: 32px 24px;
+  border-radius: var(--radius-frame);
+  background: var(--tint-p2);
+}
+
+.words {
+  min-width: 0;
+}
+
+.words h2 {
+  max-width: none;
+  font-size: clamp(30px, 3.5vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.words h2 + p {
+  max-width: 44ch;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.whole {
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* The secondary button is white on the peach panel; its hover state is the site's. */
+.panel .book {
+  background: var(--color-surface);
+}
+
+@media (hover: hover) {
+  .panel .book:hover {
+    background: var(--color-ink);
+  }
+}
+
+.mascots {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.mascots img {
+  width: clamp(72px, calc(28vw - 10px), 120px);
+  height: auto;
+}
+
+.mascots img + img {
+  margin-inline-start: -4px;
+}
+
+@media (min-width: 810px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 48px 40px;
+  }
+
+  .mascots img {
+    width: clamp(80px, 9.5vw, 120px);
+  }
+}
+
+@media (min-width: 1200px) {
+  .panel {
+    padding: 52px 56px;
+  }
+}

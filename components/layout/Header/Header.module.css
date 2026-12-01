@@ -41,7 +41,7 @@
   min-height: 40px;
   padding: 10px;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   background: none;
   color: var(--color-ink);
   font-family: var(--font-sans);
@@ -90,7 +90,7 @@
 .actions .action {
   min-height: 34px;
   padding: 9px 14px;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   font-size: 14px;
 }
 
@@ -101,7 +101,7 @@
   min-height: 34px;
   padding: 0 10px 0 12px;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   background: var(--color-control);
   color: var(--color-ink);
   font-size: 14px;
@@ -115,7 +115,7 @@
   min-width: 20px;
   height: 20px;
   padding: 0 5px;
-  border-radius: 6px;
+  border-radius: var(--radius-tag);
   background: var(--color-control-active);
   color: var(--color-on-dark);
   font-size: 11px;
@@ -132,7 +132,7 @@
   height: 44px;
   padding: 0 14px;
   border: 0;
-  border-radius: var(--radius-badge);
+  border-radius: var(--radius-control);
   background: var(--color-control-active);
   box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.6);
   color: var(--color-on-dark);

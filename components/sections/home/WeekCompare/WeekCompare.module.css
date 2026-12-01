@@ -62,7 +62,7 @@ div.grid {
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--color-line);
-  border-radius: 28px;
+  border-radius: var(--radius-frame);
   background: transparent;
 }
 

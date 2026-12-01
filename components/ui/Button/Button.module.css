@@ -6,7 +6,7 @@
   min-height: 39px;
   padding: 12px 18px;
   border: 0;
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-control);
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 15px;
@@ -22,13 +22,13 @@
 .small {
   min-height: 34px;
   padding: 9px 14px;
-  border-radius: var(--radius-button-sm);
+  border-radius: var(--radius-control);
 }
 
 .accent {
   min-height: 52px;
   padding: 0 22px;
-  border-radius: var(--radius-badge);
+  border-radius: var(--radius-control);
 }
 
 /* Site-wide colours (REF-10). Primary: black, orange on hover. Secondary: light grey, black on hover. */

@@ -13,7 +13,7 @@
 /* Framer logo-strip tile (same look as the Phase 3 style-guide strip) */
 .tile {
   padding: 14px 22px;
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-control);
   border: 1px solid var(--color-frame);
   background: var(--color-surface);
   font-size: 15px;

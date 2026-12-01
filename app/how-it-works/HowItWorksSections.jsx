@@ -90,7 +90,7 @@ function Delivery({ blocks }) {
     <Section className={styles.following}>
       {/* The prototype heading was the duration, so the introduction line is the heading */}
       <SectionHead eyebrow={block(blocks, "span.eyebrow").text} title={block(blocks, "p.lead").text} />
-      <Frame>
+      <Frame className={styles.delivery}>
         <ol className={styles.timeline}>
           {blocksByTag(blocks, "b").map(({ text }, i) => (
             <li key={text} className={styles.phase}>
@@ -140,7 +140,7 @@ export default function HowItWorksSections({ entry }) {
       </Section>
       <MissionBoardSection blocks={section(8)} id="build-sec" fullScreen />
       <Section className={styles.following} containerClassName={styles.two}>
-        <Head blocks={questions} lead action={<Button href={VOX_HREF} variant="secondary">{block(questions, "button.btn").text}</Button>} />
+        <Head split={false} blocks={questions} lead action={<Button href={VOX_HREF} variant="secondary">{block(questions, "button.btn").text}</Button>} />
         <Accordion items={faq} numbered={false} defaultOpen={-1} />
       </Section>
       <AgentClosing blocks={section(10)} />

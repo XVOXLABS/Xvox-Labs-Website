@@ -9,7 +9,7 @@ import { VOX_HREF } from "@/lib/actions";
 import { agentImageSize } from "@/lib/agentImages";
 import { block, blocksByTag, homeSection } from "@/lib/content";
 import AgentPopup from "../../shared/AgentPopup/AgentPopup";
-import { DONE_AT, HERO_TOP_MAX, HERO_TOP_MIN, HERO_TOP_SHARE, PHONE_TOP_SHARE, SETTLE, SMOOTHING, START_ROTATION, agentRow, clamp, eio, eout, phase } from "./heroMotion";
+import { DONE_AT, HERO_GAP, HERO_TOP_MIN, SETTLE, SMOOTHING, STACK_TOP_SHARE, START_ROTATION, agentRow, clamp, eio, eout, phase } from "./heroMotion";
 import styles from "./HeroSequence.module.css";
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
@@ -73,24 +73,30 @@ export default function HeroSequence() {
       const W = stick.clientWidth;
       const H = stick.clientHeight;
       const vh = H / 100;
-      const lift = eio(clamp(q / 0.24)) * 62 * vh;
       const sy = (1 - eout(clamp((q - 0.05) / 0.22))) * 58 * vh;
       sent.style.transform = `translate(-50%, -50%) translateY(${sy}px)`;
       const sr = stick.getBoundingClientRect();
       bandRef.current.style.transform = `translateY(${-sr.top}px)`;
       const Hv = Math.min(H, window.innerHeight - Math.max(0, sr.top));
       const { narrow, size, gap } = agentRow(W);
+      // Phones and portrait screens: the agents follow the text instead of peeking from the bottom edge.
+      const stacked = narrow || Hv > W;
       const h1m = h1Ref.current;
       const ctm = ctaRef.current;
       const mobVis = ctm && h1m ? ctm.offsetTop + ctm.offsetHeight - h1m.offsetTop : 300;
-      let wallY = 0;
+      // Height of the tallest agent, then the text position: the agents are placed relative to it.
+      const wallY = Math.max(...flyers.map((f) => f.offsetHeight || size));
+      const vt = h1m ? h1m.offsetTop : 0;
+      const vb = ctm ? ctm.offsetTop + ctm.offsetHeight : hero.offsetHeight;
+      const top = stacked
+        ? Math.max(16, (Hv - mobVis - wallY * 0.8 - 18) * STACK_TOP_SHARE) - vt
+        : Math.max(HERO_TOP_MIN - vt, Math.min(Hv - wallY * 0.58 - HERO_GAP - vb, (Hv - (vb - vt)) / 2 - vt));
       flyers.forEach((f, i) => {
         const fh = f.offsetHeight || size;
-        const mobTop = narrow ? Math.max(16, (Hv - mobVis - fh * 0.8 - 18) * PHONE_TOP_SHARE) : 0;
+        const mobTop = stacked ? Math.max(16, (Hv - mobVis - fh * 0.8 - 18) * STACK_TOP_SHARE) : 0;
         const x0 = W / 2 + (i - 2) * gap - size / 2;
-        const y0 = narrow ? mobTop + mobVis + 18 : Hv - fh * 0.58;
+        const y0 = stacked ? mobTop + mobVis + 18 : Math.min(Hv - fh * 0.58, top + vb + HERO_GAP);
         const s0 = i === 2 ? 1 + 0.09 * eout(clamp(q / 0.06)) : 1;
-        wallY = Math.max(wallY, fh);
         const t1 = target(i, size, fh, sr);
         const ta = clamp((q - 0.05 - i * 0.045) / 0.2);
         const x = x0 + (t1.x - x0) * eio(ta);
@@ -99,13 +105,8 @@ export default function HeroSequence() {
         const rot = START_ROTATION[i] * (1 - eio(ta));
         f.style.transform = `translate(${x}px, ${y - f.offsetTop}px) scale(${sc}) rotate(${rot}deg)`;
       });
-      // Place the hero so its buttons sit just above the peeking agents.
-      const vt = h1m ? h1m.offsetTop : 0;
-      const vb = ctm ? ctm.offsetTop + ctm.offsetHeight : hero.offsetHeight;
-      const head = Hv - wallY * (narrow ? 0.62 : 0.58) + wallY * 0.06;
-      const top = narrow
-        ? Math.max(16, (Hv - mobVis - wallY * 0.8 - 18) * PHONE_TOP_SHARE) - vt
-        : Math.max(HERO_TOP_MIN, Math.min(HERO_TOP_MAX, (head - (vb - vt)) * HERO_TOP_SHARE)) - vt;
+      // The text leaves the screen completely before the team sentence arrives.
+      const lift = eio(clamp(q / 0.24)) * Math.max(62 * vh, top + vb + 24);
       // Use the same layout origin before and after hydration. Only the painted position moves.
       hero.style.transform = `translateY(${top - hero.offsetTop - lift}px)`;
       const lit = Math.round(clamp((q - 0.1) / 0.32) * words.length);

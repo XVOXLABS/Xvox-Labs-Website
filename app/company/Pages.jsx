@@ -93,7 +93,7 @@ export function PricingPage({ entry }) {
       <Section className={styles.following}>
         <div className={styles.faqLayout}>
           <div className={styles.faqHead}>
-            <SectionHead eyebrow={block(faq, "span.eyebrow").text} title={block(faq, "h2.big").text} />
+            <SectionHead split={false} eyebrow={block(faq, "span.eyebrow").text} title={block(faq, "h2.big").text} />
             <p>{block(faq, "p.lead").text}</p>
             <Button href={VOX_HREF} variant="secondary" className={styles.tall}>{block(faq, "button.btn").text}</Button>
           </div>

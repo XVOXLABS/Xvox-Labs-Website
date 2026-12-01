@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 import styles from "./services.module.css";
 
 function sectionFor(hash) {
@@ -8,8 +9,7 @@ function sectionFor(hash) {
   return section?.hasAttribute("data-service-section") ? section : null;
 }
 
-export default function ServiceIndex({ label, entries }) {
-  const indexRef = useRef(null);
+export default function ServiceIndex({ label, entries, heading, count }) {
   const [active, setActive] = useState(null);
 
   useEffect(() => {
@@ -21,7 +21,8 @@ export default function ServiceIndex({ label, entries }) {
     function updateActive() {
       frame = 0;
       const header = document.querySelector("body > header");
-      const start = (header?.getBoundingClientRect().bottom ?? 0) + 32;
+      // A section counts once its top reaches the upper third of the screen under the header.
+      const start = (header?.getBoundingClientRect().bottom ?? 0) + window.innerHeight / 3;
       let current = first;
       for (const section of sections) {
         if (!section || section.getBoundingClientRect().top > start) break;
@@ -76,22 +77,16 @@ export default function ServiceIndex({ label, entries }) {
     };
   }, [entries]);
 
-  useEffect(() => {
-    const nav = indexRef.current;
-    const link = nav.querySelector('[aria-current="location"]');
-    if (!link || nav.scrollWidth <= nav.clientWidth) return;
-    const offset = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
-    nav.scrollLeft = offset;
-  }, [active]);
-
   return (
-    <nav ref={indexRef} className={styles.serviceIndex} aria-label={label} data-service-index>
+    <nav className={styles.serviceIndex} aria-label={label} data-service-index>
+      <p className={styles.indexHead}><span>{heading}</span><b>{count}</b></p>
       <ol role="list">
         {entries.map(({ id, href, title, number }) => (
           <li key={id}>
             <a href={href} aria-current={(active ?? entries[0].id) === id ? "location" : undefined}>
               <span className={styles.serviceNumber} aria-hidden="true">{number}</span>
-              {title}
+              <span className={styles.indexTitle}>{title}</span>
+              <Arrow />
             </a>
           </li>
         ))}

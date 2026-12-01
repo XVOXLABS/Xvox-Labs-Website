@@ -8,7 +8,7 @@
   gap: 10px;
   padding: 6px 16px 6px 6px;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-control-active);
   color: var(--color-on-dark);
   font-size: 15px;
@@ -25,7 +25,7 @@
 }
 
 .face {
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-control);
   background: #dce6ff;
 }
 
@@ -54,7 +54,7 @@
   width: max-content;
   max-width: 240px;
   padding: 11px 14px;
-  border-radius: 14px 14px 4px 14px;
+  border-radius: var(--radius-inner) var(--radius-inner) 4px var(--radius-inner);
   background: var(--color-surface);
   color: var(--color-ink);
   font-size: 14px;
@@ -94,7 +94,7 @@ dialog.dialog {
     height: min(660px, calc(100vh - 96px));
     max-width: none;
     max-height: none;
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-frame);
     box-shadow:
       0 30px 80px -20px rgba(0, 0, 0, 0.45),
       inset 0 0 0 1px var(--color-line);
@@ -150,7 +150,7 @@ dialog.dialog {
   width: 34px;
   height: 34px;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   background: #222222;
   color: #ffffff;
   font-size: 14px;
@@ -231,7 +231,7 @@ dialog.dialog {
 .message {
   max-width: 88%;
   padding: 11px 14px;
-  border-radius: 14px 14px 14px 4px;
+  border-radius: var(--radius-inner) var(--radius-inner) var(--radius-inner) 4px;
   background: var(--color-surface);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   font-size: 15px;
@@ -241,7 +241,7 @@ dialog.dialog {
 }
 
 .me {
-  border-radius: 14px 14px 4px 14px;
+  border-radius: var(--radius-inner) var(--radius-inner) 4px var(--radius-inner);
   background: var(--color-control-active);
   color: var(--color-on-dark);
 }
@@ -306,7 +306,7 @@ dialog.dialog {
 .slot {
   padding: 8px 12px;
   border: 0;
-  border-radius: var(--radius-button-sm);
+  border-radius: var(--radius-control);
   font-size: 14px;
   line-height: 18px;
   font-weight: 500;
@@ -350,7 +350,7 @@ dialog.dialog {
   min-height: 34px;
   padding: 9px 14px;
   border: 0;
-  border-radius: var(--radius-button-sm);
+  border-radius: var(--radius-control);
   font-size: 14px;
   line-height: 16px;
   font-weight: 500;
@@ -407,7 +407,7 @@ dialog.dialog {
 
 .card {
   padding: 14px;
-  border-radius: var(--radius-row);
+  border-radius: var(--radius-inner);
   background: var(--color-surface);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
@@ -426,7 +426,7 @@ dialog.dialog {
 
 .rep section {
   padding: 14px 16px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-inner);
   background: var(--color-bg);
 }
 
@@ -493,7 +493,7 @@ dialog.dialog {
   min-height: 44px;
   padding: 10px 12px;
   border: 1px solid rgba(15, 15, 15, 0.14);
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-ink);
   font-size: 15px;
@@ -503,7 +503,7 @@ dialog.dialog {
 .field select:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 1px;
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-control);
 }
 
 .error {
@@ -556,7 +556,7 @@ dialog.dialog {
   min-height: 44px;
   padding: 10px 12px;
   border: 1px solid var(--color-line);
-  border-radius: 11px;
+  border-radius: var(--radius-control);
   background: var(--color-bg);
   resize: none;
   font-size: 15px;
@@ -567,7 +567,7 @@ dialog.dialog {
   min-width: 68px;
   padding: 0 14px;
   border: 0;
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-control);
   background: var(--color-ink);
   color: var(--color-on-dark);
   font-size: 16px;

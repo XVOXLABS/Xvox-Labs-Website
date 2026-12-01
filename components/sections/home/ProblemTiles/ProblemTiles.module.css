@@ -19,7 +19,7 @@ div.grid {
   display: block;
   aspect-ratio: 5 / 4;
   overflow: hidden;
-  border-radius: var(--radius-row);
+  border-radius: var(--radius-card);
   background: var(--color-frame);
   margin-bottom: 6px;
 }
@@ -92,7 +92,7 @@ div.grid {
 
 .grid .media {
   margin-bottom: 0;
-  border-radius: 22px;
+  border-radius: var(--radius-card);
 }
 
 .grid .arrow {
