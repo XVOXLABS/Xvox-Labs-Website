@@ -120,7 +120,7 @@ export default function PuzzleStage() {
                 ref={(el) => (pieceRefs.current[i] = el)}
                 href={tags[i].href}
                 className={styles.piece}
-                style={{ "--i": i, zIndex: i + 1 }}
+                style={{ "--i": i, "--ratio": h / w, zIndex: i + 1 }}
                 data-agent-target=""
                 aria-label={tags[i].text}
                 onPointerEnter={(e) => swap(e, agent, true)}

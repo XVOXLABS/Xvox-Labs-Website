@@ -1,4 +1,3 @@
-import Link from "next/link";
 import SafeAiBox from "@/components/sections/home/SafeAiBox/SafeAiBox";
 import SectionHead from "@/components/sections/shared/SectionHead/SectionHead";
 import BuyingLadder from "@/components/sections/shared/BuyingLadder/BuyingLadder";
@@ -16,9 +15,8 @@ import { WaitlistForm, TopicLink } from "./Interactions";
 import { bookForm } from "./bookForm";
 import ContactPanels from "@/components/sections/shared/ContactPanels/ContactPanels";
 import { Cell, Cells, Closing, Intro } from "./Shared";
-import RuleCards from "./RuleCards";
 import styles from "./company.module.css";
-import ArrowLabel, { Arrow } from "@/components/ui/Arrow/Arrow";
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 
 const TINTS = ["p1", "p2", "p3", "p4"];
 
@@ -149,35 +147,6 @@ export function TrustPage({ entry }) {
       <SafeAiBox />
       <Closing blocks={closing} />
     </>
-  );
-}
-
-// ---- /about ---------------------------------------------------------------------------------
-export function AboutPage({ entry }) {
-  // The four team cards and their placeholder note (section 1) stay in the data and are not shown until the
-  // real team details exist (owner, Dec 2, 2026).
-  const [head, , rules, , closing] = [0, 1, 2, 3, 4].map((i) => sectionBlocks(entry, i));
-  const [book, how] = blocksByTag(head, "a.btn");
-  const links = pairs(sectionBlocks(entry, 3));
-  return (
-    <div className={styles.tightPage}>
-      <Intro blocks={head}>
-        <Button href={book.href}>{book.text}</Button>
-        <Button href={how.href} variant="secondary">{how.text}</Button>
-      </Intro>
-      <Section className={styles.following}>
-        <SectionHead eyebrow={block(rules, "span.eyebrow").text} title={block(rules, "h2.big").text} />
-        <RuleCards rules={pairs(rules)} />
-      </Section>
-      <Section className={styles.following}>
-        <Cells cols={3}>
-          {links.map(({ title, text }, i) => (
-            <Cell key={title} as={Link} href={T.aboutLinks[i]}><h3><ArrowLabel>{title}</ArrowLabel></h3><p>{text}</p></Cell>
-          ))}
-        </Cells>
-      </Section>
-      <Closing blocks={closing} compact />
-    </div>
   );
 }
 

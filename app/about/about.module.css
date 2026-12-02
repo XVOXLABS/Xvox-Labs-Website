@@ -1,0 +1,410 @@
+.page {
+  --section-pad-y: clamp(48px, 6.5vw, 96px);
+}
+
+.following.following,
+.linkSection.linkSection {
+  padding-block-start: 0;
+}
+
+.linkSection.linkSection {
+  padding-block-end: 16px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions :is(a, button) {
+  min-height: 44px;
+  white-space: normal;
+}
+
+.actions .primaryAction,
+.actions .primaryAction:hover {
+  color: var(--color-surface);
+}
+
+.servicesGrid.servicesGrid,
+.navigationGrid.navigationGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.purposeStatement,
+.purposeValues,
+.service,
+.teamSurface,
+.navigationCard,
+.closing {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+}
+
+.purposeStatements {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: inherit;
+}
+
+.purposeStatement {
+  padding: clamp(20px, 3vw, 42px);
+}
+
+.purposeStatement h2 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.purposeStatement p {
+  max-width: 46ch;
+  margin-block-start: 16px;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  text-wrap: pretty;
+}
+
+.purposeValues {
+  padding: clamp(20px, 3vw, 42px) clamp(12px, 2vw, 24px);
+}
+
+.valuesHeading {
+  margin-block-end: clamp(20px, 3vw, 36px);
+  text-align: center;
+}
+
+.valuesHeading h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+}
+
+.valuesList {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.value {
+  min-width: 0;
+  padding-inline: clamp(12px, 1.6vw, 24px);
+  text-align: center;
+}
+
+.value:focus-visible {
+  outline-offset: -2px;
+  border-radius: var(--radius-control);
+}
+
+.value h3,
+.service h3,
+.profile h3,
+.navigationCard h2 {
+  line-height: 1.25;
+}
+
+.value h3 {
+  margin-block-end: 6px;
+  font-size: var(--fs-h5);
+  font-weight: 600;
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+.purposeStatement p,
+.value p,
+.service p,
+.profile p,
+.profile small,
+.navigationCard p {
+  color: var(--color-ink-muted);
+}
+
+@media (min-width: 1200px) {
+  .value + .value {
+    border-inline-start: 1px solid var(--color-line);
+  }
+}
+
+@media (min-width: 810px) and (max-width: 1199px) {
+  .valuesList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 24px;
+  }
+
+  .value:not(:nth-child(3n + 1)) {
+    border-inline-start: 1px solid var(--color-line);
+  }
+}
+
+.service {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-block-size: 230px;
+  padding: clamp(16px, 2vw, 26px);
+  border: 1px solid var(--color-line);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.service:focus-within {
+  border-color: var(--color-accent);
+}
+
+.serviceIcon,
+.cardArrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--color-control);
+  border-radius: var(--radius-inner);
+}
+
+.service h3 {
+  font-size: var(--fs-h5);
+}
+
+.serviceLink {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+  margin-block: auto -8px;
+  font-weight: 600;
+}
+
+.serviceLink span {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.allServices,
+.navigationCard {
+  text-decoration: none;
+}
+
+.allServices .linkRow {
+  width: 100%;
+  margin-block-start: auto;
+}
+
+.linkRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cardArrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  /* Restore the dark foreground once the orange background has faded out. */
+  transition: background-color var(--dur-fast) var(--ease-out), color 0s var(--dur-fast);
+}
+
+.allServices .cardArrow {
+  color: var(--color-surface);
+  background: var(--color-ink);
+}
+
+.teamSurface {
+  display: grid;
+  gap: clamp(20px, 3vw, 36px);
+  padding: clamp(18px, 3vw, 40px);
+}
+
+.teamTabs > [role="tablist"] {
+  flex-wrap: wrap;
+  justify-content: center;
+  overflow: visible;
+}
+
+.teamTabs [role="tab"] {
+  min-height: 44px;
+  background: var(--color-control);
+  color: var(--color-ink);
+}
+
+.teamTabs [role="tab"][aria-selected="true"] {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.teamTabs > [role="tabpanel"] {
+  margin-block-start: clamp(20px, 3vw, 32px);
+}
+
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 48px) clamp(12px, 2vw, 28px);
+  align-items: start;
+}
+
+.profile {
+  min-width: 0;
+  text-align: center;
+}
+
+.portraitFrame {
+  position: relative;
+  width: min(100%, 210px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  margin-block-end: 10px;
+}
+
+.portraitFrame::before {
+  content: "";
+  position: absolute;
+  inset: 19% 0 0;
+  background: var(--color-frame);
+  border-radius: var(--radius-inner);
+}
+
+.portrait {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 8%;
+  width: 84%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-inner);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.profile h3 {
+  font-size: var(--fs-h5);
+  font-weight: 700;
+}
+
+.profile small {
+  display: block;
+  margin-block-start: 4px;
+}
+
+.navigationCard {
+  padding: clamp(12px, 2vw, 22px);
+  min-height: 80px;
+}
+
+.navigationCard h2 {
+  font-size: inherit;
+  font-weight: 600;
+  margin-block-end: 3px;
+}
+
+.closing.closing {
+  padding: clamp(20px, 4vw, 48px);
+}
+
+.closing h2 {
+  max-width: none;
+}
+
+:is(.navigationCard, .allServices):focus-visible .cardArrow {
+  background: var(--color-accent);
+  color: var(--color-surface);
+  transition-delay: 0s;
+}
+
+@media (hover: hover) {
+  .service:hover {
+    border-color: var(--color-accent);
+  }
+
+  :is(.navigationCard, .allServices):hover .cardArrow {
+    background: var(--color-accent);
+    color: var(--color-surface);
+    transition-delay: 0s;
+  }
+
+  .profile:hover .portrait {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardArrow {
+    transition-delay: 0s;
+  }
+
+  .profile:hover .portrait {
+    transform: none;
+  }
+}
+
+@media (max-width: 1199px) {
+  .teamGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .servicesGrid.servicesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 809px) {
+  .navigationGrid.navigationGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .purposeStatements {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .teamGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 390px) and (max-width: 809px) {
+  .valuesList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+
+  .value {
+    padding-inline: 8px;
+  }
+
+  .value:nth-child(even) {
+    border-inline-start: 1px solid var(--color-line);
+  }
+}
+
+@media (max-width: 389px) {
+  .teamGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .valuesList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .value {
+    padding: 12px 0;
+  }
+
+  .value + .value {
+    border-block-start: 1px solid var(--color-line);
+  }
+}
+
+@media (max-width: 560px) {
+  .servicesGrid.servicesGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service {
+    min-block-size: 0;
+  }
+}

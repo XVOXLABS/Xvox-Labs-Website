@@ -6,6 +6,84 @@
 
 **Read "Release (Dec 1, 2026)" first; it supersedes earlier status notes.** Last verified against the code and Git on **Dec 1, 2026** on `phase-4-homepage`. The Services restructure and Option D category redesign are in the working tree (SERVICES-1 and SERVICES-2 below). REF-14 (`80edb77`) and REF-15 (`f643717`) remain local commits. Other sections reflect the date stated in them.
 
+## Alternating Service capability rows (Dec 2, 2026, verified locally on `home-prive`)
+
+The four category pages share 21 alternating capability rows with a dashed middle line from 810 px. Below 810 px, the copy and illustration stack in reading order. The service badges are removed. The separate build process, category heroes, banners, Safe AI disclosure, closing CTAs and related navigation carry through. Service descriptions, headings, deliverables and actions use the existing content. Each service has its own decorative SVG scene with CSS animations on individual parts. The existing visibility and reduced-motion hooks keep animations paused off-screen and render still pictures when reduced motion is preferred.
+
+Chrome passed 816 assertions across 320, 390, 810, 1024, 1200 and 1440 px. Checks covered all 21 compositions, visible and off-screen animation states, reduced motion, copy and CTA comparison against the previous build, booking topic and Vox interactions, 21 legacy redirects, direct-link focus and sticky-header clearance for all service fragments. Desktop and phone layouts and a montage of all 21 rendered illustrations were reviewed. Lint, the production build and `git diff --check` passed. The update is local and ready for owner review.
+
+## About orange hover states (Dec 2, 2026, verified locally on `home-prive`)
+
+The About hero and closing primary buttons use pure white labels and icons at rest and on orange hover. The All Services and navigation-card arrows use pure white on their orange hover and keyboard focus backgrounds. Inactive Team filters use pure white text on orange hover. These foregrounds stay white during the background transition. Reduced motion clears the return delay. The existing service links use an orange foreground on their unchanged background.
+
+Chrome passed 623 state and transition assertions covering all 23 visible or keyboard-focusable controls in About's content at 390, 810 and 1440 px. It also passed 298 About regression assertions at six widths, including filters, links, booking and Vox. Lint, the production build and `git diff --check` passed. The update is local and ready for owner review.
+
+Team filter follow-up (Dec 2, 2026). Inactive filters keep their neutral grey background and dark text on hover. Selected filters keep their dark background and white text. The filters use the shared color transitions. Chrome passed 626 state checks at phone, tablet and desktop sizes and 304 About regression checks at six widths. Lint and production build passed.
+
+## About typography and theme (Dec 2, 2026, verified locally on `home-prive`)
+
+About continues to inherit Inter and use the shared hero, section headings and buttons. Mission and Vision use the responsive H3 tokens for card headings, and compact values, service, profile and navigation titles use a common 1.25 line height. Team filters use the global control, ink, surface and accent tokens. The original natural-color photos sit in front of the global light-grey frame shade. The adjustment is scoped to `app/about/about.module.css`.
+
+Chrome passed 171 cross-page typography and theme assertions against Home, Services and Solutions and 298 About regression assertions at 320, 390, 810, 1024, 1200 and 1440 px. The prior production build matched the current About copy, images, heading structure and controls. Lint, the production build and `git diff --check` passed. The change is local and ready for owner review.
+
+## Services category heroes (Dec 2, 2026, verified locally on `home-prive`)
+
+All four category heroes use the standard container width, a `64ch` lead measure, and a shorter gap before the service heading. The shared “On this page” panel and its active-link tracking were removed. `ServiceFragments.jsx` preserves focus, repeat jumps and reduced-motion behavior for links to individual services. The existing anchors, section cards and CTAs carry through.
+
+Chrome passed 248 assertions across the four categories and six widths from 320 to 1440 px. The suite compared hero copy, service content and CTAs against the previous build, verified all 21 legacy redirects and checked direct anchors, same-page and cross-category jumps, booking and Vox. Lint, the production build and `git diff --check` passed. The change is local and ready for owner review.
+
+## About team portrait grid (Dec 2, 2026, verified locally on `home-prive`)
+
+The team section uses one white surface with the centered “Meet Our Team” heading and the visible stock-profile notice. The nine approved stock portraits are cropped in grayscale over soft orange shapes. The role, sample name and stock label appear under each portrait. The founder is first in every filter. The grid uses four columns from 1200 px, three from 810 px, two from 390 px and one below 390 px. The existing filters support keyboard navigation. Portrait hover movement respects reduced motion.
+
+Chrome passed 246 About checks and 234 Mission, Vision and Values regression checks at 320, 390, 810, 1024, 1200 and 1440 px. Desktop, tablet and phone screenshots were reviewed against the reference. Lint, production build and `git diff --check` passed. The work is local and ready for owner review. The sample profiles can be replaced when the owner provides verified team details and portraits.
+
+Follow-up (Dec 2, 2026). Team portrait shapes use solid `#FF5A1F`. Selected filters use the same orange with dark text. Keyboard focus and inactive-filter hover use orange outlines. Chrome passed 265 checks across the same six widths. Lint and the production build passed. The update is local and ready for owner review.
+
+Four-shade palette (Dec 2, 2026). Team portrait shapes cycled through the How It Works card tokens in peach, sage, lavender and light blue order. Each profile kept its shade across filters. The `#FF5A1F` filter styling carried through. Chrome passed 284 checks at the six widths, including a direct comparison with the rendered agent-card colors. Lint and the production build passed.
+
+Rectangular portraits (Dec 2, 2026). The original nine photos render in natural color over offset rectangular pastel backplates. The palette uses the existing peach, mint, lavender and blue tints with the approved `#FAF1D6` yellow scoped to the team section. Each profile keeps its shade across filters. Chrome passed 296 assertions at six widths, covering image sources, rectangular dimensions, all five colors, founder-first order, filter styles and keyboard interaction. Lint, the production build and `git diff --check` passed. The update is local and ready for owner review.
+
+Team filters (Dec 2, 2026). Inactive filters use black with white text. Selected and hovered filters use `#FF5A1F` with black text. The existing 200 ms color transitions, focus outline and button dimensions carry through. Chrome passed 298 About assertions at six widths. Lint and the production build passed. The update is local and ready for owner review.
+
+Current Team filter colors (Dec 2, 2026). Selected filters use black with white text. Inactive filters use `#F1F1F1` with black text and `#FF5A1F` on hover. The existing 200 ms transitions, dimensions and keyboard behavior carry through. Chrome passed 298 About assertions at six widths. Lint and the production build passed.
+
+## About Mission, Vision and Values white cards (Dec 2, 2026, verified locally on `home-prive`)
+
+The owner approved the gray-frame reference for this section. Two equal white cards hold the Mission and Vision, and a full-width white card holds the five centered values. The icons use the existing orange token and remain visible at rest. The value icons still move on hover and keyboard focus, with static icons and a visible focus outline under reduced motion. The prior layout breakpoints and existing section copy carry through. The brief approved using the current copy and heading structure inside the frame.
+
+Chrome passed 246 section checks and 172 About regression assertions at 320, 390, 810, 1024, 1200 and 1440 px. Desktop, tablet and phone screenshots were compared with the reference. Lint, production build and `git diff --check` passed. The update is local and ready for owner review.
+
+Follow-up (Dec 2, 2026). The owner removed the visible 01–05 labels. Chrome passed 234 updated section checks and 172 About regression assertions at the same six widths. Lint and the production build passed. The update is local and ready for owner review.
+
+Decorative icons (Dec 2, 2026). The eight Mission, Vision and Values icons and their icon-only styles were removed. Mission and Vision text starts at the existing card padding, and Values headings remain centered in the same grid. Chrome passed 75 section checks and 304 About regression checks at six widths, including comparison of the copy and SVGs elsewhere on About against the prior build. Lint and the production build passed.
+
+## About Mission, Vision and Values (Dec 2, 2026, earlier reference)
+
+The owner’s second About reference governs this section. One white panel holds two equal statement columns above the Values heading and its five numbered entries. Phones stack the statements. The values use five columns from 1200 px, three at 810–1199 px, two at 390–809 px and one below 390 px. Each entry reveals a Lucide icon with a short CSS transition on hover or keyboard focus. Reduced motion keeps the icon and focus indication visible without movement. The rest of About uses the layout recorded below.
+
+Chrome passed 228 section checks and 172 About regression assertions at 320, 390, 810, 1024, 1200 and 1440 px. Checks covered the exact copy, dividers, wrapping, keyboard focus, hover and reset, reduced motion, route links, booking and Vox. Lint, production build and `git diff --check` passed. The update is local and ready for owner review.
+
+## About page content and team profiles (Dec 2, 2026, verified locally on `home-prive`)
+
+`/about` uses the supplied screenshot and copy brief for the hero, Mission, Vision and Values, five service cards, All Services, team, navigation cards and closing CTA. Section labels use the shared heading layout without decorative dots. The existing Four rules component and its illustrations remain on the page between the team and navigation cards. The source copy and replaceable portrait paths are in `data/about.js`.
+
+The founder stays featured across the four filters. Leadership shows the founder profile alone. The nine Pexels portraits are stored locally as 4:5 WebP images and each is labeled as stock photography. In asset order, the sources are [founder](https://www.pexels.com/photo/38889898/), [team 01](https://www.pexels.com/photo/20603309/), [team 02](https://www.pexels.com/photo/37409451/), [team 03](https://www.pexels.com/photo/34381970/), [team 04](https://www.pexels.com/photo/28426642/), [team 05](https://www.pexels.com/photo/32064778/), [team 06](https://www.pexels.com/photo/33871730/), [team 07](https://www.pexels.com/photo/37605833/) and [team 08](https://www.pexels.com/photo/30468665/).
+
+Lint, the production build and `git diff --check` passed. Chrome passed 172 assertions at 320, 390, 810, 1024, 1200 and 1440 px, covering layout and overflow, portrait loading, filters and keyboard focus, About routes and anchors, both booking popup triggers, the navbar booking route, the AI plan launcher and console errors. The work is uncommitted. Real names and portraits can replace the sample profiles when the owner supplies them.
+
+## Safe AI review content removed (Dec 2, 2026, requested; uncommitted on `home-prive`)
+
+The whole review block under the Safe AI Review service on `/services/safe` is removed (built-with chips, "What we look at." five checks, "From a quick scan to ongoing reviews." packages, "What you get back." sample report, "About the review." FAQ). This supersedes the same-day redesign of that block and the earlier dropdown. Its component (`SafeReviewDetails`), `rv*` styles and now-unused imports are deleted. The text stays in `data/servicesPages.js` (`safeReview`) and the review index. The Safe AI Review service text, its buttons (free self-check, "Book a review"), the other Safe AI services, anchors and the other pages are unchanged. Checks: lint and build pass; `/services/safe` returns 200 with none of the removed headings.
+
+## "Similar in the Marketplace" removed (Dec 2, 2026, requested; uncommitted on `home-prive`)
+
+The collapsible "Similar in the Marketplace" panel is removed from every Services category page (its code in `app/services/ServiceSections.jsx` and the `serviceRelated` call). This supersedes the collapsible-panel and SERVICES-3 "Similar in the Marketplace" notes. Service sections, anchors, buttons and the rest of the pages are unchanged. `components/ui/Collapsible` stays in the project (now unused); the old `.resource*` styles remain in `services.module.css`. Checks: lint and build pass; the four category pages return 200 with no panel.
+
+## Mascot hover shadow and edge flicker (Dec 2, 2026, requested; uncommitted on `home-prive`)
+
+Cause of the flicker: on hover the mascot image swaps to its animated version, whose aspect ratio differs slightly from the still (for example Scout 0.88 against 0.91), so the button's height, which came from the image, changed by a few pixels and the pointer at the bottom edge flipped in and out. The hero buttons (`.fly`) and the puzzle pieces (`.piece`) now have a fixed height from the still image (`--ratio`), so the hover area never changes; images, positions and sizes are unchanged. Shadows: the settled hero mascots use `drop-shadow(0 6px 10px rgba(0,0,0,.14))` (was 0 18px 18px at .45); the puzzle pieces `0 10px 14px .12` (was 0 16px 16px .18). The hero shadow while the mascots are still flying in is unchanged. Checks: height identical before and after hover on all five hero mascots; one enter and one leave on a bottom-edge sweep.
+
 ## Trust and data cells (Dec 2, 2026, requested; uncommitted on `home-prive`)
 
 The six pastel cells under the `/trust` hero (Where it runs, Which models, Training on your data, Human approval, What Sage checks, Access) are plain white cards in the existing grey frame: the title is a normal heading, the text is muted, no tint. Three columns from 1200px, two below, one at 560px and below. Text, order and the hero and other sections are unchanged. The request called this the "Other Services" section; that section exists only on the four Services category pages (already redesigned, SERVICES-7), so the Trust cells were treated as the target. New `plain` prop on `Cell` (`app/company/Shared.jsx`).
@@ -545,6 +623,38 @@ Checks (build `gD122XgqjDkrNgnbIjpiY` unless noted): lint, 128-page build and `g
 **Section label markers removed (REF-14, Nov 27, 2026): committed locally, not pushed or deployed.** Files: `SectionHeader.module.css`, `Category.jsx` (new `dot` prop), `departmentReference.module.css`, `marketplace.module.css`, `AgentPopup.module.css`, `SafeAiBox` (JSX and CSS), `Faq.jsx`, `services.module.css` and `ServiceSections.jsx`. Build `VNByqkHvhkMpzlSfjcGGQ`: lint, build and `git diff --check` pass; no tile found on 126 routes at 390, 810 and 1440 px or in the agent popup; no console errors or new overflow on 125 pages at 390 and 1440. Heading positions equal the earlier build except below running workflow panels, whose height changes while they run (the Services page, fixed during the task, matches exactly). The department checks that required the removed tile were then updated in a copy of the suite and the full test run completed; a 20 px shift on five item pages at 320 px was fixed (current status, above).
 
 ## 8. Approved decisions (do not change without approval)
+
+**SERVICES-8 (Dec 2, 2026, approved).** Remove the “On this page” panel and its tracking from every Service category hero and let the hero use the standard content width. Keep the 21 service anchors and legacy redirects, focus and reduced-motion behavior for jumps, service content and CTAs. This replaces the panel requirement in SERVICES-3.
+
+**SERVICES-9 (Dec 2, 2026, approved).** Use alternating copy and illustration rows for the 21 service capabilities, with a subtle desktop center line and a stacked phone layout. Remove the service-row numbers. Use subtle looping, service-specific illustrations with reduced-motion and off-screen handling. Preserve the category heroes, separate build process, service copy, anchors, CTAs and existing destinations. See “Alternating Service capability rows” for verification.
+
+**ABOUT-1 (Dec 2, 2026, approved).** Use the owner's About screenshot and supplied copy for the updated About sections and keep “Four rules we keep.” This supersedes the earlier About decision to hide the team. Publish the owner-approved sample profile names and roles with clearly labeled stock portraits until real profiles are provided. Use the existing site design system and existing navigation, Vox and booking behaviours. See “About page content and team profiles” for verification and portrait sources.
+
+**ABOUT-2 (Dec 2, 2026, approved).** Use the owner’s follow-up reference for Mission, Vision and Values. The reference governs the layout of this section. Use the supplied copy, numbered values and subtle per-value Lucide interactions on hover and keyboard focus with reduced-motion support.
+
+**ABOUT-3 (Dec 2, 2026, approved).** Apply the gray-frame reference to the existing Mission, Vision and Values section. Use the existing frame and three white cards, with orange Lucide outlines and numbering. Keep the section copy, keyboard interaction and reduced-motion support from ABOUT-2. See “About Mission, Vision and Values white cards” for verification.
+
+**ABOUT-4 (Dec 2, 2026, approved).** Remove the 01–05 labels from the five values. The titles, descriptions, orange Lucide icons, grid, dividers and icon interactions carry through.
+
+**ABOUT-5 (Dec 2, 2026, approved).** Apply the team reference to the existing About section using the existing sample profiles and stock assets. Show the founder first in the same responsive grid and keep the four filters and stock labels. The reference supplies the visual direction for the heading and portraits. Publish employee contact details when the owner supplies and approves them. See “About team portrait grid” for verification.
+
+**ABOUT-6 (Dec 2, 2026, approved).** Use `#FF5A1F` in the About team section for portrait shapes and filter states. Use dark text on orange selected filters. See “About team portrait grid” for verification.
+
+**ABOUT-7 (Dec 2, 2026, approved).** Replace the orange portrait shapes with the four existing How It Works agent-card tints. Assign a single shade to each profile across filters. Keep the orange filter states from ABOUT-6. See “About team portrait grid” for verification.
+
+**ABOUT-8 (Dec 2, 2026, approved).** Render the existing Team photos in natural color as equal rectangular portraits over offset pastel backplates. Add `#FAF1D6` yellow only in this section and retain the existing four shades. Use the same sample profiles, stock notices, founder-first order and four filters. See “About team portrait grid” for verification.
+
+**ABOUT-9 (Dec 2, 2026, approved).** Use black backgrounds and white text for inactive Team filters, with `#FF5A1F` backgrounds and black text on selection or hover. Keep the existing dimensions, transitions and filter behavior.
+
+**ABOUT-10 (Dec 2, 2026, approved).** Team filters use black with white text when selected and `#F1F1F1` with black text when inactive. An inactive filter uses `#FF5A1F` on hover. Keep the existing transitions, dimensions and filter behavior. This replaces the colors in ABOUT-9.
+
+**ABOUT-11 (Dec 2, 2026, approved).** Use shared heading tokens and consistent card-title line heights on About. Use the existing global light-grey frame shade behind the natural-color team photos and global color tokens for filters. This replaces the local pastel backplates and filter colors from ABOUT-8 and ABOUT-10. Preserve the About content, structure, spacing and interactions.
+
+**ABOUT-12 (Dec 2, 2026, approved).** On About, use pure white text and icons whenever the in-page control uses an orange hover background. Keep the foreground white during the transition and respect reduced motion. See “About orange hover states” for verification.
+
+**ABOUT-13 (Dec 2, 2026, approved).** About Team filters keep their respective neutral inactive or selected colors during hover. Filter behavior, sizing and shared transitions carry through. This replaces the About Team filter hover treatment recorded under ABOUT-12.
+
+**ABOUT-14 (Dec 2, 2026, approved).** Remove the eight decorative icons from About's Mission, Vision and Values section. Keep the copy, three-card structure, responsive grid and icons elsewhere on About. This replaces the icon requirements in ABOUT-2 and ABOUT-3.
 
 ### SERVICES-1 — Services reorganisation (Dec 1, 2026)
 

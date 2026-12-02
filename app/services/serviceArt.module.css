@@ -1,0 +1,108 @@
+.frame {
+  min-inline-size: 0;
+  border: 8px solid var(--color-surface);
+  border-radius: var(--radius-frame);
+  background: var(--color-surface);
+}
+
+.canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360 / 248;
+  border-radius: var(--radius-card);
+  background-color: var(--color-control);
+  background-image: radial-gradient(var(--color-ink-faint) 0.6px, transparent 0.8px);
+  background-size: 10px 10px;
+  color: var(--color-ink);
+}
+
+.panel {
+  fill: var(--color-surface);
+  stroke: var(--color-line);
+}
+
+.neutral {
+  fill: var(--color-line);
+}
+
+.ink {
+  fill: var(--color-ink);
+}
+
+.accentFill {
+  fill: var(--color-accent);
+}
+
+.accentInk {
+  color: var(--color-accent);
+}
+
+.line,
+.guide,
+.signal,
+.accentLine {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line {
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+}
+
+.guide {
+  stroke: var(--color-ink-faint);
+  stroke-width: 1.25;
+}
+
+.signal,
+.accentLine {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.signal {
+  stroke-dasharray: 100;
+}
+
+.letter {
+  fill: var(--color-ink);
+  font: 500 22px var(--font-sans);
+  text-anchor: middle;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frame[data-motion] .signal {
+    animation: trace 6s var(--ease-out) infinite;
+  }
+
+  .frame[data-motion] .pulse {
+    animation: pulse 5s ease-in-out infinite;
+  }
+
+  .frame[data-motion] .lift {
+    animation: lift 6s ease-in-out infinite;
+  }
+
+  .frame[data-motion="pause"] :is(.signal, .pulse, .lift) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes trace {
+  0%, 15%, 100% { stroke-dashoffset: 0; opacity: 0.82; }
+  32% { stroke-dashoffset: 100; opacity: 0.45; }
+  65% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  42% { opacity: 0.48; }
+  68% { opacity: 0.85; }
+}
+
+@keyframes lift {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-4px); }
+}
