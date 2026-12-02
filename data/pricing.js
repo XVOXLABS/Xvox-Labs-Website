@@ -88,6 +88,7 @@ export const ladder = [
 export const waysToBuy = [
   {
     "name": "Download",
+    "eyebrow": "You run it",
     "summary": "Take the blueprint. You run it.",
     "price": "$1,500",
     "priceStatus": "published",
@@ -105,6 +106,7 @@ export const waysToBuy = [
   },
   {
     "name": "Implement",
+    "eyebrow": "We build it",
     "summary": "We build it inside your tools or cloud.",
     "price": null,
     "priceStatus": "to-set",
@@ -120,6 +122,7 @@ export const waysToBuy = [
   },
   {
     "name": "Hire",
+    "eyebrow": "We run it",
     "summary": "We host, run and maintain it for you.",
     "price": null,
     "priceStatus": "to-set",
@@ -135,6 +138,7 @@ export const waysToBuy = [
   },
   {
     "name": "Custom",
+    "eyebrow": "Built around you",
     "summary": "More agents, your rules, built around you.",
     "price": null,
     "priceStatus": "to-set",

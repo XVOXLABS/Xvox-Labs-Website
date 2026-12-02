@@ -213,14 +213,32 @@
 }
 
 .delivery > ol {
+  margin: 0;
   overflow: hidden;
   border-radius: var(--radius-inner);
 }
 
 .phase {
-  padding: 10px;
+  display: grid;
+  gap: 4px;
+  padding: 16px 24px;
   border-top: 1px solid var(--color-frame);
   background: var(--color-surface);
+}
+
+/* The closing sentence lines up with the row text and has room above and below */
+.delivery > p {
+  padding: 12px 24px 8px;
+}
+
+@media (max-width: 809px) {
+  .phase {
+    padding: 14px 20px;
+  }
+
+  .delivery > p {
+    padding-inline: 20px;
+  }
 }
 
 .actions :is(a, button) {
@@ -683,4 +701,18 @@
 
 .unsure > div {
   flex: 1 1 240px;
+}
+
+/* How it works page (owner, Dec 2, 2026): tighter, even gaps between sections, and a closing block without the doubled
+   space around it. The agent profile pages keep the standard spacing. */
+.tightPage {
+  --section-pad-y: clamp(48px, 6.5vw, 96px);
+}
+
+.closingSection.closingSection {
+  padding-block-end: 0;
+}
+
+.closingTight.closingTight {
+  padding-block: clamp(48px, 7vw, 88px);
 }

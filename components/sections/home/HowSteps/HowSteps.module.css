@@ -1,18 +1,7 @@
 /* Label with an orange dot, and a larger heading */
 .head .label {
-  gap: 10px;
-  display: inline-flex;
-  align-items: center;
   font-size: 0.875rem;
   letter-spacing: 0;
-}
-
-.label::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--color-accent);
 }
 
 .head h2 {
@@ -122,5 +111,281 @@ div.grid {
 @media (max-width: 809px) {
   div.grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- illustration loops ---- */
+/* Each illustration plays its own loop once its card is on screen and pauses when it scrolls away (the component
+   sets data-play). Without data-play, or with reduced motion, the illustrations are still. */
+.shot svg * {
+  transform-box: fill-box;
+}
+
+.sq1, .sq2, .layerTop, .layerMid, .layerBase, .knob {
+  transform-origin: center;
+}
+
+.bar1, .bar2, .bar3, .l1, .l2, .l3, .l4 {
+  transform-origin: left center;
+}
+
+.dot3, .badge {
+  transform-origin: center;
+}
+
+.labelOff {
+  opacity: 0;
+}
+
+.tick {
+  stroke-dasharray: 30;
+}
+
+.shot svg[data-play="pause"] * {
+  animation-play-state: paused !important;
+}
+
+@keyframes auditSq1 {
+  0%, 3% { opacity: 0; transform: translateX(-8px); fill: var(--color-surface); stroke: var(--color-ink); }
+  9% { opacity: 1; transform: none; fill: var(--color-surface); stroke: var(--color-ink); }
+  12% { opacity: 1; transform: none; fill: var(--color-surface); stroke: var(--color-ink); }
+  16% { opacity: 1; transform: none; fill: var(--color-surface); stroke: var(--color-accent); }
+  30% { opacity: 1; transform: none; fill: var(--color-surface); stroke: var(--color-accent); }
+  34% { opacity: 1; transform: none; fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)); stroke: var(--color-accent); }
+  92% { opacity: 1; transform: none; fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)); stroke: var(--color-accent); }
+  97% { opacity: 0; transform: translateX(0); fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)); stroke: var(--color-accent); }
+  100% { opacity: 0; transform: translateX(-8px); fill: var(--color-surface); stroke: var(--color-ink); }
+}
+
+@keyframes auditSq2 {
+  0%, 15% { opacity: 0; transform: translateX(-8px); fill: var(--color-surface); stroke: var(--color-ink); }
+  21% { opacity: 1; transform: none; fill: var(--color-surface); stroke: var(--color-ink); }
+  32% { opacity: 1; transform: none; fill: var(--color-surface); stroke: var(--color-ink); }
+  36% { opacity: 1; transform: none; fill: var(--color-surface); stroke: var(--color-accent); }
+  52% { opacity: 1; transform: none; fill: var(--color-surface); stroke: var(--color-accent); }
+  56% { opacity: 1; transform: none; fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)); stroke: var(--color-accent); }
+  92% { opacity: 1; transform: none; fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)); stroke: var(--color-accent); }
+  97% { opacity: 0; transform: translateX(0); fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)); stroke: var(--color-accent); }
+  100% { opacity: 0; transform: translateX(-8px); fill: var(--color-surface); stroke: var(--color-ink); }
+}
+
+@keyframes auditBar1 {
+  0%, 5% { opacity: 0; transform: scaleX(0); fill: var(--color-line); }
+  13% { opacity: 1; transform: scaleX(1); fill: var(--color-line); }
+  30% { opacity: 1; transform: scaleX(1); fill: var(--color-line); }
+  34% { opacity: 1; transform: scaleX(1); fill: color-mix(in srgb, var(--color-accent) 38%, var(--color-line)); }
+  92% { opacity: 1; transform: scaleX(1); fill: color-mix(in srgb, var(--color-accent) 38%, var(--color-line)); }
+  97% { opacity: 0; transform: scaleX(1); fill: color-mix(in srgb, var(--color-accent) 38%, var(--color-line)); }
+  100% { opacity: 0; transform: scaleX(0); fill: var(--color-line); }
+}
+
+@keyframes auditBar2 {
+  0%, 17% { opacity: 0; transform: scaleX(0); fill: var(--color-line); }
+  25% { opacity: 1; transform: scaleX(1); fill: var(--color-line); }
+  52% { opacity: 1; transform: scaleX(1); fill: var(--color-line); }
+  56% { opacity: 1; transform: scaleX(1); fill: color-mix(in srgb, var(--color-accent) 38%, var(--color-line)); }
+  92% { opacity: 1; transform: scaleX(1); fill: color-mix(in srgb, var(--color-accent) 38%, var(--color-line)); }
+  97% { opacity: 0; transform: scaleX(1); fill: color-mix(in srgb, var(--color-accent) 38%, var(--color-line)); }
+  100% { opacity: 0; transform: scaleX(0); fill: var(--color-line); }
+}
+
+@keyframes auditDot {
+  0%, 56% { opacity: 0; transform: scale(0.4); }
+  64% { opacity: 1; transform: scale(1.12); }
+  68% { opacity: 1; transform: scale(1); }
+  92% { opacity: 1; transform: scale(1); }
+  97% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes auditBar3 {
+  0%, 58% { opacity: 0; transform: scaleX(0); }
+  70% { opacity: 1; transform: scaleX(1); }
+  92% { opacity: 1; transform: scaleX(1); }
+  97% { opacity: 0; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(0); }
+}
+
+@keyframes buildTop {
+  0%, 6% { opacity: 0; transform: translateY(14px); }
+  18% { opacity: 1; transform: none; }
+  92% { opacity: 1; transform: none; }
+  97% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes buildMid {
+  0%, 20% { opacity: 0; transform: translateY(14px); }
+  32% { opacity: 1; transform: none; }
+  92% { opacity: 1; transform: none; }
+  97% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes buildBase {
+  0%, 38% { opacity: 0; transform: translateY(14px); fill: var(--color-line); }
+  50% { opacity: 1; transform: none; fill: var(--color-line); }
+  58% { opacity: 1; transform: none; fill: var(--color-accent); }
+  92% { opacity: 1; transform: none; fill: var(--color-accent); }
+  97% { opacity: 0; transform: translateY(0); fill: var(--color-accent); }
+  100% { opacity: 0; transform: translateY(14px); fill: var(--color-line); }
+}
+
+@keyframes liveTrack {
+  0%, 14% { fill: color-mix(in srgb, var(--color-ink) 16%, var(--color-surface)); }
+  24%, 66% { fill: var(--color-accent); }
+  78%, 100% { fill: color-mix(in srgb, var(--color-ink) 16%, var(--color-surface)); }
+}
+
+@keyframes liveKnob {
+  0%, 14% { transform: translateX(-62px); }
+  24%, 66% { transform: translateX(0); }
+  78%, 100% { transform: translateX(-62px); }
+}
+
+@keyframes liveLabelOn {
+  0%, 22% { opacity: 0; }
+  30%, 62% { opacity: 1; }
+  70%, 100% { opacity: 0; }
+}
+
+@keyframes liveLabelOff {
+  0%, 18% { opacity: 1; }
+  26%, 72% { opacity: 0; }
+  82%, 100% { opacity: 1; }
+}
+
+@keyframes docL1 {
+  0%, 6% { opacity: 1; transform: scaleX(0); }
+  16% { opacity: 1; transform: scaleX(1); }
+  92% { opacity: 1; transform: scaleX(1); }
+  97% { opacity: 0; transform: scaleX(1); }
+  97.01% { opacity: 0; transform: scaleX(0); }
+  100% { opacity: 0; transform: scaleX(0); }
+}
+
+@keyframes docL2 {
+  0%, 14% { opacity: 1; transform: scaleX(0); }
+  24% { opacity: 1; transform: scaleX(1); }
+  92% { opacity: 1; transform: scaleX(1); }
+  97% { opacity: 0; transform: scaleX(1); }
+  97.01% { opacity: 0; transform: scaleX(0); }
+  100% { opacity: 0; transform: scaleX(0); }
+}
+
+@keyframes docL3 {
+  0%, 22% { opacity: 1; transform: scaleX(0); }
+  32% { opacity: 1; transform: scaleX(1); }
+  92% { opacity: 1; transform: scaleX(1); }
+  97% { opacity: 0; transform: scaleX(1); }
+  97.01% { opacity: 0; transform: scaleX(0); }
+  100% { opacity: 0; transform: scaleX(0); }
+}
+
+@keyframes docL4 {
+  0%, 30% { opacity: 1; transform: scaleX(0); }
+  40% { opacity: 1; transform: scaleX(1); }
+  92% { opacity: 1; transform: scaleX(1); }
+  97% { opacity: 0; transform: scaleX(1); }
+  97.01% { opacity: 0; transform: scaleX(0); }
+  100% { opacity: 0; transform: scaleX(0); }
+}
+
+@keyframes docBadge {
+  0%, 46% { opacity: 0; transform: scale(0.4); }
+  54% { opacity: 1; transform: scale(1.14); }
+  60% { opacity: 1; transform: scale(1); }
+  92% { opacity: 1; transform: scale(1); }
+  97% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes docTick {
+  0%, 54% { stroke-dashoffset: 30; }
+  64% { stroke-dashoffset: 0; }
+  92% { stroke-dashoffset: 0; }
+  97% { stroke-dashoffset: 0; opacity: 0; }
+  100% { stroke-dashoffset: 30; opacity: 0; }
+}
+
+.shot svg[data-play] .sq1 {
+  animation: auditSq1 6.5s ease-in-out infinite;
+}
+
+.shot svg[data-play] .sq2 {
+  animation: auditSq2 6.5s ease-in-out infinite;
+}
+
+.shot svg[data-play] .bar1 {
+  animation: auditBar1 6.5s ease-in-out infinite;
+}
+
+.shot svg[data-play] .bar2 {
+  animation: auditBar2 6.5s ease-in-out infinite;
+}
+
+.shot svg[data-play] .dot3 {
+  animation: auditDot 6.5s ease-in-out infinite;
+}
+
+.shot svg[data-play] .bar3 {
+  animation: auditBar3 6.5s ease-in-out infinite;
+}
+
+.shot svg[data-play] .layerTop {
+  animation: buildTop 6s ease-in-out infinite;
+}
+
+.shot svg[data-play] .layerMid {
+  animation: buildMid 6s ease-in-out infinite;
+}
+
+.shot svg[data-play] .layerBase {
+  animation: buildBase 6s ease-in-out infinite;
+}
+
+.shot svg[data-play] .track {
+  animation: liveTrack 6.5s ease-in-out infinite;
+}
+
+.shot svg[data-play] .knob {
+  animation: liveKnob 6.5s ease-in-out infinite;
+}
+
+.shot svg[data-play] .labelOn {
+  animation: liveLabelOn 6.5s ease-in-out infinite;
+}
+
+.shot svg[data-play] .labelOff {
+  animation: liveLabelOff 6.5s ease-in-out infinite;
+}
+
+.shot svg[data-play] .l1 {
+  animation: docL1 6s ease-in-out infinite;
+}
+
+.shot svg[data-play] .l2 {
+  animation: docL2 6s ease-in-out infinite;
+}
+
+.shot svg[data-play] .l3 {
+  animation: docL3 6s ease-in-out infinite;
+}
+
+.shot svg[data-play] .l4 {
+  animation: docL4 6s ease-in-out infinite;
+}
+
+.shot svg[data-play] .badge {
+  animation: docBadge 6s ease-in-out infinite;
+}
+
+.shot svg[data-play] .tick {
+  animation: docTick 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot svg[data-play] * {
+    animation: none !important;
   }
 }

@@ -262,34 +262,6 @@ a.cell {
   gap: 14px;
 }
 
-.field {
-  display: grid;
-  gap: 6px;
-  min-width: 0;
-}
-
-.field label {
-  font-size: 14px;
-}
-
-.field :is(input, select) {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  min-height: 44px;
-  padding: 10px 12px;
-  border: 1px solid color-mix(in srgb, var(--color-ink) 46%, var(--color-control));
-  border-radius: var(--radius-control);
-  background: var(--color-control);
-  color: var(--color-ink);
-  font: inherit;
-}
-
-.field :is(input, select):focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 2px;
-}
-
 .error {
   color: #b42318;
   font-size: 14px;
@@ -365,5 +337,49 @@ div.cell h2 {
 @media (max-width: 809px) {
   .cells.cells.cells {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* About and How it works (owner, Dec 2, 2026): tighter, even gaps between sections, and a closing block without the
+   doubled space around it. Only these two pages use these classes. */
+.tightPage {
+  --section-pad-y: clamp(48px, 6.5vw, 96px);
+}
+
+.closingSection.closingSection {
+  padding-block-end: 0;
+}
+
+.closingTight.closingTight {
+  padding-block: clamp(48px, 7vw, 88px);
+}
+
+/* Trust and data cells (owner, Dec 2, 2026): plain white cards in the grey frame, no tint; the title is a normal
+   heading above a muted sentence. */
+div.plainCell {
+  min-height: 0;
+  gap: 12px;
+  padding: 28px;
+}
+
+div.plainCell h3 {
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--color-ink);
+}
+
+div.plainCell p {
+  font-size: 1rem;
+  line-height: 24px;
+  color: var(--color-ink-muted);
+  opacity: 1;
+}
+
+@media (max-width: 809px) {
+  div.plainCell {
+    padding: 24px;
   }
 }

@@ -33,7 +33,7 @@ export default function HowSteps() {
               <h3 className={styles.title}>{titles[i].text}</h3>
               <p className={styles.text}>{texts[i].text}</p>
               <span className={styles.shot}>
-                <StepArt kind={art} label={interactive.howSteps.toggleLabel} />
+                <StepArt kind={art} labels={{ on: interactive.howSteps.toggleLabel, off: interactive.howSteps.toggleOffLabel }} />
               </span>
             </Card>
           </Appear>

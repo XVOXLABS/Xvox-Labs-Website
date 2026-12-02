@@ -22,10 +22,6 @@
   .card:hover .glyph {
     transform: scale(1.15) rotate(-8deg);
   }
-
-  .card:hover .mini {
-    transform: translateY(-16px) rotate(-8deg);
-  }
 }
 
 /* Keyboard focus on the card's link outlines the whole card */
@@ -61,20 +57,6 @@
   line-height: 1;
   color: var(--color-ink);
   transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
-}
-
-.mini {
-  position: absolute;
-  right: 10px;
-  bottom: -16px;
-  width: 52px;
-  height: 56px;
-  transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
-}
-
-.mini img {
-  object-fit: contain;
-  object-position: bottom;
 }
 
 .meta {

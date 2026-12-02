@@ -1,0 +1,787 @@
+/* Four rules (owner's design, Dec 2, 2026): white cards in the grey frame, 3/5 and 2/5 wide in the first row and
+   2/5 and 3/5 in the second. Colours, radii and type come from the site tokens. */
+.bento.bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.cell {
+  display: flex;
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.title {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* The accent, darkened so the small figures stay readable on white (as in the homepage How it works) */
+.number {
+  color: color-mix(in srgb, var(--color-accent) 78%, var(--color-ink));
+}
+
+.text {
+  margin-block-start: 12px;
+  font-size: clamp(22px, 2.2vw, 26px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.art {
+  flex: 1;
+  min-height: 210px;
+  margin-block: 20px 16px;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-inner);
+  background: var(--color-bg);
+  container-type: inline-size;
+}
+
+.note {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+/* ---- shared illustration pieces ---- */
+.art b {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.art small {
+  display: block;
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  color: var(--color-ink-muted);
+}
+
+.node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-inner);
+  background: var(--color-surface);
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+  color: var(--color-ink-muted);
+}
+
+/* Small reveal, one piece after the other, when the card enters the screen */
+.step {
+  transition:
+    opacity 0.5s var(--ease-out) calc(0.25s + var(--i, 0) * 0.12s),
+    transform 0.5s var(--ease-out) calc(0.25s + var(--i, 0) * 0.12s);
+}
+
+.cell[data-state="out"] .step {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* ---- 1. problem, process, tool ---- */
+.problem {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  align-content: center;
+  height: 100%;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: auto minmax(8px, 1fr) auto minmax(8px, 1fr) auto;
+  align-items: center;
+  width: 100%;
+}
+
+/* A grey line that fills with the accent colour while the workflow runs */
+.wire {
+  position: relative;
+  height: 1px;
+  margin-inline: 4px;
+  background: var(--color-line);
+}
+
+.wire::after,
+.ln::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+}
+
+.last {
+  border-style: dashed;
+  background: var(--color-bg);
+  color: var(--color-ink-muted);
+}
+
+.dark {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* ---- 2. approval ---- */
+.approval {
+  display: grid;
+  gap: 12px;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-inner);
+  background: var(--color-surface);
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block-start: 10px;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+}
+
+.needs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-ink);
+}
+
+.dot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-dark);
+}
+
+.dot svg {
+  opacity: 0;
+}
+
+/* The two status words share one place, so the box does not change size */
+.state {
+  display: grid;
+}
+
+.state > span {
+  grid-area: 1 / 1;
+  text-align: end;
+}
+
+.sDone {
+  opacity: 0;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.secondary,
+.primary {
+  padding: 8px;
+  border-radius: var(--radius-control);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.secondary {
+  background: var(--color-control);
+}
+
+.primary {
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+}
+
+/* ---- 3. plain rule or AI agent ---- */
+.plain {
+  display: grid;
+  gap: 8px;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.question {
+  justify-self: start;
+  padding: 5px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-surface);
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-inner);
+  background: var(--color-surface);
+  font-size: 0.8125rem;
+}
+
+.kind {
+  flex: none;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--color-control);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.ai {
+  border-color: var(--color-accent);
+  background: var(--color-surface);
+  color: color-mix(in srgb, var(--color-accent) 78%, var(--color-ink));
+}
+
+/* ---- 4. files, documentation and access around the logo ---- */
+.own {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(12px, 1fr) auto minmax(12px, 1fr) minmax(0, auto);
+  align-items: center;
+  height: 100%;
+}
+
+.side {
+  display: grid;
+  align-content: space-around;
+  gap: 40px;
+}
+
+.hub {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 56px;
+  border-radius: var(--radius-inner);
+  background: var(--color-ink);
+}
+
+/* The logo file, as supplied, on a dark tile */
+.hub img {
+  display: block;
+  width: 64px;
+  height: auto;
+}
+
+.link {
+  position: relative;
+  align-self: stretch;
+}
+
+.ln {
+  position: absolute;
+  background: var(--color-line);
+}
+
+.ln.h {
+  height: 1px;
+  width: 50%;
+}
+
+.ln.v {
+  top: 25%;
+  bottom: 25%;
+  left: 50%;
+  width: 1px;
+}
+
+.ln.v::after {
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.rVertA.rVertA::after {
+  transform-origin: center;
+}
+
+.ln.top { top: 25%; }
+.ln.mid { top: 50%; }
+.ln.bot { top: 75%; }
+.linkLeft .ln.h.top,
+.linkLeft .ln.h.bot { left: 0; }
+.linkLeft .ln.h.mid { left: 50%; }
+.linkRight .ln.h.mid { left: 0; }
+.linkRight .ln.h.top,
+.linkRight .ln.h.bot { left: 50%; }
+
+/* Narrow panels: icons leave room for the words */
+@container (max-width: 320px) {
+  .flow .icon,
+  .own .icon {
+    display: none;
+  }
+
+  .flow .node {
+    padding: 8px;
+  }
+
+  .hub {
+    width: 64px;
+    height: 44px;
+  }
+
+  .hub img {
+    width: 44px;
+  }
+}
+
+@container (max-width: 240px) {
+  .own .node {
+    padding: 6px;
+  }
+
+  .own b {
+    font-size: 0.6875rem;
+  }
+
+  .hub {
+    width: 56px;
+    height: 40px;
+  }
+
+  .hub img {
+    width: 40px;
+  }
+
+  .own {
+    grid-template-columns: minmax(0, auto) minmax(8px, 1fr) auto minmax(8px, 1fr) minmax(0, auto);
+  }
+}
+
+/* ---- motion: each illustration plays its sequence in a loop once its card is on screen ---- */
+@keyframes n1Node {
+  0%, 8% { border-color: var(--color-line); }
+  12%, 92% { border-color: var(--color-accent); }
+  97%, 100% { border-color: var(--color-line); }
+}
+@keyframes n1Icon {
+  0%, 8% { background-color: var(--color-bg); color: var(--color-ink-muted); }
+  12%, 92% { background-color: color-mix(in srgb, var(--color-accent) 14%, var(--color-surface)); color: var(--color-ink); }
+  97%, 100% { background-color: var(--color-bg); color: var(--color-ink-muted); }
+}
+@keyframes n2Node {
+  0%, 38% { border-color: var(--color-line); }
+  42%, 92% { border-color: var(--color-accent); }
+  97%, 100% { border-color: var(--color-line); }
+}
+@keyframes n2Icon {
+  0%, 38% { background-color: var(--color-bg); color: var(--color-ink-muted); }
+  42%, 92% { background-color: color-mix(in srgb, var(--color-accent) 14%, var(--color-surface)); color: var(--color-ink); }
+  97%, 100% { background-color: var(--color-bg); color: var(--color-ink-muted); }
+}
+@keyframes n3Node {
+  0%, 66% { border-color: var(--color-line); }
+  70%, 92% { border-color: var(--color-accent); }
+  97%, 100% { border-color: var(--color-line); }
+}
+@keyframes n3Icon {
+  0%, 66% { background-color: var(--color-bg); color: var(--color-ink-muted); }
+  70%, 92% { background-color: color-mix(in srgb, var(--color-accent) 14%, var(--color-surface)); color: var(--color-ink); }
+  97%, 100% { background-color: var(--color-bg); color: var(--color-ink-muted); }
+}
+@keyframes w1Fill {
+  0%, 12% { transform: scaleX(0); opacity: 1; }
+  34%, 92% { transform: scaleX(1); opacity: 1; }
+  97% { transform: scaleX(1); opacity: 0; }
+  97.01%, 100% { transform: scaleX(0); opacity: 0; }
+}
+@keyframes w2Fill {
+  0%, 42% { transform: scaleX(0); opacity: 1; }
+  62%, 92% { transform: scaleX(1); opacity: 1; }
+  97% { transform: scaleX(1); opacity: 0; }
+  97.01%, 100% { transform: scaleX(0); opacity: 0; }
+}
+@keyframes pillOn {
+  0%, 72% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 0%, transparent); }
+  78%, 92% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 30%, transparent); }
+  97%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 0%, transparent); }
+}
+@keyframes reviewHover {
+  0%, 12% { background-color: var(--color-control); opacity: 1; }
+  18%, 26% { background-color: color-mix(in srgb, var(--color-ink) 10%, var(--color-control)); opacity: 1; }
+  32%, 46% { background-color: var(--color-control); opacity: 1; }
+  54%, 92% { background-color: var(--color-control); opacity: 0.5; }
+  97%, 100% { background-color: var(--color-control); opacity: 1; }
+}
+@keyframes approveOn {
+  0%, 34% { background-color: var(--color-ink); color: var(--color-on-dark); transform: scale(1); }
+  40% { background-color: var(--color-ink); color: var(--color-on-dark); transform: scale(0.97); }
+  46%, 92% { background-color: var(--color-accent); color: var(--color-ink); transform: scale(1); }
+  97%, 100% { background-color: var(--color-ink); color: var(--color-on-dark); transform: scale(1); }
+}
+@keyframes needsOut {
+  0%, 46% { opacity: 1; }
+  52%, 92% { opacity: 0; }
+  97%, 100% { opacity: 1; }
+}
+@keyframes doneIn {
+  0%, 46% { opacity: 0; }
+  52%, 92% { opacity: 1; }
+  97%, 100% { opacity: 0; }
+}
+@keyframes dotDone {
+  0%, 46% { background-color: var(--color-accent); }
+  52%, 92% { background-color: var(--color-ink); }
+  97%, 100% { background-color: var(--color-accent); }
+}
+@keyframes checkIn {
+  0%, 46% { opacity: 0; transform: scale(0.4); }
+  54%, 92% { opacity: 1; transform: scale(1); }
+  97%, 100% { opacity: 0; transform: scale(0.4); }
+}
+@keyframes r1Row {
+  0%, 6% { border-color: var(--color-line); }
+  10%, 30% { border-color: color-mix(in srgb, var(--color-ink) 35%, var(--color-line)); }
+  34%, 100% { border-color: var(--color-line); }
+}
+@keyframes r1Pill {
+  0%, 6% { background-color: var(--color-control); border-color: transparent; color: var(--color-ink-muted); }
+  10%, 30% { background-color: var(--color-ink); border-color: var(--color-ink); color: var(--color-on-dark); }
+  34%, 100% { background-color: var(--color-control); border-color: transparent; color: var(--color-ink-muted); }
+}
+@keyframes r2Row {
+  0%, 36% { border-color: var(--color-line); }
+  40%, 62% { border-color: color-mix(in srgb, var(--color-ink) 35%, var(--color-line)); }
+  66%, 100% { border-color: var(--color-line); }
+}
+@keyframes r2Pill {
+  0%, 36% { background-color: var(--color-control); border-color: transparent; color: var(--color-ink-muted); }
+  40%, 62% { background-color: var(--color-accent); border-color: var(--color-accent); color: var(--color-ink); }
+  66%, 100% { background-color: var(--color-control); border-color: transparent; color: var(--color-ink-muted); }
+}
+@keyframes r3Row {
+  0%, 68% { border-color: var(--color-line); }
+  72%, 94% { border-color: color-mix(in srgb, var(--color-ink) 35%, var(--color-line)); }
+  98%, 100% { border-color: var(--color-line); }
+}
+@keyframes r3Pill {
+  0%, 68% { background-color: var(--color-control); border-color: transparent; color: var(--color-ink-muted); }
+  72%, 94% { background-color: var(--color-ink); border-color: var(--color-ink); color: var(--color-on-dark); }
+  98%, 100% { background-color: var(--color-control); border-color: transparent; color: var(--color-ink-muted); }
+}
+@keyframes leftNode {
+  0%, 6% { border-color: var(--color-line); }
+  12%, 92% { border-color: var(--color-accent); }
+  97%, 100% { border-color: var(--color-line); }
+}
+@keyframes leftIcon {
+  0%, 6% { background-color: var(--color-bg); color: var(--color-ink-muted); }
+  12%, 92% { background-color: color-mix(in srgb, var(--color-accent) 14%, var(--color-surface)); color: var(--color-ink); }
+  97%, 100% { background-color: var(--color-bg); color: var(--color-ink-muted); }
+}
+@keyframes rightNode {
+  0%, 72% { border-color: var(--color-line); }
+  78%, 92% { border-color: var(--color-accent); }
+  97%, 100% { border-color: var(--color-line); }
+}
+@keyframes rightIcon {
+  0%, 72% { background-color: var(--color-bg); color: var(--color-ink-muted); }
+  78%, 92% { background-color: color-mix(in srgb, var(--color-accent) 14%, var(--color-surface)); color: var(--color-ink); }
+  97%, 100% { background-color: var(--color-bg); color: var(--color-ink-muted); }
+}
+@keyframes lStub {
+  0%, 14% { transform: scaleX(0); opacity: 1; }
+  26%, 92% { transform: scaleX(1); opacity: 1; }
+  97% { transform: scaleX(1); opacity: 0; }
+  97.01%, 100% { transform: scaleX(0); opacity: 0; }
+}
+@keyframes lVert {
+  0%, 26% { transform: scaleY(0); opacity: 1; }
+  32%, 92% { transform: scaleY(1); opacity: 1; }
+  97% { transform: scaleY(1); opacity: 0; }
+  97.01%, 100% { transform: scaleY(0); opacity: 0; }
+}
+@keyframes lHub {
+  0%, 32% { transform: scaleX(0); opacity: 1; }
+  42%, 92% { transform: scaleX(1); opacity: 1; }
+  97% { transform: scaleX(1); opacity: 0; }
+  97.01%, 100% { transform: scaleX(0); opacity: 0; }
+}
+@keyframes rHub {
+  0%, 48% { transform: scaleX(0); opacity: 1; }
+  56%, 92% { transform: scaleX(1); opacity: 1; }
+  97% { transform: scaleX(1); opacity: 0; }
+  97.01%, 100% { transform: scaleX(0); opacity: 0; }
+}
+@keyframes rVert {
+  0%, 56% { transform: scaleY(0); opacity: 1; }
+  62%, 92% { transform: scaleY(1); opacity: 1; }
+  97% { transform: scaleY(1); opacity: 0; }
+  97.01%, 100% { transform: scaleY(0); opacity: 0; }
+}
+@keyframes rStub {
+  0%, 62% { transform: scaleX(0); opacity: 1; }
+  72%, 92% { transform: scaleX(1); opacity: 1; }
+  97% { transform: scaleX(1); opacity: 0; }
+  97.01%, 100% { transform: scaleX(0); opacity: 0; }
+}
+@keyframes hubOn {
+  0%, 42% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 0%, transparent); }
+  47%, 92% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 30%, transparent); }
+  97%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 0%, transparent); }
+}
+@keyframes logoOn {
+  0%, 42% { opacity: 0.8; }
+  47%, 92% { opacity: 1; }
+  97%, 100% { opacity: 0.8; }
+}
+
+.cell[data-state="in"] .n1 {
+  animation: n1Node 7s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .n1 .icon {
+  animation: n1Icon 7s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .n2 {
+  animation: n2Node 7s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .n2 .icon {
+  animation: n2Icon 7s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .n3 {
+  animation: n3Node 7s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .n3 .icon {
+  animation: n3Icon 7s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .w1::after {
+  animation: w1Fill 7s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .w2::after {
+  animation: w2Fill 7s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .pill {
+  animation: pillOn 7s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .secondary {
+  animation: reviewHover 7s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .primary {
+  animation: approveOn 7s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .sNeeds {
+  animation: needsOut 7s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .sDone {
+  animation: doneIn 7s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .dot {
+  animation: dotDone 7s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .dot svg {
+  animation: checkIn 7s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .r1 {
+  animation: r1Row 9s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .r1 .kind {
+  animation: r1Pill 9s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .r2 {
+  animation: r2Row 9s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .r2 .kind {
+  animation: r2Pill 9s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .r3 {
+  animation: r3Row 9s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .r3 .kind {
+  animation: r3Pill 9s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .leftItem {
+  animation: leftNode 8s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .leftItem .icon {
+  animation: leftIcon 8s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .rightItem {
+  animation: rightNode 8s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .rightItem .icon {
+  animation: rightIcon 8s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .lStubA::after {
+  animation: lStub 8s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .lStubB::after {
+  animation: lStub 8s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .lVertA::after {
+  animation: lVert 8s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .lHubA::after {
+  animation: lHub 8s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .rHubA::after {
+  animation: rHub 8s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .rVertA::after {
+  animation: rVert 8s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .rStubA::after {
+  animation: rStub 8s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .rStubB::after {
+  animation: rStub 8s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .hub {
+  animation: hubOn 8s ease-in-out infinite;
+}
+
+.cell[data-state="in"] .hub img {
+  animation: logoOn 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell [class] {
+    animation: none !important;
+  }
+}
+
+/* ---- layouts ---- */
+@media (min-width: 640px) {
+  .bento.bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .bento.bento {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .c0,
+  .c3 {
+    grid-column: span 3;
+  }
+
+  .c1,
+  .c2 {
+    grid-column: span 2;
+  }
+
+  .card {
+    padding: 28px;
+  }
+
+  .art {
+    min-height: 230px;
+  }
+}

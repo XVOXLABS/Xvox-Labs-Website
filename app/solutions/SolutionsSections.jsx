@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Check } from "lucide-react";
 import Link from "next/link";
 import BuyingLadder from "@/components/sections/shared/BuyingLadder/BuyingLadder";
 import ItemCard from "@/components/sections/shared/ItemCard/ItemCard";
@@ -12,7 +13,7 @@ import Frame from "@/components/ui/Frame/Frame";
 import Price from "@/components/ui/Price/Price";
 import Section from "@/components/ui/Section/Section";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
-import { agents, vox } from "@/data/agents";
+import { agents } from "@/data/agents";
 import { departments } from "@/data/departments";
 import { faq } from "@/data/faq";
 import { orchestrationText } from "@/data/orchestration";
@@ -251,41 +252,43 @@ function BuyingPaths({ blocks, solution, blueprint }) {
   return (
     <Section className={styles.following}>
       <SectionHead layout="center" eyebrow={block(blocks, "span.eyebrow").text} title={block(blocks, "h2.big").text} />
-      <Frame className={styles.buying}>
+      <div className={styles.buying}>
         {waysToBuy.map((path) => (
-          <Card key={path.name} tint={path.highlight ? "p2" : undefined} className={styles.tile}>
-            <h3>{path.name}</h3>
-            <p>{path.summary}</p>
-            <Price status={path.priceStatus} price={path.price} unit={path.note?.trim()} showCta={false} />
+          <article key={path.name} className={styles.way}>
+            <p className={styles.wayEyebrow}>{path.eyebrow}</p>
+            <h3 className={styles.wayTitle}>{path.name}</h3>
+            <p className={styles.wayText}>{path.summary}</p>
+            {PURCHASE_ENABLED ? <Price status={path.priceStatus} price={path.price} unit={path.note?.trim()} showCta={false} /> : null}
             {path.action === "buy" ? (
               blueprint ? (PURCHASE_ENABLED ? <BlueprintButton id={blueprint.id} full>{block(blocks, "button.btn").text}</BlueprintButton>
-                : <EnquiryButton about={solution.pain} path={path.name} full />)
-                : <Button href="/marketplace" full>{T.browseBlueprints}</Button>
+                : <EnquiryButton about={solution.pain} path={path.name} full variant="secondary" />)
+                : <Button href="/marketplace" variant="secondary" full>{T.browseBlueprints}</Button>
             ) : PURCHASE_ENABLED ? (
-              <SolutionsBooking href={pricingDisplay.consultationCta.href} about={solution.pain} path={path.name} full variant={path.highlight ? "primary" : "secondary"}>
+              <SolutionsBooking href={pricingDisplay.consultationCta.href} about={solution.pain} path={path.name} full variant="secondary">
                 {block(blocks, "a.btn").text}
               </SolutionsBooking>
             ) : (
-              <EnquiryButton about={solution.pain} path={path.name} full variant={path.highlight ? "primary" : "secondary"} />
+              <EnquiryButton about={solution.pain} path={path.name} full variant="secondary" />
             )}
             <div className={styles.checklist}>
               <b>{path.listHeading}</b>
-              <ul>{path.includes.map((text) => <li key={text}>{text}</li>)}</ul>
+              <ul>{path.includes.map((text) => <li key={text}><Check size={16} strokeWidth={2.25} aria-hidden="true" focusable="false" /><span>{text}</span></li>)}</ul>
             </div>
-          </Card>
+          </article>
         ))}
-      </Frame>
+      </div>
       <DraftPrices steps={waysToBuy.filter(({ priceStatus }) => priceStatus === "to-set").map(({ name }) => ({
         name, unit: name === "Hire" ? block(blocks, "small", 1).text : null,
       }))} />
-      <Card className={styles.unsure}>
-        <Image src={vox.image} alt="" width={48} height={48} />
-        <div>
-          <b>{block(blocks, "b").text}</b>
-          <p>{note.text.slice(0, -link.text.length)}<Link href={link.href}><ArrowLabel>{link.text}</ArrowLabel></Link></p>
+      <div className={styles.unsureFrame}>
+        <div className={styles.unsureCard}>
+          <div>
+            <b>{block(blocks, "b").text}</b>
+            <p>{note.text.slice(0, -link.text.length)}<Link href={link.href}>{link.text}</Link></p>
+          </div>
+          <Button href={VOX_HREF} arrow>{block(blocks, "button.btn", 1).text}</Button>
         </div>
-        <Button href={VOX_HREF}>{block(blocks, "button.btn", 1).text}</Button>
-      </Card>
+      </div>
     </Section>
   );
 }

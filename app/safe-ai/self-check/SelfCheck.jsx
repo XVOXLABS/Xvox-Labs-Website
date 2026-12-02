@@ -9,7 +9,7 @@ import { savePreference } from "@/lib/preference";
 import styles from "./selfcheck.module.css";
 import ArrowLabel from "@/components/ui/Arrow/Arrow";
 
-const EMAIL = /^\S+@\S+\.\S+$/;
+import { isEmail } from "@/lib/formRules";
 
 // Safe AI self-check (prototype SCQ / drawSC): ten questions, Yes 2 / Not sure 1 / No 0 per question,
 // five areas of four points, a score out of 20, a verdict band and a recommended review package.
@@ -102,13 +102,14 @@ export default function SelfCheck({ checks, questions }) {
         ) : (
           <form noValidate className={styles.email} onSubmit={(e) => {
             e.preventDefault();
-            if (!EMAIL.test(e.currentTarget.elements.namedItem("email").value.trim())) { setError(T.invalidEmail); return; }
+            if (!isEmail(e.currentTarget.elements.namedItem("email").value)) { setError(T.invalidEmail); return; }
             setError("");
             setSent(true);
           }}>
             <label htmlFor="selfcheck-email">{T.emailLabel}</label>
             <div className={styles.emailRow}>
-              <input ref={emailRef} id="selfcheck-email" name="email" type="email" autoComplete="email" placeholder={T.emailPlaceholder}
+              <input ref={emailRef} id="selfcheck-email" name="email" type="email" autoComplete="email" maxLength={254} placeholder={T.emailPlaceholder}
+                onChange={(e) => error && isEmail(e.target.value) && setError("")}
                 aria-invalid={error ? "true" : undefined} aria-describedby={error ? "selfcheck-error" : undefined} />
               <Button type="submit" variant="small">{T.emailSubmit}</Button>
             </div>

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import ItemCard from "@/components/sections/shared/ItemCard/ItemCard";
 import SectionHead from "@/components/sections/shared/SectionHead/SectionHead";
@@ -46,11 +45,6 @@ export default function ItemPage({ entry }) {
         <div className={styles.itemPage}>
           <div className={styles.visual} style={{ background: `var(--tint-${type.tint})` }}>
             <span className={styles.bigGlyph} aria-hidden="true">{type.glyph}</span>
-            {agent ? (
-              <Link href={`/how-it-works/agents/${agent.id}`} className={styles.agentMini} aria-label={agent.name}>
-                <Image src={agent.image} alt="" fill sizes="180px" unoptimized draggable={false} />
-              </Link>
-            ) : null}
           </div>
           <div className={styles.info}>
             <p className={styles.eyebrow}>{type.name}{agent ? ` · ${T.forAgent} ${agent.name}` : ""}</p>

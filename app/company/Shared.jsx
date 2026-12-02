@@ -20,11 +20,11 @@ export function Intro({ blocks, lead, children, size, reveal }) {
 }
 
 // Closing call to action from the page's own blocks ("Start with a two-minute plan.").
-export function Closing({ blocks }) {
+export function Closing({ blocks, compact = false }) {
   const book = block(blocks, "a.btn");
   return (
-    <Section className={styles.following}>
-      <SectionHeader layout="closing" title={block(blocks, "h2").text} lead={block(blocks, "p.lead").text}
+    <Section className={compact ? `${styles.following} ${styles.closingSection}` : styles.following}>
+      <SectionHeader layout="closing" className={compact ? styles.closingTight : undefined} title={block(blocks, "h2").text} lead={block(blocks, "p.lead").text}
           action={<div className={styles.actions}>
             <Button href={VOX_HREF}>{block(blocks, "button.btn").text}</Button>
             <Button href={book.href} variant="secondary">{book.text}</Button>
@@ -34,12 +34,12 @@ export function Closing({ blocks }) {
 }
 
 // Tinted cell grid in a grey frame (prototype .frame .pcell).
-export function Cells({ cols = 3, children }) {
-  return <Frame className={styles.cells} style={{ "--cols": cols }}>{children}</Frame>;
+export function Cells({ cols = 3, className = "", children }) {
+  return <Frame className={`${styles.cells} ${className}`.trim()} style={{ "--cols": cols }}>{children}</Frame>;
 }
 
-export function Cell({ tint, as: Tag = "div", children, ...props }) {
-  return <Tag className={styles.cell} style={tint ? { background: `var(--tint-${tint})` } : undefined} {...props}>{children}</Tag>;
+export function Cell({ tint, plain = false, as: Tag = "div", children, ...props }) {
+  return <Tag className={plain ? `${styles.cell} ${styles.plainCell}` : styles.cell} style={tint ? { background: `var(--tint-${tint})` } : undefined} {...props}>{children}</Tag>;
 }
 
 // Hidden prototype placeholder text, reviewable inside a labelled disclosure.

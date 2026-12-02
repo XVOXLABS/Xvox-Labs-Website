@@ -6,7 +6,7 @@ import Accordion from "@/components/ui/Accordion/Accordion";
 import Button from "@/components/ui/Button/Button";
 import Frame from "@/components/ui/Frame/Frame";
 import Section from "@/components/ui/Section/Section";
-import { companyText as T, placeholderNote, sectionBlocks } from "@/data/companyPages";
+import { companyText as T, sectionBlocks } from "@/data/companyPages";
 import { pricingDisplay } from "@/data/pricing";
 import { VOX_HREF } from "@/lib/actions";
 import { PURCHASE_ENABLED } from "@/lib/commerce";
@@ -15,7 +15,8 @@ import ContactForm from "@/components/sections/home/Contact/ContactForm";
 import { WaitlistForm, TopicLink } from "./Interactions";
 import { bookForm } from "./bookForm";
 import ContactPanels from "@/components/sections/shared/ContactPanels/ContactPanels";
-import { Cell, Cells, Closing, Intro, PlaceholderNote } from "./Shared";
+import { Cell, Cells, Closing, Intro } from "./Shared";
+import RuleCards from "./RuleCards";
 import styles from "./company.module.css";
 import ArrowLabel, { Arrow } from "@/components/ui/Arrow/Arrow";
 
@@ -130,8 +131,8 @@ export function TrustPage({ entry }) {
       </Intro>
       <Section className={styles.following}>
         <Cells cols={3}>
-          {pairs(cells).map(({ title, text }, i) => (
-            <Cell key={title} tint={TINTS[i % 4]}><h3>{title}</h3><p>{text}</p></Cell>
+          {pairs(cells).map(({ title, text }) => (
+            <Cell key={title} plain><h3>{title}</h3><p>{text}</p></Cell>
           ))}
         </Cells>
       </Section>
@@ -153,28 +154,20 @@ export function TrustPage({ entry }) {
 
 // ---- /about ---------------------------------------------------------------------------------
 export function AboutPage({ entry }) {
-  const [head, team, rules, , closing] = [0, 1, 2, 3, 4].map((i) => sectionBlocks(entry, i));
+  // The four team cards and their placeholder note (section 1) stay in the data and are not shown until the
+  // real team details exist (owner, Dec 2, 2026).
+  const [head, , rules, , closing] = [0, 1, 2, 3, 4].map((i) => sectionBlocks(entry, i));
   const [book, how] = blocksByTag(head, "a.btn");
   const links = pairs(sectionBlocks(entry, 3));
   return (
-    <>
+    <div className={styles.tightPage}>
       <Intro blocks={head}>
         <Button href={book.href}>{book.text}</Button>
         <Button href={how.href} variant="secondary">{how.text}</Button>
       </Intro>
       <Section className={styles.following}>
-        <Cells cols={4}>
-          {pairs(team).map(({ title, text }, i) => (
-            <Cell key={title} tint={TINTS[i]}><span className={styles.avatar} aria-hidden="true" /><h3>{title}</h3><p>{text}</p></Cell>
-          ))}
-        </Cells>
-        <PlaceholderNote note={placeholderNote(team, "Real")} />
-      </Section>
-      <Section className={styles.following}>
         <SectionHead eyebrow={block(rules, "span.eyebrow").text} title={block(rules, "h2.big").text} />
-        <Cells cols={4}>
-          {pairs(rules).map(({ title, text }, i) => <Cell key={title} tint={TINTS[i]}><h3>{title}</h3><p>{text}</p></Cell>)}
-        </Cells>
+        <RuleCards rules={pairs(rules)} />
       </Section>
       <Section className={styles.following}>
         <Cells cols={3}>
@@ -183,8 +176,8 @@ export function AboutPage({ entry }) {
           ))}
         </Cells>
       </Section>
-      <Closing blocks={closing} />
-    </>
+      <Closing blocks={closing} compact />
+    </div>
   );
 }
 

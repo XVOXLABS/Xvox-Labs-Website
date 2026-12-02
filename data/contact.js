@@ -5,6 +5,14 @@ export const contactForm = {
   "sending": "Sending…",
   "success": { "heading": "Thanks, {name}.", "body": "Your message has been sent." },
   "invalid": "Please complete the highlighted fields with a valid email.",
+  "errors": {
+    "name": "Enter your name.",
+    "email": "Enter a valid email address.",
+    "company": "Enter your company name.",
+    "subject": "Enter a subject.",
+    "message": "Write a message.",
+    "phone": "Enter a valid phone number, or leave it empty."
+  },
   "failed": "Your message couldn't be sent. Please try again, or email hello@xvoxlabs.com."
 };
 

@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Button from "@/components/ui/Button/Button";
+import Field from "@/components/ui/Field/Field";
 import { contactForm, contactPopup } from "@/data/contact";
 import { leadForm } from "@/data/site";
-import { CONTACT_ENDPOINT, FIELD_LIMITS, cleanContact, invalidFields } from "@/lib/contact";
+import { CONTACT_ENDPOINT, FIELD_LIMITS, REQUIRED_FIELDS, cleanContact, cleanField, invalidFields } from "@/lib/contact";
+import { isPhone } from "@/lib/formRules";
 import { fill } from "@/lib/content";
 import { clearPreference, PREFERENCE_EVENT, readPreference } from "@/lib/preference";
 import styles from "./ContactForm.module.css";
@@ -30,13 +32,15 @@ function getServerSnapshot() {
   return null;
 }
 
-function Field({ id, label, optional, children }) {
-  return (
-    <div className={styles.field}>
-      <label htmlFor={id}>{label}{optional ? <> <span>{optional}</span></> : null}</label>
-      {children}
-    </div>
-  );
+// Field order: the first invalid one gets the focus.
+const FIELD_ORDER = ["name", "email", "company", "phone", "subject", "message"];
+
+// The message for one field, or an empty string when it is fine. Required fields follow the server rules; the
+// optional phone number is only checked when it is filled in.
+function fieldError(name, value) {
+  if (name === "phone") return value.trim() && !isPhone(value) ? contactForm.errors.phone : "";
+  if (!REQUIRED_FIELDS.includes(name)) return "";
+  return invalidFields(cleanContact({ [name]: cleanField(name, value) })).includes(name) ? contactForm.errors[name] : "";
 }
 
 // The contact form (homepage, /book and the contact popup, each with its own id prefix). It emails the team through the server when sending is switched
@@ -57,7 +61,7 @@ export default function ContactForm({
   const path = useTopic && typeof preference?.path === "string" ? preference.path : "";
   // The popup names the button's own subject where the saved "about" is only the page it was on.
   const topicLabel = popup && about && typeof preference?.label === "string" ? preference.label : about;
-  const [invalid, setInvalid] = useState([]);
+  const [errors, setErrors] = useState({});
   const [failed, setFailed] = useState(false);
   const [sending, setSending] = useState(false);
   const [live, setLive] = useState(null);
@@ -84,10 +88,6 @@ export default function ContactForm({
   }, []);
 
   useEffect(() => {
-    if (invalid.length) formRef.current?.elements.namedItem(invalid[0])?.focus();
-  }, [invalid]);
-
-  useEffect(() => {
     if (confirmedName) confirmationRef.current?.focus();
   }, [confirmedName]);
 
@@ -104,11 +104,15 @@ export default function ContactForm({
       about,
       path: path === leadForm.preference.notSure ? "" : path,
     });
-    const missing = invalidFields(values);
+    const found = Object.fromEntries(FIELD_ORDER.map((name) => [name, fieldError(name, name === "subject" && popup ? values.subject : values[name])]).filter(([, message]) => message));
 
     setFailed(false);
-    setInvalid(missing);
-    if (missing.length) return;
+    setErrors(found);
+    const first = FIELD_ORDER.find((name) => found[name]);
+    if (first) {
+      form.elements.namedItem(first)?.focus();
+      return;
+    }
     if (!live) {
       setConfirmedName(values.name);
       onSent?.();
@@ -128,8 +132,11 @@ export default function ContactForm({
       if (response.ok && result.ok === true) {
         setConfirmedName(values.name);
         onSent?.();
-      } else if (response.status === 422 && result.invalid?.length) setInvalid(result.invalid);
-      else setFailed(true);
+      } else if (response.status === 422 && result.invalid?.length) {
+        const fromServer = Object.fromEntries(result.invalid.filter((name) => contactForm.errors[name]).map((name) => [name, contactForm.errors[name]]));
+        setErrors(fromServer);
+        form.elements.namedItem(Object.keys(fromServer)[0])?.focus();
+      } else setFailed(true);
     } catch {
       setFailed(true);
     } finally {
@@ -143,9 +150,11 @@ export default function ContactForm({
     clearPreference();
   }
 
-  function errorProps(name) {
-    const hasError = invalid.includes(name);
-    return { "aria-invalid": hasError || undefined, "aria-describedby": hasError ? errorId : undefined };
+  // An error goes away as soon as the field is corrected.
+  function onInput(event) {
+    const { name, value } = event.target;
+    if (!errors[name]) return;
+    if (!fieldError(name, value)) setErrors((current) => ({ ...current, [name]: undefined }));
   }
 
   // Optional fields are marked in muted text after the label (phone) or by their group heading.
@@ -154,16 +163,13 @@ export default function ContactForm({
 
   function requiredInput(name, autoComplete, type = "text", extra = {}) {
     return (
-      <Field id={id(name)} label={labels[name] ?? contactForm.labels[name]}>
+      <Field id={id(name)} label={labels[name] ?? contactForm.labels[name]} required error={errors[name]}>
         <input
-          id={id(name)}
           name={name}
           type={type}
           autoComplete={autoComplete}
           maxLength={FIELD_LIMITS[name]}
           placeholder={placeholder(name)}
-          required
-          {...errorProps(name)}
           {...extra}
         />
       </Field>
@@ -187,13 +193,13 @@ export default function ContactForm({
   }
 
   const phone = (
-    <Field id={id("phone")} label={plain(contactForm.labels.phone)} optional={contactPopup.optional}>
-      <input id={id("phone")} name="phone" type="tel" autoComplete="tel" maxLength={FIELD_LIMITS.phone} placeholder={placeholder("phone")} />
+    <Field id={id("phone")} label={plain(contactForm.labels.phone)} optional error={errors.phone}>
+      <input name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={FIELD_LIMITS.phone} placeholder={placeholder("phone")} />
     </Field>
   );
   const interest = (
     <Field id={id("interest")} label={plain(labels.interest)}>
-      <select id={id("interest")} name="interest">
+      <select name="interest">
         <option>{interestDefault}</option>
         {interestGroups.map(({ label, options }) => (
           <optgroup key={label} label={label}>
@@ -205,31 +211,31 @@ export default function ContactForm({
   );
   const budget = PURCHASE_ENABLED ? (
     <Field id={id("budget")} label={plain(labels.budget)}>
-      <select id={id("budget")} name="budget">
+      <select name="budget">
         {budgetOptions.map((option) => <option key={option}>{option}</option>)}
       </select>
     </Field>
   ) : null;
   const start = (
     <Field id={id("start")} label={plain(labels.start)}>
-      <select id={id("start")} name="start">
+      <select name="start">
         {startOptions.map((option) => <option key={option}>{option}</option>)}
       </select>
     </Field>
   );
   const tools = (
     <Field id={id("tools")} label={plain(labels.tools)}>
-      <input id={id("tools")} name="tools" maxLength={FIELD_LIMITS.tools} placeholder={toolsPlaceholder} />
+      <input name="tools" maxLength={FIELD_LIMITS.tools} placeholder={toolsPlaceholder} />
     </Field>
   );
   const message = (
-    <Field id={id("message")} label={labels.message}>
-      <textarea id={id("message")} name="message" rows={3} maxLength={FIELD_LIMITS.message} placeholder={placeholder("message")} required {...errorProps("message")} />
+    <Field id={id("message")} label={labels.message} required error={errors.message}>
+      <textarea name="message" rows={3} maxLength={FIELD_LIMITS.message} placeholder={placeholder("message")} />
     </Field>
   );
 
   return (
-    <form className={styles.form} ref={formRef} onSubmit={submit} aria-busy={sending || undefined} noValidate>
+    <form className={styles.form} ref={formRef} onSubmit={submit} onInput={onInput} aria-busy={sending || undefined} noValidate>
       {about && popup ? <p className={styles.about}>{fill(leadForm.preference.about, { about: topicLabel })}</p> : null}
       {about && !popup ? (
         <div className={styles.topic}>
@@ -261,7 +267,7 @@ export default function ContactForm({
       <div className={styles.trap} aria-hidden="true">
         <input name="reference" type="text" tabIndex={-1} autoComplete="off" />
       </div>
-      <p id={errorId} className={styles.error} role="alert">{invalid.length ? contactForm.invalid : failed ? contactForm.failed : ""}</p>
+      <p id={errorId} className={styles.error} role="alert">{Object.values(errors).some(Boolean) ? contactForm.invalid : failed ? contactForm.failed : ""}</p>
       {/* aria-disabled while sending keeps keyboard focus on the button */}
       <Button type="submit" variant="accent" full arrow className={styles.submit} disabled={snapshot === null || live === null} aria-disabled={sending || undefined}>
         {sending ? contactForm.sending : submitLabel}

@@ -249,20 +249,9 @@ details > .detailGroup {
 }
 
 .hubLabel {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   margin-block-end: 14px;
   font-size: 0.875rem;
   font-weight: 500;
-}
-
-.hubLabel::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--color-accent);
 }
 
 .hubIntro {
@@ -586,18 +575,20 @@ details > .detailGroup {
 }
 
 .resources {
-  gap: 14px;
   padding: 20px;
   border-radius: var(--radius-card);
   background: var(--color-surface);
 }
 
+.resourcesBody {
+  display: grid;
+  gap: 14px;
+  padding-block-start: 14px;
+}
+
 .resourcesHead {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 16px;
+  justify-content: flex-end;
 }
 
 .seeAll {

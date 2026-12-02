@@ -5,20 +5,9 @@
 }
 
 .label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   margin-block-end: 14px;
   font-size: 0.875rem;
   font-weight: 500;
-}
-
-.label::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--color-accent);
 }
 
 .head h2 {

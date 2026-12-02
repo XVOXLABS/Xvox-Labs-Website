@@ -3,9 +3,8 @@
 import { useState } from "react";
 import { Arrow } from "@/components/ui/Arrow/Arrow";
 import { subscribe as text } from "@/data/footer";
+import { isEmail } from "@/lib/formRules";
 import styles from "./Footer.module.css";
-
-const EMAIL = /^\S+@\S+\.\S+$/;
 
 // Footer email form. There is no subscription service: it checks the address, sends and stores nothing,
 // and says so. Connect it to a real service before wording it as a successful subscription.
@@ -15,7 +14,7 @@ export default function SubscribeForm() {
   const submit = (e) => {
     e.preventDefault();
     const input = e.currentTarget.elements.namedItem("email");
-    const valid = EMAIL.test(input.value.trim());
+    const valid = isEmail(input.value);
     setState(valid ? "demo" : "invalid");
     if (!valid) input.focus();
   };
@@ -31,7 +30,7 @@ export default function SubscribeForm() {
           <Arrow />
         </button>
       </div>
-      <p id="footer-email-message" className={styles.subscribeMessage} role="status">
+      <p id="footer-email-message" className={styles.subscribeMessage} data-state={state} role="status">
         {state === "invalid" ? text.invalid : state === "demo" ? text.demoNote : ""}
       </p>
     </form>

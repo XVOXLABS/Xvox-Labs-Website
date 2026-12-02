@@ -78,34 +78,42 @@
 
 .subscribeRow {
   display: flex;
+  align-items: center;
   gap: 4px;
   padding: 3px;
-  border: 1px solid color-mix(in srgb, var(--color-ink) 16%, var(--color-surface));
+  border: 1px solid var(--field-border);
   border-radius: var(--radius-control);
-  background: var(--color-bg);
-  transition: border-color var(--dur-fast) var(--ease-out);
+  background: var(--field-bg);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
 }
 
 @media (hover: hover) {
-  .subscribeRow:hover {
-    border-color: color-mix(in srgb, var(--color-ink) 36%, var(--color-surface));
+  .subscribeRow:hover:not(:focus-within) {
+    border-color: var(--field-border-hover);
+    background: var(--field-bg-hover);
   }
 }
 
 .subscribeRow:focus-within {
-  border-color: var(--color-ink);
+  border-color: var(--field-border-focus);
+  background: var(--field-bg-focus);
+  box-shadow: 0 0 0 1px var(--field-border-focus);
 }
 
-.subscribeRow[data-invalid="true"] {
-  border-color: var(--color-ink);
-  box-shadow: 0 0 0 1px var(--color-ink);
+.subscribeRow[data-invalid="true"],
+.subscribeRow[data-invalid="true"]:focus-within {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 1px var(--color-error);
 }
 
 .subscribeRow input {
   flex: 1;
   width: 100%;
   min-width: 0;
-  min-height: 34px;
+  min-height: 40px;
   padding: 0 10px;
   border: 0;
   border-radius: var(--radius-control);
@@ -113,11 +121,12 @@
   color: var(--color-ink);
   font: inherit;
   font-size: 14px;
+  outline: 0;
 }
 
 .subscribeRow input::placeholder {
   color: var(--color-ink-muted);
-  font-size: 13px;
+  font-size: 14px;
   opacity: 1;
 }
 
@@ -125,8 +134,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 34px;
-  min-height: 34px;
+  width: 40px;
+  min-height: 40px;
   border: 0;
   border-radius: var(--radius-control);
   background: var(--color-ink);
@@ -135,7 +144,7 @@
 }
 
 @media (hover: hover) {
-  .subscribeRow button:hover {
+  .subscribeRow button:hover:not(:disabled) {
     background: var(--color-accent);
   }
 }
@@ -145,6 +154,11 @@
   font-size: 13px;
   line-height: 19.5px;
   color: var(--color-ink-muted);
+}
+
+.subscribeMessage[data-state="invalid"] {
+  color: var(--color-error);
+  font-weight: 500;
 }
 
 .subscribeMessage:empty {
@@ -194,20 +208,20 @@
   }
 }
 
-/* Touch screens: a larger button, and 16px text so phones do not zoom into the field */
+/* Touch screens: 44px targets, and 16px text so phones do not zoom into the field */
 @media (pointer: coarse) {
   .subscribe {
     margin-top: 0;
   }
 
   .subscribeRow input {
-    min-height: 38px;
+    min-height: 44px;
     font-size: 16px;
   }
 
   .subscribeRow button {
-    width: 38px;
-    min-height: 38px;
+    width: 44px;
+    min-height: 44px;
   }
 }
 

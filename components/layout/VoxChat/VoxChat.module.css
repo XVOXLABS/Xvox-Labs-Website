@@ -78,7 +78,9 @@
   }
 }
 
+/* One inner side spacing for the header, progress bar, conversation and composer */
 .dialog {
+  --vox-pad: 20px;
   overflow: hidden;
 }
 
@@ -103,6 +105,7 @@ dialog.dialog {
 
 @media (max-width: 560px) {
   dialog.dialog {
+    --vox-pad: 16px;
     inset: 0;
     width: 100vw;
     height: 100dvh;
@@ -116,8 +119,8 @@ dialog.dialog {
 .head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
+  gap: 12px;
+  padding: 14px var(--vox-pad);
   background: #111111;
   color: #ffffff;
 }
@@ -163,7 +166,7 @@ dialog.dialog {
   grid-template-columns: repeat(4, 1fr);
   column-gap: 4px;
   margin: 0;
-  padding: 10px 14px 0;
+  padding: 12px var(--vox-pad) 0;
   list-style: none;
   font-family: ui-monospace, Menlo, monospace;
   font-size: 10px;
@@ -198,10 +201,10 @@ dialog.dialog {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 14px;
+  padding: 16px var(--vox-pad);
 }
 
 .row {
@@ -230,12 +233,12 @@ dialog.dialog {
 
 .message {
   max-width: 88%;
-  padding: 11px 14px;
+  padding: 14px 16px;
   border-radius: var(--radius-inner) var(--radius-inner) var(--radius-inner) 4px;
   background: var(--color-surface);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   font-size: 15px;
-  line-height: 22.5px;
+  line-height: 24px;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
@@ -285,7 +288,7 @@ dialog.dialog {
 /* Conversation parts: quick replies, report, form, slots, confirmation */
 .part {
   display: grid;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
   margin: 0;
   font-size: 14px;
@@ -299,12 +302,12 @@ dialog.dialog {
 .options {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .option,
 .slot {
-  padding: 8px 12px;
+  padding: 10px 16px;
   border: 0;
   border-radius: var(--radius-control);
   font-size: 14px;
@@ -545,27 +548,55 @@ dialog.dialog {
 
 .form {
   display: flex;
-  gap: 8px;
-  padding: 10px 10px max(10px, env(safe-area-inset-bottom, 0px));
+  align-items: flex-end;
+  gap: 10px;
+  padding: 14px var(--vox-pad) max(16px, env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--color-line);
   background: var(--color-surface);
 }
 
 .input {
   flex: 1;
-  min-height: 44px;
-  padding: 10px 12px;
-  border: 1px solid var(--color-line);
+  min-width: 0;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid var(--field-border);
   border-radius: var(--radius-control);
-  background: var(--color-bg);
+  background: var(--field-bg);
   resize: none;
   font-size: 15px;
   line-height: 20px;
+  outline: 0;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.input::placeholder {
+  color: var(--color-ink-muted);
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .input:hover:not(:focus, :disabled) {
+    border-color: var(--field-border-hover);
+    background: var(--field-bg-hover);
+  }
+}
+
+.input:focus-visible {
+  border-color: var(--field-border-focus);
+  background: var(--field-bg-focus);
+  box-shadow: 0 0 0 1px var(--field-border-focus);
+  outline: 0;
 }
 
 .send {
-  min-width: 68px;
-  padding: 0 14px;
+  flex: none;
+  min-width: 72px;
+  min-height: 46px;
+  padding: 0 16px;
   border: 0;
   border-radius: var(--radius-control);
   background: var(--color-ink);

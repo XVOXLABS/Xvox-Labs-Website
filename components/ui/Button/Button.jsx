@@ -39,14 +39,14 @@ export default function Button({ href, variant = "primary", full = false, arrow 
   }
   if (href && isExternal(href)) {
     return (
-      <a href={href} className={classes} target="_blank" rel="noopener noreferrer" onClick={onClick} {...rest}>
+      <a href={href} className={classes} data-control="button" target="_blank" rel="noopener noreferrer" onClick={onClick} {...rest}>
         {content}
       </a>
     );
   }
   if (href) {
     return (
-      <Link href={href} className={classes} onClick={onClick} {...rest}>
+      <Link href={href} className={classes} data-control="button" onClick={onClick} {...rest}>
         {content}
       </Link>
     );

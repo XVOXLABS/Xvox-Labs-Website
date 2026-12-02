@@ -25,11 +25,11 @@ function Head({ blocks, title = "h2.big", lead = false, ...props }) {
     lead={lead ? block(blocks, "p.lead").text : undefined} {...props} />;
 }
 
-export function AgentClosing({ blocks }) {
+export function AgentClosing({ blocks, compact = false }) {
   const book = block(blocks, "a.btn");
   return (
-    <Section className={styles.following}>
-      <SectionHeader layout="closing" title={block(blocks, "h2").text} lead={block(blocks, "p.lead").text}
+    <Section className={compact ? `${styles.following} ${styles.closingSection}` : styles.following}>
+      <SectionHeader layout="closing" className={compact ? styles.closingTight : undefined} title={block(blocks, "h2").text} lead={block(blocks, "p.lead").text}
           action={<div className={styles.actions}><Button href={VOX_HREF}>{block(blocks, "button.btn").text}</Button>
             <Button href={book.href} variant="secondary">{book.text}</Button></div>} />
     </Section>
@@ -114,7 +114,7 @@ export default function HowItWorksSections({ entry }) {
   const compatibility = section(7);
   const questions = section(9);
   return (
-    <>
+    <div className={styles.tightPage}>
       <Section>
         <SectionHeader level={1} title={entry.title} eyebrow={<Category>{block(hero, "span.eyebrow").text}</Category>}
           lead={block(hero, "p.lead").text} action={<div className={styles.actions}>
@@ -123,7 +123,7 @@ export default function HowItWorksSections({ entry }) {
       </Section>
       <Section className={styles.following}>
         <Frame className={styles.four}>
-          {blocksByTag(steps, "h4").map(({ text }, i) => <Card key={text} tint={`p${i + 1}`}><h2 className={styles.smallHead}>{text}</h2><p>{block(steps, "p", i).text}</p></Card>)}
+          {blocksByTag(steps, "h4").map(({ text }, i) => <Card key={text}><h2 className={styles.smallHead}>{text}</h2><p>{block(steps, "p", i).text}</p></Card>)}
         </Frame>
       </Section>
       <Section className={styles.following}>
@@ -143,7 +143,7 @@ export default function HowItWorksSections({ entry }) {
         <Head split={false} blocks={questions} lead action={<Button href={VOX_HREF} variant="secondary">{block(questions, "button.btn").text}</Button>} />
         <Accordion items={faq} numbered={false} defaultOpen={-1} />
       </Section>
-      <AgentClosing blocks={section(10)} />
-    </>
+      <AgentClosing blocks={section(10)} compact />
+    </div>
   );
 }

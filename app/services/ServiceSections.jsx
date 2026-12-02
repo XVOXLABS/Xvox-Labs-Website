@@ -5,6 +5,7 @@ import SectionHead from "@/components/sections/shared/SectionHead/SectionHead";
 import ServiceCta from "@/components/sections/shared/ServiceCta/ServiceCta";
 import Accordion from "@/components/ui/Accordion/Accordion";
 import Button from "@/components/ui/Button/Button";
+import Collapsible from "@/components/ui/Collapsible/Collapsible";
 import Card from "@/components/ui/Card/Card";
 import Category from "@/components/ui/Category/Category";
 import Frame from "@/components/ui/Frame/Frame";
@@ -149,7 +150,7 @@ export function Area({ entry }) {
       <Section className={styles.areaHero} containerClassName={styles.heroColumns}>
         <div className={styles.heroCopy}>
           <Breadcrumbs items={[categoryLabel, { text: area.name }]} />
-          <SectionHeader level={1} title={area.line} lead={lead} eyebrow={<Category dot={false}>{area.name}</Category>}
+          <SectionHeader level={1} title={area.name} lead={<>{area.line} {lead}</>}
             action={(
               <div className={styles.actions}>
                 <ServiceBooking href={book.href} about={area.name} path={T.bookPath}>{book.text}</ServiceBooking>
@@ -267,9 +268,8 @@ function ResourceCard({ href, title, description, type, item }) {
 function RelatedResources({ solutions, items }) {
   const samples = items.filter(({ priceStatus }) => priceStatus === "placeholder");
   return (
-    <div className={styles.resources}>
+    <Collapsible className={styles.resources} headingClassName={styles.panelLabel} bodyClassName={styles.resourcesBody} title={T.relatedMaterials}>
       <div className={styles.resourcesHead}>
-        <h4 className={styles.panelLabel}>{T.relatedMaterials}</h4>
         <Link href={T.seeAll.href} className={styles.seeAll}><ArrowLabel direction="right">{T.seeAll.label}</ArrowLabel></Link>
       </div>
       <div className={styles.resourceGrid} data-count={solutions.length + items.length}>
@@ -287,7 +287,7 @@ function RelatedResources({ solutions, items }) {
             <li key={id}><Link href={`/marketplace/${id}`}>{name}</Link> · ${price.toLocaleString("en-US")}{unit === "/month" ? " / month" : ""}</li>)}</ul>
         </details>
       ) : null}
-    </div>
+    </Collapsible>
   );
 }
 

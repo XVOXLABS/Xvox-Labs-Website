@@ -3,21 +3,119 @@
 }
 
 .label {
-  margin-bottom: 18px;
+  margin-bottom: 20px;
+  padding-inline: var(--gutter, 20px);
   text-align: center;
-  font-size: 13px;
-  line-height: 19.5px;
-  color: var(--color-ink-muted);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
-/* Framer logo-strip tile (same look as the Phase 3 style-guide strip) */
+/* The lane keeps room above and below the tiles so the hover lift and shadow are never clipped by the marquee's
+   overflow; the lanes sit flush, so the space between the rows is the two paddings together. */
+.rows {
+  display: grid;
+  gap: 0;
+}
+
+.lane {
+  padding-block: 8px;
+}
+
+/* Sets only group the repeats; the tiles sit in the marquee group, with its one gap */
+.set {
+  display: contents;
+}
+
 .tile {
-  padding: 14px 22px;
-  border-radius: var(--radius-control);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 132px;
+  height: 104px;
+  padding: 12px 4px;
   border: 1px solid var(--color-frame);
+  border-radius: var(--radius-inner);
   background: var(--color-surface);
-  font-size: 15px;
-  line-height: 15px;
+  transition:
+    transform var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-control);
+  background: var(--color-control);
+}
+
+.logo img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.7;
+  transition:
+    filter var(--dur) var(--ease-out),
+    opacity var(--dur) var(--ease-out);
+}
+
+.name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
+  font-size: 13px;
+  line-height: 16px;
   color: var(--color-ink);
+}
+
+@media (hover: hover) {
+  .tile:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-ink-faint, var(--color-frame));
+    box-shadow: 0 8px 18px -12px rgba(15, 15, 15, 0.28);
+  }
+
+  .tile:hover .logo img {
+    filter: none;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 809px) {
+  .label {
+    margin-bottom: 12px;
+  }
+
+  .tile {
+    width: 116px;
+    height: 92px;
+    gap: 10px;
+  }
+
+  .name {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .set[data-repeat] {
+    display: none;
+  }
+
+  .tile {
+    transition: none;
+  }
+
+  .tile:hover {
+    transform: none;
+  }
 }

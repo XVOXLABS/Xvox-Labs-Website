@@ -1,25 +1,39 @@
+import Image from "next/image";
 import Marquee from "@/components/motion/Marquee/Marquee";
-import { block, blocksByTag, homeSection } from "@/lib/content";
+import { toolRows } from "@/data/tools";
+import { block, homeSection } from "@/lib/content";
 import styles from "./ToolsStrip.module.css";
 
-// Section 3: "Works inside the tools you already use". The prototype lists the 14 tools twice
-// for its loop; Marquee already duplicates (and hides) the copy, so each tool is rendered once.
+// Seven tools per row are repeated so each half of the loop is wider than any screen; only the first set is
+// read by assistive technology (Marquee hides its own copy as well).
+const SETS = 3;
+
+// Section 3: "Works inside the tools you already use". Two rows moving in opposite directions.
 export default function ToolsStrip() {
   const label = block(homeSection(2), "div.mq-l").text;
-  const all = blocksByTag(homeSection(3), "span").map((b) => b.text);
-  const tools = all.slice(0, all.length / 2);
   return (
     <section className={styles.strip} aria-labelledby="tools-label">
-      <p id="tools-label" className={styles.label}>
-        {label}
-      </p>
-      <Marquee label={label} duration={40}>
-        {tools.map((tool) => (
-          <span key={tool} className={styles.tile}>
-            {tool}
-          </span>
+      <h2 id="tools-label" className={styles.label}>
+        {label}.
+      </h2>
+      <div className={styles.rows}>
+        {toolRows.map((row, index) => (
+          <Marquee key={index} label={`${label}, row ${index + 1}`} duration={index ? 52 : 46} reverse={index === 1} inertCopy={false} className={styles.lane}>
+            {Array.from({ length: SETS }, (_, set) => (
+              <span key={set} className={styles.set} aria-hidden={set ? "true" : undefined} data-repeat={set ? "true" : undefined}>
+                {row.map(({ name, logo }) => (
+                  <span key={name} className={styles.tile}>
+                    <span className={styles.logo}>
+                      <Image src={`/brand/tools/${logo}.svg`} alt="" width={26} height={26} unoptimized draggable={false} />
+                    </span>
+                    <span className={styles.name}>{name}</span>
+                  </span>
+                ))}
+              </span>
+            ))}
+          </Marquee>
         ))}
-      </Marquee>
+      </div>
     </section>
   );
 }

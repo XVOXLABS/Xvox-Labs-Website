@@ -1648,7 +1648,7 @@ export const interactive = {
   // Homepage team sentence: the wording replaces the prototype sentence kept in the p.mani block (owner,
   // Dec 1, 2026). The phrases surround the five agent slots, in order: slot i (Scout, Quill, Beacon,
   // Relay, Sage) sits before phrase i + 1.
-  "heroSentence": ["Your AI team:", "researches,", "writes content,", "handles SEO,", "follows up, and", "checks it all before you approve."],
+  "heroSentence": ["Your AI team", "researches,", "writes content,", "handles SEO,", "follows up, and", "checks it all before you approve."],
   // Marketplace "Featured" tab: the prototype's fixed list, in order. Type tabs show the first 8 of that type.
   "featuredItems": ["bp-leads-go-cold", "sk-brand-voice", "au-lead-router", "tl-lead-inbox", "tp-content-calendar", "sk-aeo-audit", "au-crm-sync", "tl-agent-monitor"],
   // Saved topic for /book: "About" set by the homepage ladder buttons ("Home page|{step title}").
@@ -1658,7 +1658,7 @@ export const interactive = {
   // Service-area cards (prototype pillarCard): chip label, overflow chip and footer link.
   "serviceCard": { "explore": "Explore {name}" },
   // How it works illustration (owner's design, Dec 1, 2026).
-  "howSteps": { "toggleLabel": "Approvals on" },
+  "howSteps": { "toggleLabel": "Approvals on", "toggleOffLabel": "Approvals off" },
   // Image alt text from the prototype homepage (forkSection). Other homepage images use alt="".
   "imageAlt": {
     "forkTeam": "The Xvox agents working together around one table"

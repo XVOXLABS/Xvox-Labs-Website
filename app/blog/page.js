@@ -1,8 +1,18 @@
-import { BlogPage } from "../company/Pages";
-import { companyPages } from "@/data/companyPages";
+import Category from "@/components/ui/Category/Category";
+import Section from "@/components/ui/Section/Section";
+import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
+import { blogText as T } from "@/data/blog";
+import BlogIndex from "./BlogIndex";
 
-export const metadata = { title: "Guides" };
+export const metadata = { title: "Blog" };
 
 export default function Page() {
-  return <BlogPage entry={companyPages.blog} />;
+  return (
+    <>
+      <Section>
+        <SectionHeader level={1} size="wide" reveal={false} eyebrow={<Category>{T.eyebrow}</Category>} title={T.title} lead={T.lead} />
+      </Section>
+      <BlogIndex />
+    </>
+  );
 }

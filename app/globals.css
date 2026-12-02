@@ -64,6 +64,16 @@
   --radius-control: 10px; /* every button, input, select, tab and menu item */
   --radius-tag: 6px; /* small labels, badges and chips that are not buttons */
 
+  /* Form fields (owner, Dec 2, 2026): light grey at rest, a quiet change on hover, white with a thin orange edge
+     on focus, a red edge when invalid. One set of values for every form on the site. */
+  --field-bg: color-mix(in srgb, var(--color-control) 50%, var(--color-surface));
+  --field-bg-hover: color-mix(in srgb, var(--color-control) 85%, var(--color-surface));
+  --field-bg-focus: var(--color-surface);
+  --field-border: var(--color-line);
+  --field-border-hover: color-mix(in srgb, var(--color-ink) 26%, var(--color-surface));
+  --field-border-focus: var(--color-accent);
+  --color-error: #c8321a;
+
   /* Depth */
   --shadow-nav: rgba(39, 30, 90, 0.12) 0 2px 2px 0;
   --shadow-control: rgba(30, 20, 40, 0.07) 0 2px 3px 0;
@@ -185,6 +195,32 @@ button {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* Text links (owner, Dec 2, 2026): one hover and keyboard-focus colour for every text link. Buttons carry
+   data-control, and links that wrap a card (a heading, paragraph or picture inside) keep their own design.
+   The transition sits in :where() so any link that already has its own transition keeps it. */
+:where(a:not([data-control], .skip-link):not(:has(img, picture, h1, h2, h3, h4, h5, h6, p, [data-control]))) {
+  transition:
+    color 250ms var(--ease-out),
+    text-decoration-color 250ms var(--ease-out);
+}
+
+a:not([data-control], .skip-link):not(:has(img, picture, h1, h2, h3, h4, h5, h6, p, [data-control])):focus-visible {
+  color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  a:not([data-control], .skip-link):not(:has(img, picture, h1, h2, h3, h4, h5, h6, p, [data-control])):hover {
+    color: var(--color-accent);
+  }
+
+  /* Links without an underline get a thin one on hover, except in the header, menus and footer */
+  a:not([data-control], .skip-link, header a, nav a, footer a):not(:has(img, picture, h1, h2, h3, h4, h5, h6, p, [data-control])):hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
 }
 
 /* Focus: visible for keyboard users on every interactive element */

@@ -1,0 +1,61 @@
+import styles from "./blog.module.css";
+
+// Line drawings for the article pictures: grey outlines with one orange accent, on a quiet dotted panel.
+// All are drawn in a 100 x 60 frame with constant-width strokes and are decorative.
+const DRAWINGS = {
+  share: (
+    <>
+      <circle className={styles.stroke} cx="14" cy="30" r="7" />
+      <circle className={styles.stroke} cx="86" cy="12" r="7" />
+      <circle className={styles.stroke} cx="86" cy="48" r="7" />
+      <path className={styles.stroke} d="M20.5 27.5L79.5 14.5M20.5 32.5L79.5 45.5" />
+      <circle className={styles.accent} cx="86" cy="12" r="2.6" />
+    </>
+  ),
+  bars: (
+    <>
+      <rect className={styles.stroke} x="16" y="38" width="10" height="14" rx="2" />
+      <rect className={styles.stroke} x="35" y="30" width="10" height="22" rx="2" />
+      <rect className={styles.stroke} x="54" y="22" width="10" height="30" rx="2" />
+      <rect className={styles.accent} x="73" y="8" width="11" height="44" rx="2" />
+    </>
+  ),
+  target: (
+    <>
+      <circle className={styles.stroke} cx="50" cy="30" r="25" />
+      <circle className={styles.stroke} cx="50" cy="30" r="14" />
+      <circle className={styles.stroke} cx="50" cy="30" r="5" />
+      <circle className={styles.accent} cx="70" cy="11" r="3.6" />
+    </>
+  ),
+  pills: (
+    <>
+      <rect className={styles.stroke} x="24" y="12" width="36" height="15" rx="7.5" />
+      <rect className={styles.stroke} x="42" y="32" width="36" height="15" rx="7.5" />
+      <circle className={styles.accent} cx="69" cy="39.5" r="3" />
+    </>
+  ),
+  boxes: (
+    <>
+      <rect className={styles.stroke} x="14" y="20" width="20" height="20" rx="5" />
+      <rect className={styles.stroke} x="40" y="20" width="20" height="20" rx="5" />
+      <rect className={styles.accent} x="66" y="20" width="20" height="20" rx="5" />
+    </>
+  ),
+  dots: (
+    <>
+      {[0, 1, 2].flatMap((row) => [0, 1, 2].map((col) => {
+        const accent = row === 1 && col === 2;
+        return <circle key={`${row}${col}`} className={accent ? styles.accent : styles.dotGrey} cx={34 + col * 16} cy={14 + row * 16} r={accent ? 3.6 : 2.8} />;
+      }))}
+    </>
+  ),
+};
+
+export default function BlogVisual({ kind, className = "" }) {
+  return (
+    <div className={`${styles.visual} ${className}`.trim()} aria-hidden="true">
+      <svg viewBox="0 0 100 60" className={styles.drawing}>{DRAWINGS[kind]}</svg>
+    </div>
+  );
+}
