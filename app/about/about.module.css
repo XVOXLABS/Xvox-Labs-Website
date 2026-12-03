@@ -11,23 +11,6 @@
   padding-block-end: 16px;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.actions :is(a, button) {
-  min-height: 44px;
-  white-space: normal;
-}
-
-.actions .primaryAction,
-.actions .primaryAction:hover {
-  color: var(--color-surface);
-}
-
-.servicesGrid.servicesGrid,
 .navigationGrid.navigationGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -35,10 +18,8 @@
 
 .purposeStatement,
 .purposeValues,
-.service,
 .teamSurface,
-.navigationCard,
-.closing {
+.navigationCard {
   background: var(--color-surface);
   border-radius: var(--radius-card);
 }
@@ -53,17 +34,22 @@
   padding: clamp(20px, 3vw, 42px);
 }
 
+/* Small label at the top of each card, the statement itself in large text (owner's reference) */
 .purposeStatement h2 {
-  font-size: var(--fs-h3);
-  line-height: var(--lh-h3);
-  letter-spacing: var(--ls-h3);
+  color: var(--color-ink-muted);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .purposeStatement p {
-  max-width: 46ch;
-  margin-block-start: 16px;
-  font-size: var(--fs-lead);
-  line-height: var(--lh-lead);
+  max-width: 30ch;
+  margin-block-start: clamp(20px, 3vw, 36px);
+  font-size: var(--fs-h4);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
   text-wrap: pretty;
 }
 
@@ -99,7 +85,6 @@
 }
 
 .value h3,
-.service h3,
 .profile h3,
 .navigationCard h2 {
   line-height: 1.25;
@@ -113,9 +98,7 @@
   overflow-wrap: anywhere;
 }
 
-.purposeStatement p,
 .value p,
-.service p,
 .profile p,
 .profile small,
 .navigationCard p {
@@ -139,58 +122,20 @@
   }
 }
 
-.service {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  min-block-size: 230px;
-  padding: clamp(16px, 2vw, 26px);
-  border: 1px solid var(--color-line);
-  transition: border-color var(--dur-fast) var(--ease-out);
-}
-
-.service:focus-within {
-  border-color: var(--color-accent);
-}
-
-.serviceIcon,
 .cardArrow {
   flex: none;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   background: var(--color-control);
-  border-radius: var(--radius-inner);
+  border-radius: 50%;
+  /* Restore the dark foreground once the orange background has faded out. */
+  transition: background-color var(--dur-fast) var(--ease-out), color 0s var(--dur-fast);
 }
 
-.service h3 {
-  font-size: var(--fs-h5);
-}
-
-.serviceLink {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  min-height: 44px;
-  margin-block: auto -8px;
-  font-weight: 600;
-}
-
-.serviceLink span {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.allServices,
 .navigationCard {
   text-decoration: none;
-}
-
-.allServices .linkRow {
-  width: 100%;
-  margin-block-start: auto;
 }
 
 .linkRow {
@@ -200,21 +145,10 @@
   gap: 12px;
 }
 
-.cardArrow {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  /* Restore the dark foreground once the orange background has faded out. */
-  transition: background-color var(--dur-fast) var(--ease-out), color 0s var(--dur-fast);
-}
-
-.allServices .cardArrow {
-  color: var(--color-surface);
-  background: var(--color-ink);
-}
-
 .teamSurface {
   display: grid;
+  /* The column never grows to the width of the carousel strip inside it */
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(20px, 3vw, 36px);
   padding: clamp(18px, 3vw, 40px);
 }
@@ -255,9 +189,8 @@
 .portraitFrame {
   position: relative;
   width: min(100%, 210px);
-  aspect-ratio: 1;
   margin-inline: auto;
-  margin-block-end: 10px;
+  margin-block-end: 12px;
 }
 
 .portraitFrame::before {
@@ -268,12 +201,14 @@
   border-radius: var(--radius-inner);
 }
 
+/* The box has the photographs' own 4:5 shape, so no head, shoulder or hand is trimmed */
 .portrait {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 8%;
+  position: relative;
+  display: block;
   width: 84%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
   object-fit: cover;
   border-radius: var(--radius-inner);
   transition: transform var(--dur-fast) var(--ease-out);
@@ -300,26 +235,14 @@
   margin-block-end: 3px;
 }
 
-.closing.closing {
-  padding: clamp(20px, 4vw, 48px);
-}
-
-.closing h2 {
-  max-width: none;
-}
-
-:is(.navigationCard, .allServices):focus-visible .cardArrow {
+.navigationCard:focus-visible .cardArrow {
   background: var(--color-accent);
   color: var(--color-surface);
   transition-delay: 0s;
 }
 
 @media (hover: hover) {
-  .service:hover {
-    border-color: var(--color-accent);
-  }
-
-  :is(.navigationCard, .allServices):hover .cardArrow {
+  .navigationCard:hover .cardArrow {
     background: var(--color-accent);
     color: var(--color-surface);
     transition-delay: 0s;
@@ -346,12 +269,6 @@
   }
 }
 
-@media (max-width: 1023px) {
-  .servicesGrid.servicesGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 809px) {
   .navigationGrid.navigationGrid {
     grid-template-columns: minmax(0, 1fr);
@@ -361,7 +278,41 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .teamGrid {
+}
+
+/* Phones and small tablets: the carousel (teamCarousel.module.css) */
+@media (max-width: 1023px) {
+  .portraitFrame {
+    width: 100%;
+    max-width: 270px;
+  }
+}
+
+@media (max-width: 767px) {
+  .teamSurface {
+    gap: 16px;
+    padding: 20px 14px;
+  }
+
+  .teamTabs > [role="tablist"] {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .teamTabs [role="tab"] {
+    flex: 1 1 auto;
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+
+  .teamTabs > [role="tabpanel"] {
+    margin-block-start: 16px;
+  }
+}
+
+@media (max-width: 359px) {
+  .teamTabs > [role="tablist"] {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -382,10 +333,6 @@
 }
 
 @media (max-width: 389px) {
-  .teamGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .valuesList {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -396,15 +343,5 @@
 
   .value + .value {
     border-block-start: 1px solid var(--color-line);
-  }
-}
-
-@media (max-width: 560px) {
-  .servicesGrid.servicesGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .service {
-    min-block-size: 0;
   }
 }

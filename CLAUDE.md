@@ -6,6 +6,14 @@
 
 **Read "Release (Dec 1, 2026)" first; it supersedes earlier status notes.** Last verified against the code and Git on **Dec 1, 2026** on `phase-4-homepage`. The Services restructure and Option D category redesign are in the working tree (SERVICES-1 and SERVICES-2 below). REF-14 (`80edb77`) and REF-15 (`f643717`) remain local commits. Other sections reflect the date stated in them.
 
+## About team carousel and portrait fix (Dec 3, 2026, requested; uncommitted on `home-prive`)
+
+The portrait box now has the photographs' own 4:5 shape at all widths, so nothing is trimmed (desktop portraits are about 10px taller; layout otherwise unchanged). Below 1024px the team is a swipe carousel (`app/about/TeamCarousel.jsx`, `teamCarousel.module.css`; native scroll snap, no library) with a next-card preview, arrows, dots, keyboard support and reduced motion; each filter starts at its first card and Leadership (one profile) has no controls. Filters sit in one row on phones (2 x 2 below 360px); the phone arrows sit centred under the dots, clear of the floating Vox button. Grid from 1024px. Checks: lint and build pass; Chrome at 320, 375, 390, 430, 768, 900, 1023, 1024, 1200 and 1440px. Some stock photos are already cropped at the edge in the source file.
+
+## About storytelling redesign (Dec 3, 2026, owner's reference; uncommitted on `home-prive`)
+
+`/about` follows the owner's new reference in four places. **Hero:** text beside a mascot map (Vox above Scout, Sage, Relay, Quill and Beacon, dotted orange lines, "Pieces first. Then the full picture."); buttons "Get your AI plan" and "Book a call", with the existing "How we work" link kept below them. **Mission and Vision:** same words, small labels with the statement in large text; Values are unchanged. **Five ways we help:** a winding path with the five existing services, descriptions and links, alternating cards and mascots (Relay, Sage, Scout, Quill, Beacon; Reel is not used, as in the reference), driven by scroll position; a left rail below 810px; "All Services" stays under the path. The service icons and card grid are replaced. **New banner:** "One team. Five pieces locked together." with interlocking pieces in the agent colours; its eyebrow, heading and sentence are the reference's text (`data/about.js`). Team, Four rules and page links are unchanged. Follow-up (Dec 3, 2026, approved): the "Not sure where to start?" closing block is removed and the team banner sits in its place, after the page links (one banner only). Reduced motion shows everything finished and still. Files: `app/about/` (`page.js`, `about.module.css`, new `AboutHero.jsx`, `aboutHero.module.css`, `TeamMap.jsx`, `ServiceJourney.jsx`, `serviceJourney.module.css`, `TeamBanner.jsx`, `teamBanner.module.css`), `data/about.js`. Checks: lint and build pass; Chrome at 320, 375, 430, 768, 810, 1024, 1440 and 1920px found no overflow, broken image, mascot over a card or console error; scroll forward and back, keyboard focus, reduced motion, routes, and both Vox and booking buttons checked. No accessibility scan was run.
+
 ## Alternating Service capability rows (Dec 2, 2026, verified locally on `home-prive`)
 
 The four category pages share 21 alternating capability rows with a dashed middle line from 810 px. Below 810 px, the copy and illustration stack in reading order. The service badges are removed. The separate build process, category heroes, banners, Safe AI disclosure, closing CTAs and related navigation carry through. Service descriptions, headings, deliverables and actions use the existing content. Each service has its own decorative SVG scene with CSS animations on individual parts. The existing visibility and reduced-motion hooks keep animations paused off-screen and render still pictures when reduced motion is preferred.
@@ -653,6 +661,12 @@ Checks (build `gD122XgqjDkrNgnbIjpiY` unless noted): lint, 128-page build and `g
 **ABOUT-12 (Dec 2, 2026, approved).** On About, use pure white text and icons whenever the in-page control uses an orange hover background. Keep the foreground white during the transition and respect reduced motion. See “About orange hover states” for verification.
 
 **ABOUT-13 (Dec 2, 2026, approved).** About Team filters keep their respective neutral inactive or selected colors during hover. Filter behavior, sizing and shared transitions carry through. This replaces the About Team filter hover treatment recorded under ABOUT-12.
+
+**ABOUT-17 (Dec 3, 2026, requested).** Meet Our Team: show the whole 4:5 portraits over the existing backing and use a swipe carousel with arrows and dots below 1024px; keep the desktop grid, filters, data and photos. This replaces the multi-column team grid of ABOUT-5 below 1024px.
+
+**ABOUT-16 (Dec 3, 2026, approved).** Remove the About "Not sure where to start?" section and move the existing team banner into its place, unchanged. Order: hero, Mission/Vision/Values, Five ways, Team, Four rules, page links, banner.
+
+**ABOUT-15 (Dec 3, 2026, requested).** Redesign only the About hero, Mission and Vision, "Five ways we help" and add the teamwork banner, following the owner's reference and brief; use the existing mascots; keep every other section and the existing About details unchanged. No step numbers. See "About storytelling redesign".
 
 **ABOUT-14 (Dec 2, 2026, approved).** Remove the eight decorative icons from About's Mission, Vision and Values section. Keep the copy, three-card structure, responsive grid and icons elsewhere on About. This replaces the icon requirements in ABOUT-2 and ABOUT-3.
 

@@ -1,0 +1,112 @@
+.frame {
+  padding: 8px;
+  border-radius: var(--radius-frame);
+  background: var(--color-frame);
+}
+
+.banner {
+  display: grid;
+  justify-items: center;
+  gap: clamp(20px, 3vw, 32px);
+  padding: clamp(24px, 4vw, 52px) clamp(12px, 3vw, 40px);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.head.head h2 {
+  max-width: none;
+}
+
+.lineup {
+  --unit: min(132px, calc((100% - 8px) / 5.25));
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  /* Room for the last piece's knob keeps the row optically centred */
+  padding-inline-start: calc(min(132px, 18vw) * 0.23);
+}
+
+.member {
+  position: relative;
+  flex: none;
+  width: var(--unit);
+  aspect-ratio: 1 / 1.3;
+}
+
+.piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 123%;
+  max-width: none;
+  height: auto;
+  overflow: visible;
+}
+
+.piece path {
+  fill: var(--agent);
+}
+
+.figure {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 80%;
+}
+
+.figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.16));
+}
+
+.text {
+  max-width: 54ch;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  text-wrap: pretty;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.buttons :is(a, button) {
+  min-height: 44px;
+  white-space: normal;
+}
+
+.buttons .primary,
+.buttons .primary:hover {
+  color: var(--color-surface);
+}
+
+/* Entrance: the pieces start apart and lock together */
+.lineup[data-state] .member {
+  transition:
+    opacity var(--dur-slow) var(--ease-out) calc(var(--i) * 80ms),
+    transform 0.9s var(--ease-out) calc(var(--i) * 80ms);
+}
+
+.lineup[data-state="out"] .member {
+  opacity: 0;
+  transform: translate(calc((var(--i) - 2) * 26%), 28px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lineup .member {
+    transition: none;
+  }
+}

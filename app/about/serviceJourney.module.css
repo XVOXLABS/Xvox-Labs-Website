@@ -1,0 +1,374 @@
+/* A winding path: every step has a straight stretch above its card and (except the last) a bend that
+   leads down to the next one. Steps touch each other, so the bends fit any card height. */
+.path {
+  --road: 44px; /* thickness of the grey path */
+  --bend: 130px;
+  --mascot: 104px;
+  --p: 1;
+  --along: 1;
+  --turn: 1;
+  display: grid;
+  padding-block-start: 52px !important;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  padding-block: calc(var(--road) + 18px) 30px;
+}
+
+.track,
+.bend {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+}
+
+.track {
+  left: var(--bend);
+  right: var(--bend);
+  height: var(--road);
+  background: var(--color-frame);
+}
+
+.step:first-child .track {
+  left: 0;
+}
+
+.step:last-child .track {
+  right: 15%;
+  border-radius: 0 999px 999px 0;
+}
+
+.track i {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--road) / 2 - 1px);
+  border-top: 2px dotted var(--color-accent);
+}
+
+.step:last-child .track i {
+  right: calc(var(--road) / 2);
+}
+
+.bend {
+  width: var(--bend);
+  height: calc(100% + var(--road));
+  border: var(--road) solid var(--color-frame);
+}
+
+.step:nth-child(odd) .bend {
+  right: 0;
+  border-left-width: 0;
+  border-radius: 0 var(--bend) var(--bend) 0;
+}
+
+.step:nth-child(even) .bend {
+  left: 0;
+  border-right-width: 0;
+  border-radius: var(--bend) 0 0 var(--bend);
+}
+
+.step:last-child .bend {
+  display: none;
+}
+
+/* The dotted line through the middle of the bend */
+.bend i {
+  position: absolute;
+  top: calc(var(--road) / -2 - 1px);
+  bottom: calc(var(--road) / -2 - 1px);
+  border: 2px dotted var(--color-accent);
+}
+
+.step:nth-child(odd) .bend i {
+  left: 0;
+  right: calc(var(--road) / -2 - 1px);
+  border-left: 0;
+  border-radius: 0 calc(var(--bend) - var(--road) / 2) calc(var(--bend) - var(--road) / 2) 0;
+}
+
+.step:nth-child(even) .bend i {
+  right: 0;
+  left: calc(var(--road) / -2 - 1px);
+  border-right: 0;
+  border-radius: calc(var(--bend) - var(--road) / 2) 0 0 calc(var(--bend) - var(--road) / 2);
+}
+
+/* Mascots stand on the path, alternately at the left and the right */
+.mascot {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--road) - 8px - var(--mascot));
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: var(--mascot);
+  height: var(--mascot);
+}
+
+.mascot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.14));
+}
+
+.step:nth-child(odd) .mascot {
+  --from: -1;
+  left: 3%;
+}
+
+.step:nth-child(even) .mascot {
+  --from: 1;
+  right: 3%;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(460px, 56%);
+  padding: 6px;
+  border-radius: var(--radius-card);
+  background: var(--color-frame);
+}
+
+.step:nth-child(odd) .card {
+  margin-inline-start: 17%;
+}
+
+.step:nth-child(even) .card {
+  margin-inline-start: auto;
+  margin-inline-end: 17%;
+}
+
+.inner {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  height: 100%;
+  padding: clamp(16px, 2vw, 24px);
+  border-radius: var(--radius-inner);
+  background: var(--color-surface);
+}
+
+.agent {
+  display: flex;
+  justify-self: end;
+  padding: 6px 10px;
+  border-radius: var(--radius-tag);
+  background: var(--color-control);
+}
+
+.inner h3 {
+  font-size: var(--fs-h4);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.inner p {
+  color: var(--color-ink-muted);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-block-end: -8px;
+  font-weight: 600;
+}
+
+.link span {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.card:focus-within {
+  background: var(--color-accent);
+}
+
+/* Scroll-driven entrance (only once the script has taken over) */
+.path[data-motion="on"] .mascot {
+  opacity: min(1, calc(var(--p) * 1.6));
+  transform:
+    translate(calc(var(--from) * (1 - var(--p)) * 56px), calc((1 - var(--p)) * 18px))
+    scale(calc(0.72 + var(--p) * 0.28));
+  transform-origin: 50% 100%;
+}
+
+.path[data-motion="on"] .card {
+  opacity: min(1, calc(var(--p) * 1.35));
+  transform: translateY(calc((1 - var(--p)) * 28px));
+}
+
+.path[data-motion="on"] .card:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+/* The dotted line is drawn in the direction of travel */
+.path[data-motion="on"] .step:nth-child(odd) .track i {
+  clip-path: inset(-2px calc((1 - var(--along)) * 100%) -2px 0);
+}
+
+.path[data-motion="on"] .step:nth-child(even) .track i {
+  clip-path: inset(-2px 0 -2px calc((1 - var(--along)) * 100%));
+}
+
+.path[data-motion="on"] .bend i {
+  clip-path: inset(-2px -2px calc((1 - var(--turn)) * 100%) -2px);
+}
+
+.all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(100%, 460px);
+  margin-inline: auto;
+  padding: 18px 20px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.all strong {
+  display: block;
+  font-size: var(--fs-h5);
+  line-height: 1.25;
+  font-weight: 500;
+}
+
+.all > span > span {
+  color: var(--color-ink-muted);
+}
+
+.all .allArrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.all:focus-visible {
+  border-color: var(--color-accent);
+}
+
+.all:focus-visible .allArrow {
+  background: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .all:hover {
+    border-color: var(--color-accent);
+  }
+
+  .all:hover .allArrow {
+    background: var(--color-accent);
+  }
+}
+
+@media (min-width: 810px) and (max-width: 1023px) {
+  .path {
+    --road: 36px;
+    --bend: 96px;
+    --mascot: 84px;
+  }
+
+  .step:nth-child(odd) .mascot {
+    left: 1%;
+  }
+
+  .step:nth-child(even) .mascot {
+    right: 1%;
+  }
+
+  .card {
+    width: 62%;
+  }
+
+  .step:nth-child(odd) .card {
+    margin-inline-start: 15%;
+  }
+
+  .step:nth-child(even) .card {
+    margin-inline-end: 15%;
+  }
+}
+
+/* Phones: one straight path on the left, mascot beside its card */
+@media (max-width: 809px) {
+  .path {
+    --mascot: 60px;
+    --rail: 68px;
+    padding-block-start: 0 !important;
+  }
+
+  .step {
+    padding-block: 0 20px;
+    padding-inline-start: calc(var(--rail) + 8px);
+  }
+
+  .step:last-child {
+    padding-block-end: 0;
+  }
+
+  .track,
+  .step:first-child .track,
+  .step:last-child .track {
+    left: calc(var(--rail) / 2 - 10px);
+    right: auto;
+    width: 20px;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .step:first-child .track {
+    border-radius: 999px 999px 0 0;
+  }
+
+  .step:last-child .track {
+    border-radius: 0 0 999px 999px;
+  }
+
+  .track i,
+  .step:last-child .track i {
+    inset-block: 0;
+    left: 9px;
+    right: auto;
+    border-top: 0;
+    border-left: 2px dotted var(--color-accent);
+  }
+
+  .step .bend {
+    display: none;
+  }
+
+  .step:nth-child(n) .mascot {
+    --from: -0.4;
+    top: 18px;
+    left: calc(var(--rail) / 2 - var(--mascot) / 2);
+    right: auto;
+  }
+
+  .step:nth-child(n) .card {
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  .path[data-motion="on"] .step:nth-child(n) .track i {
+    clip-path: inset(0 -2px calc((1 - var(--along)) * 100%) -2px);
+  }
+
+  .inner h3 {
+    overflow-wrap: anywhere;
+  }
+}

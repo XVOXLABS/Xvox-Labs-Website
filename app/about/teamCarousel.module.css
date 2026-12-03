@@ -1,0 +1,149 @@
+/* From 1024px the team is the plain grid from about.module.css; nothing here applies to it. */
+.carousel {
+  min-width: 0;
+}
+
+.controls {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .track.track {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    padding-block: 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .track:focus-visible {
+    outline-offset: -2px;
+    border-radius: var(--radius-inner);
+  }
+
+  /* One main card with the edge of the next; wider screens fit more of them */
+  .track > * {
+    flex: 0 0 min(82%, 270px);
+    scroll-snap-align: start;
+    animation: card-in var(--dur-slow) var(--ease-out) both;
+  }
+
+  .track > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+
+  .track > :nth-child(n + 3) {
+    animation-delay: 140ms;
+  }
+
+  .track > :only-child {
+    margin-inline: auto;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 8px;
+    margin-block-start: 12px;
+  }
+
+  .arrow {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--color-control);
+    color: var(--color-ink);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .arrow:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .arrow:not(:disabled):focus-visible {
+    background: var(--color-accent);
+    color: var(--color-surface);
+  }
+
+  .dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .dot {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .dot::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-ink) 22%, var(--color-surface));
+    transition:
+      width var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .dot[aria-current="true"]::before {
+    width: 18px;
+    background: var(--color-accent);
+  }
+}
+
+@media (max-width: 1023px) and (hover: hover) {
+  .arrow:not(:disabled):hover {
+    background: var(--color-accent);
+    color: var(--color-surface);
+  }
+}
+
+/* Phones: dots on their own row and the arrows together in the middle, clear of the floating Vox button */
+@media (max-width: 767px) {
+  .dots {
+    order: -1;
+    flex-basis: 100%;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track > * {
+    animation: none !important;
+  }
+
+  .dot::before {
+    transition: none;
+  }
+}

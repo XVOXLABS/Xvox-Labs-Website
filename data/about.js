@@ -1,4 +1,5 @@
 // Owner-approved About copy and stock team placeholders (Dec 2, 2026).
+// Dec 3, 2026: added the illustration note, service mascots and team banner text from the owner's reference.
 import { companyText } from "./companyPages";
 
 export const about = {
@@ -8,6 +9,9 @@ export const about = {
     description: "Xvox Labs is an AI-driven technology and creative solutions company helping businesses simplify operations, build digital products and create meaningful digital experiences.",
     book: { label: "Book a call", href: "/book" },
     how: { label: "How we work", href: "/how-it-works" },
+    // Mascot illustration: Vox above the five core agents, in the order of the owner's reference.
+    note: "Pieces first. Then the full picture.",
+    team: ["scout", "sage", "relay", "quill", "beacon"],
   },
   purpose: {
     statements: [
@@ -28,13 +32,18 @@ export const about = {
     title: "Five ways we help.",
     linkLabel: "Learn more",
     cards: [
-      { icon: "automation", title: "AI Automation & Intelligent Agents", description: "AI agents and automated workflows that reduce repetitive work and improve business operations.", href: "/services/ai" },
-      { icon: "software", title: "Software & Web Development", description: "Websites, web applications, business platforms and custom software built around your needs.", href: "/services/design#web" },
-      { icon: "design", title: "UI/UX Design & Digital Products", description: "User-friendly interfaces and digital experiences designed to make technology simple.", href: "/services/design#product-design" },
-      { icon: "brand", title: "Brand & Marketing Solutions", description: "Brand identity, content strategy, marketing creatives and digital growth solutions.", href: "/services/brand" },
-      { icon: "video", title: "AI Video & Creative Production – XvoxStudio", description: "AI-powered videos, visual storytelling, advertisements and creative production directed by people.", href: "/studio" },
+      { agent: "relay", title: "AI Automation & Intelligent Agents", description: "AI agents and automated workflows that reduce repetitive work and improve business operations.", href: "/services/ai" },
+      { agent: "sage", title: "Software & Web Development", description: "Websites, web applications, business platforms and custom software built around your needs.", href: "/services/design#web" },
+      { agent: "scout", title: "UI/UX Design & Digital Products", description: "User-friendly interfaces and digital experiences designed to make technology simple.", href: "/services/design#product-design" },
+      { agent: "quill", title: "Brand & Marketing Solutions", description: "Brand identity, content strategy, marketing creatives and digital growth solutions.", href: "/services/brand" },
+      { agent: "beacon", title: "AI Video & Creative Production – XvoxStudio", description: "AI-powered videos, visual storytelling, advertisements and creative production directed by people.", href: "/studio" },
     ],
     all: { title: "All Services", description: "See everything we offer.", href: "/services" },
+  },
+  banner: {
+    label: "The finished picture",
+    title: "One team. Five pieces locked together.",
+    description: "Scout, Sage, Relay, Quill and Beacon each do one job well. With Vox guiding and a person approving, they fit together.",
   },
   team: {
     label: "Our team",
@@ -42,6 +51,8 @@ export const about = {
     notice: "Stock portraits and sample profiles illustrate the roles below.",
     portraitLabel: "Stock portrait",
     filterLabel: "Filter team profiles",
+    // Accessible names for the carousel shown below 1024px.
+    carousel: { role: "carousel", label: "Team profiles", previous: "Previous profile", next: "Next profile", dot: "Go to position {n} of {total}" },
     filters: [
       { id: "all", label: "All" },
       { id: "creative", label: "Creative" },
@@ -66,8 +77,6 @@ export const about = {
     { title: "XvoxStudio", description: "Our sister company for AI film and production.", href: companyText.aboutLinks[2] },
   ],
   closing: {
-    title: "Not sure where to start?",
-    description: "Get a two-minute AI plan for your business, or talk it through with us.",
     plan: "Get your AI plan",
   },
 };

@@ -1,0 +1,177 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+
+.action {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.buttons :is(a, button) {
+  min-height: 44px;
+  white-space: normal;
+}
+
+.buttons .primary,
+.buttons .primary:hover {
+  color: var(--color-surface);
+}
+
+.how {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+}
+
+/* White panel in a light-grey frame, with a quiet dot grid */
+.map {
+  min-width: 0;
+  padding: 8px;
+  border-radius: var(--radius-frame);
+  background: var(--color-frame);
+}
+
+.stage {
+  display: grid;
+  justify-items: center;
+  padding: 16px 12px 20px;
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(circle, var(--color-line) 1px, transparent 1.5px) 0 0 / 18px 18px,
+    var(--color-surface);
+}
+
+.note {
+  justify-self: start;
+  padding: 6px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-tag);
+  background: var(--color-surface);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.vox {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  aspect-ratio: 1;
+  margin-block-start: 12px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+
+.vox img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.lines {
+  width: 100%;
+  height: clamp(56px, 9vw, 110px);
+  overflow: visible;
+}
+
+.lines path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 7;
+}
+
+.members {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  width: 100%;
+}
+
+.members li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Same box for every mascot, so their feet line up */
+.figure {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: min(100%, 90px);
+  aspect-ratio: 9 / 10;
+}
+
+.figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.name {
+  color: var(--color-ink-muted);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+/* Entrance: mascots settle in one after the other */
+.map[data-state] .members li,
+.map[data-state] .vox {
+  transition:
+    opacity var(--dur-slow) var(--ease-out) calc(var(--i, 0) * 90ms),
+    transform var(--dur-slow) var(--ease-out) calc(var(--i, 0) * 90ms);
+}
+
+.map[data-state="out"] .members li {
+  opacity: 0;
+  transform: translateY(18px) scale(0.9);
+}
+
+.map[data-state="out"] .vox {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.map[data-playing="true"] .lines path {
+  animation: flow 1.6s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map .members li,
+  .map .vox {
+    transition: none;
+  }
+
+  .map .lines path {
+    animation: none;
+  }
+}
