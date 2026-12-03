@@ -1,12 +1,60 @@
-/* A winding path: every step has a straight stretch above its card and (except the last) a bend that
-   leads down to the next one. Steps touch each other, so the bends fit any card height. */
+/* A winding road: every step has a straight stretch above its card and (except the last) a bend that
+   leads down to the next one. The .track and .bend boxes are never painted: they only give the road its
+   shape, which the script measures and draws as one SVG path. */
+.wrap {
+  position: relative;
+}
+
+.road {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  visibility: hidden; /* shown by the script once some road has been drawn */
+}
+
+.road path {
+  fill: none;
+}
+
+/* The drawn length: nothing beyond it is painted */
+.road .draw {
+  stroke-dasharray: var(--drawn, 0px) 100000px;
+}
+
+.surface path {
+  stroke: var(--color-ink);
+}
+
+.surface circle {
+  fill: var(--color-ink);
+}
+
+/* The orange dots, one pattern repeat per cycle so the loop has no join */
+.road .dots {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-dasharray: 2 4;
+}
+
+.wrap[data-flow="true"] .dots {
+  animation: flow 0.4s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -6;
+  }
+}
+
 .path {
   --road: 44px; /* thickness of the grey path */
   --bend: 130px;
   --mascot: 104px;
   --p: 1;
-  --along: 1;
-  --turn: 1;
+  position: relative;
   display: grid;
   padding-block-start: 52px !important;
 }
@@ -22,6 +70,7 @@
 .bend {
   position: absolute;
   top: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -29,7 +78,6 @@
   left: var(--bend);
   right: var(--bend);
   height: var(--road);
-  background: var(--color-frame);
 }
 
 .step:first-child .track {
@@ -38,62 +86,23 @@
 
 .step:last-child .track {
   right: 15%;
-  border-radius: 0 999px 999px 0;
-}
-
-.track i {
-  position: absolute;
-  inset-inline: 0;
-  top: calc(var(--road) / 2 - 1px);
-  border-top: 2px dotted var(--color-accent);
-}
-
-.step:last-child .track i {
-  right: calc(var(--road) / 2);
 }
 
 .bend {
   width: var(--bend);
   height: calc(100% + var(--road));
-  border: var(--road) solid var(--color-frame);
 }
 
 .step:nth-child(odd) .bend {
   right: 0;
-  border-left-width: 0;
-  border-radius: 0 var(--bend) var(--bend) 0;
 }
 
 .step:nth-child(even) .bend {
   left: 0;
-  border-right-width: 0;
-  border-radius: var(--bend) 0 0 var(--bend);
 }
 
 .step:last-child .bend {
   display: none;
-}
-
-/* The dotted line through the middle of the bend */
-.bend i {
-  position: absolute;
-  top: calc(var(--road) / -2 - 1px);
-  bottom: calc(var(--road) / -2 - 1px);
-  border: 2px dotted var(--color-accent);
-}
-
-.step:nth-child(odd) .bend i {
-  left: 0;
-  right: calc(var(--road) / -2 - 1px);
-  border-left: 0;
-  border-radius: 0 calc(var(--bend) - var(--road) / 2) calc(var(--bend) - var(--road) / 2) 0;
-}
-
-.step:nth-child(even) .bend i {
-  right: 0;
-  left: calc(var(--road) / -2 - 1px);
-  border-right: 0;
-  border-radius: calc(var(--bend) - var(--road) / 2) 0 0 calc(var(--bend) - var(--road) / 2);
 }
 
 /* Mascots stand on the path, alternately at the left and the right */
@@ -109,11 +118,32 @@
 }
 
 .mascot img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: bottom;
+}
+
+.still {
   filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.14));
+}
+
+/* The animation (it carries its own ground shadow) fades in over the still, which then drops out */
+.live {
+  opacity: 0;
+  transform-origin: 50% 100%;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.mascot[data-live="true"] .live {
+  opacity: 1;
+}
+
+.mascot[data-live="true"] .still {
+  opacity: 0;
+  transition: opacity 0s var(--dur-fast);
 }
 
 .step:nth-child(odd) .mascot {
@@ -190,13 +220,23 @@
   background: var(--color-accent);
 }
 
-/* Scroll-driven entrance (only once the script has taken over) */
+/* Entrance: a mascot arrives when the road reaches it, and is not shown before the script has decided */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .path:not([data-motion="on"]) .mascot {
+    opacity: 0;
+  }
+}
+
 .path[data-motion="on"] .mascot {
-  opacity: min(1, calc(var(--p) * 1.6));
-  transform:
-    translate(calc(var(--from) * (1 - var(--p)) * 56px), calc((1 - var(--p)) * 18px))
-    scale(calc(0.72 + var(--p) * 0.28));
   transform-origin: 50% 100%;
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+
+.path[data-motion="on"] .mascot[data-reached="false"] {
+  opacity: 0;
+  transform: translate(calc(var(--from) * 44px), 16px) scale(0.76);
 }
 
 .path[data-motion="on"] .card {
@@ -207,19 +247,6 @@
 .path[data-motion="on"] .card:focus-within {
   opacity: 1;
   transform: none;
-}
-
-/* The dotted line is drawn in the direction of travel */
-.path[data-motion="on"] .step:nth-child(odd) .track i {
-  clip-path: inset(-2px calc((1 - var(--along)) * 100%) -2px 0);
-}
-
-.path[data-motion="on"] .step:nth-child(even) .track i {
-  clip-path: inset(-2px 0 -2px calc((1 - var(--along)) * 100%));
-}
-
-.path[data-motion="on"] .bend i {
-  clip-path: inset(-2px -2px calc((1 - var(--turn)) * 100%) -2px);
 }
 
 .all {
@@ -328,24 +355,6 @@
     right: auto;
     width: 20px;
     height: 100%;
-    border-radius: 0;
-  }
-
-  .step:first-child .track {
-    border-radius: 999px 999px 0 0;
-  }
-
-  .step:last-child .track {
-    border-radius: 0 0 999px 999px;
-  }
-
-  .track i,
-  .step:last-child .track i {
-    inset-block: 0;
-    left: 9px;
-    right: auto;
-    border-top: 0;
-    border-left: 2px dotted var(--color-accent);
   }
 
   .step .bend {
@@ -364,11 +373,19 @@
     margin-inline: 0;
   }
 
-  .path[data-motion="on"] .step:nth-child(n) .track i {
-    clip-path: inset(0 -2px calc((1 - var(--along)) * 100%) -2px);
-  }
-
   .inner h3 {
     overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap .dots {
+    animation: none;
+  }
+
+  .mascot,
+  .live,
+  .still {
+    transition: none;
   }
 }

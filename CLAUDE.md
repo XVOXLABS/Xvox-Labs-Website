@@ -6,6 +6,10 @@
 
 **Read "Release (Dec 1, 2026)" first; it supersedes earlier status notes.** Last verified against the code and Git on **Dec 1, 2026** on `phase-4-homepage`. The Services restructure and Option D category redesign are in the working tree (SERVICES-1 and SERVICES-2 below). REF-14 (`80edb77`) and REF-15 (`f643717`) remain local commits. Other sections reflect the date stated in them.
 
+## About scroll-drawn road and looping mascots (Dec 3, 2026, requested; uncommitted on `home-prive`)
+
+Nothing of the "Five ways we help" road shows at first. Scrolling draws a solid black road along one SVG path (`app/about/journeyPath.js`, measured from invisible layout boxes) and takes it back on the way up; there is no grey road or background track. The orange dots loop on their own and are masked to the drawn part. Mascots arrive when the road reaches them and play their existing `anim-*.webp` loops only while on screen (about 5.6 MB in total, loaded as reached; the files carry a baked grey ground shadow). Reduced motion: complete black road, still dots and mascots, no animation downloads. Without JavaScript there is no road; cards and mascots show. Text, cards and other sections are unchanged. Checks: see ABOUT-19 in §8.
+
 ## About team carousel and portrait fix (Dec 3, 2026, requested; uncommitted on `home-prive`)
 
 The portrait box now has the photographs' own 4:5 shape at all widths, so nothing is trimmed (desktop portraits are about 10px taller; layout otherwise unchanged). Below 1024px the team is a swipe carousel (`app/about/TeamCarousel.jsx`, `teamCarousel.module.css`; native scroll snap, no library) with a next-card preview, arrows, dots, keyboard support and reduced motion; each filter starts at its first card and Leadership (one profile) has no controls. Filters sit in one row on phones (2 x 2 below 360px); the phone arrows sit centred under the dots, clear of the floating Vox button. Grid from 1024px. Checks: lint and build pass; Chrome at 320, 375, 390, 430, 768, 900, 1023, 1024, 1200 and 1440px. Some stock photos are already cropped at the edge in the source file.
@@ -661,6 +665,10 @@ Checks (build `gD122XgqjDkrNgnbIjpiY` unless noted): lint, 128-page build and `g
 **ABOUT-12 (Dec 2, 2026, approved).** On About, use pure white text and icons whenever the in-page control uses an orange hover background. Keep the foreground white during the transition and respect reduced motion. See “About orange hover states” for verification.
 
 **ABOUT-13 (Dec 2, 2026, approved).** About Team filters keep their respective neutral inactive or selected colors during hover. Filter behavior, sizing and shared transitions carry through. This replaces the About Team filter hover treatment recorded under ABOUT-12.
+
+**ABOUT-19 (Dec 3, 2026, requested).** Five ways road: invisible at first, drawn in solid black along the existing path by scroll and reversible, with the dots and mascots following the same progress; no black or grey background road. Replaces the layers of ABOUT-18. Checks: lint, build and `git diff --check` pass; Chrome 141/141 (11 widths from 320 to 1920px; pixel reads along the path at 320, 390, 1024 and 1440px found nothing painted beyond the reveal and black behind it, with the floating Vox widget hidden for those reads; slow, fast and reverse scroll; reduced motion; no JavaScript), no console errors. Not tested in Safari, Firefox or on a physical device.
+
+**ABOUT-18 (Dec 3, 2026, approved).** Five ways road: black base, full-width grey reveal along the exact path on scroll with reversal, continuously flowing orange dots, and the existing looping mascot animations. Replaces the grey road and clip reveal of ABOUT-15.
 
 **ABOUT-17 (Dec 3, 2026, requested).** Meet Our Team: show the whole 4:5 portraits over the existing backing and use a swipe carousel with arrows and dots below 1024px; keep the desktop grid, filters, data and photos. This replaces the multi-column team grid of ABOUT-5 below 1024px.
 
