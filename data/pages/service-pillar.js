@@ -1,3 +1,4 @@
+// Dec 3, 2026 (owner): Xvox Studio links open the official site, https://xvoxstudio.com/ (STUDIO-1).
 // Extracted verbatim from the Xvox Labs HTML prototype v5 (index.html).
 // Do not reword, shorten or remove content without approval (see BUILD_PLAN.md).
 // template: text identical on every page of this type.
@@ -104,9 +105,8 @@ export const template = {
         {
           "tag": "a.chip",
           "text": "Xvox Studio ↗",
-          "href": "/studio",
-          "prototypeHref": "#studio",
-          "pending": "external Xvox Studio URL not available yet: link stays on the internal /studio page"
+          "href": "https://xvoxstudio.com/",
+          "prototypeHref": "#studio"
         }
       ]
     },

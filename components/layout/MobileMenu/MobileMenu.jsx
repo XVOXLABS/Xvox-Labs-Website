@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { VOX_HREF, openCart, openVox } from "@/lib/actions";
+import { VOX_HREF, openCart, openVox, externalProps } from "@/lib/actions";
 import styles from "./MobileMenu.module.css";
 import { PURCHASE_ENABLED } from "@/lib/commerce";
 import ArrowLabel from "@/components/ui/Arrow/Arrow";
@@ -34,7 +34,7 @@ export default function MobileMenu({ id, open, groups, cartLabel, cartCount, onN
         <ArrowLabel>{link.label}</ArrowLabel>
       </button>
     ) : (
-      <Link href={link.href} className={styles.row} onClick={onNavigate}>
+      <Link href={link.href} className={styles.row} onClick={onNavigate} {...externalProps(link.href)}>
         <ArrowLabel>{link.label}</ArrowLabel>
       </Link>
     );

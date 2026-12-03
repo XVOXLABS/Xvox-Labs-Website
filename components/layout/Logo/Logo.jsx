@@ -9,7 +9,7 @@ import styles from "./Logo.module.css";
 // Home link with the brand. `image` shows the logo file (the header); without it only the name is shown.
 // The file is served as supplied (unoptimized), and its displayed size is set in the CSS module.
 // On the homepage itself the link scrolls back to the top instead of navigating.
-export default function Logo({ href = "/", height = logoDisplayHeight, image = false, priority = false, onNavigate }) {
+export default function Logo({ href = "/", height = logoDisplayHeight, image = false, priority = false, className, onNavigate }) {
   const pathname = usePathname();
   const ready = image && logo.src && logo.width && logo.height;
 
@@ -26,7 +26,7 @@ export default function Logo({ href = "/", height = logoDisplayHeight, image = f
   };
 
   return (
-    <Link href={href} className={styles.logo} aria-label={`${logo.alt} home`} onClick={onClick}>
+    <Link href={href} className={className ? `${styles.logo} ${className}` : styles.logo} aria-label={`${logo.alt} home`} onClick={onClick}>
       {ready ? (
         <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} className={styles.image} preload={priority} unoptimized />
       ) : (

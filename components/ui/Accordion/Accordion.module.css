@@ -34,14 +34,16 @@
   letter-spacing: -0.005em;
 }
 
-/* Black square with a plus that turns into a minus */
+/* Light grey square with a black plus that turns into a minus; black with a white icon while the question is
+   hovered or has keyboard focus (owner, Dec 3, 2026) */
 .toggle {
   position: relative;
   flex-shrink: 0;
   width: 32px;
   height: 32px;
   border-radius: var(--radius-control);
-  background: var(--color-black);
+  background: var(--color-control);
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .toggle::before,
@@ -52,9 +54,11 @@
   left: 50%;
   width: 12px;
   height: 1.5px;
-  background: var(--color-on-dark);
+  background: var(--color-black);
   transform: translate(-50%, -50%);
-  transition: transform var(--dur) var(--ease-out);
+  transition:
+    transform var(--dur) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 
 .toggle::after {
@@ -63,6 +67,26 @@
 
 .item[open] .toggle::after {
   transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.summary:focus-visible .toggle {
+  background: var(--color-control-active);
+}
+
+.summary:focus-visible .toggle::before,
+.summary:focus-visible .toggle::after {
+  background: var(--color-surface);
+}
+
+@media (hover: hover) {
+  .summary:hover .toggle {
+    background: var(--color-control-active);
+  }
+
+  .summary:hover .toggle::before,
+  .summary:hover .toggle::after {
+    background: var(--color-surface);
+  }
 }
 
 .answer {

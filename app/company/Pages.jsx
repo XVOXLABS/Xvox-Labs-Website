@@ -200,7 +200,7 @@ export function TalentPage({ entry }) {
 }
 
 // ---- Careers, Results, Studio, Privacy, Inbox, Not found ---------------------------------------
-export function StubPage({ entry }) {
+export function StubPage({ entry, lead }) {
   const head = sectionBlocks(entry, 0);
   const more = entry.sections.length > 1 ? sectionBlocks(entry, 1) : [];
   const headButtons = blocksByTag(head, "a.btn");
@@ -208,7 +208,7 @@ export function StubPage({ entry }) {
   return (
     <>
       {/* P4: the prototype lead points to a sitemap button this site does not have, so it is not shown. */}
-      <Intro blocks={head} size={entry.hash === "#inbox" ? undefined : "stub"} reveal={false} lead={entry.hash === "#notfound" ? null : undefined}>
+      <Intro blocks={head} size={entry.hash === "#inbox" ? undefined : "stub"} reveal={false} lead={entry.hash === "#notfound" ? null : lead}>
         {headButtons.map(({ href, text }) => <Button key={text} href={href} variant="secondary">{text}</Button>)}
       </Intro>
       {moreButtons.length ? (

@@ -12,6 +12,7 @@
   --color-surface-raised: #fdfdff; /* dropdown panel, mobile menu */
   --color-frame: #ededed; /* grey frame holding cards */
   --color-badge: #f2f2f2; /* week badge */
+  --color-wordmark: #e5e5e5; /* large decorative name in the footer */
   --color-ink: #0f0f0f;
   --color-ink-muted: rgba(15, 15, 15, 0.6);
   --color-ink-faint: rgba(15, 15, 15, 0.35);

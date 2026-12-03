@@ -38,7 +38,6 @@ export const site = {
 };
 
 export const pending = {
-  "xvoxStudioUrl": "Not available yet. Do not invent one; Studio links stay on the internal /studio page.",
   "legalPages": [
     {
       "name": "Terms of Service",
@@ -151,3 +150,6 @@ export const cartToggle = {
   "removed": "Removed from cart",
   "addLabel": "Add {name} to cart"
 };
+
+// Official Xvox Studio site (owner, Dec 3, 2026).
+export const xvoxStudio = { name: "Xvox Studio", href: "https://xvoxstudio.com/" };

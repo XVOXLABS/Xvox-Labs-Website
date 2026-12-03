@@ -84,13 +84,72 @@
     box-shadow: 0 8px 18px -12px rgba(15, 15, 15, 0.28);
   }
 
-  .tile:hover .logo img {
+  .tile:hover .logo img,
+  .tile[data-tone]:hover .logo.brand img {
     filter: none;
     opacity: 1;
   }
+
+  /* White logos show their true colours against a soft dark card, only while hovered */
+  .tile[data-tone="white"]:hover {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--color-ink) 76%, var(--color-surface));
+  }
+}
+
+/* More room between the heading and the partner logos */
+.strip:has(.brand) .label {
+  margin-bottom: 40px;
+}
+
+/* Client logos: one area for all of them, each fitted inside it without cropping or stretching, with nothing
+   behind the artwork */
+.logo.brand {
+  --fit: 1px;
+  width: 118px;
+  height: 48px;
+  border-radius: 0;
+  background: none;
+}
+
+.logo.brand img {
+  width: calc(var(--w) * var(--fit));
+  height: calc(var(--h) * var(--fit));
+  object-fit: contain;
+}
+
+/* The card colour of white logos changes with the same timing as the rest of the hover */
+.tile[data-tone="white"] {
+  transition:
+    transform var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+/* White artwork would vanish on the white card: at rest it is shown in the same muted grey as the others */
+.tile[data-tone="white"] .logo.brand img {
+  filter: grayscale(1) brightness(0.46);
+  opacity: 0.9;
+}
+
+/* Pale colours turn into a grey too faint to read, so they are darkened until hovered */
+.tile[data-tone="light"] .logo.brand img {
+  filter: grayscale(1) brightness(0.62);
+  opacity: 0.85;
 }
 
 @media (max-width: 809px) {
+  .strip:has(.brand) .label {
+    margin-bottom: 28px;
+  }
+
+  .logo.brand {
+    --fit: 0.86px;
+    width: 104px;
+    height: 40px;
+  }
+
   .label {
     margin-bottom: 12px;
   }
@@ -111,7 +170,8 @@
     display: none;
   }
 
-  .tile {
+  .tile,
+  .tile[data-tone="white"] {
     transition: none;
   }
 

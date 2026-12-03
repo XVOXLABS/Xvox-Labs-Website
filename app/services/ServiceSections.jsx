@@ -12,7 +12,7 @@ import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
 import { pricingDisplay } from "@/data/pricing";
 import { askVox } from "@/data/site";
 import { areasInOrder, safeReview as safe, servicesForArea, servicesText as T } from "@/data/servicesPages";
-import { VOX_HREF } from "@/lib/actions";
+import { VOX_HREF, externalProps } from "@/lib/actions";
 import { block, blocksByTag, fill } from "@/lib/content";
 import ServiceFragments from "./ServiceFragments";
 import ServiceBooking from "./ServiceBooking";
@@ -97,7 +97,7 @@ export function Hub({ entry }) {
             );
           })}
         </Frame>
-        <Card href={block(studio, "a.studio").href} className={styles.studio}>
+        <Card href={block(studio, "a.studio").href} className={styles.studio} {...externalProps(block(studio, "a.studio").href)}>
           <div>
             <Category dot={false}>{T.sisterCompany}</Category>
             <h2><ArrowLabel>{block(studio, "h3").text}</ArrowLabel></h2>
@@ -115,6 +115,8 @@ export function Hub({ entry }) {
   );
 }
 
+// AI Automation (owner, Dec 3, 2026) has no hero buttons, no "Services" introduction above its service rows and
+// no "How we work" section. The other three category pages keep all of them.
 export function Area({ entry }) {
   const area = entry.record;
   const hero = section(entry, 0);
@@ -138,7 +140,7 @@ export function Area({ entry }) {
         <div>
           <Breadcrumbs items={[categoryLabel, { text: area.name }]} />
           <SectionHeader level={1} title={area.name} lead={<>{area.line} {lead}</>}
-            action={(
+            action={isAI ? null : (
               <div className={styles.actions}>
                 <ServiceBooking href={book.href} about={area.name} path={T.bookPath}>{book.text}</ServiceBooking>
                 <Button href={isSafe ? safe.selfCheckHref : VOX_HREF} variant="secondary">{secondary}</Button>
@@ -148,10 +150,10 @@ export function Area({ entry }) {
         </div>
       </Section>
       <Section className={styles.areaServices} containerClassName={styles.areaServiceContainer}>
-        <SectionHead eyebrow={categoryLabel.text} title={T.indexTitle} lead={isAI ? T.automationIntro : undefined} />
+        {isAI ? null : <SectionHead eyebrow={categoryLabel.text} title={T.indexTitle} />}
         <div className={styles.serviceList}>
           <div className={styles.capabilityRows}>
-            {services.map((service) => <ServiceSection key={service.record.id} entry={service} />)}
+            {services.map((service) => <ServiceSection key={service.record.id} entry={service} level={isAI ? 2 : 3} />)}
           </div>
           {isAI ? (
             <CategoryBanner id={T.packagedAutomation.id} label={T.packagedAutomation.title}
@@ -169,18 +171,20 @@ export function Area({ entry }) {
           )}
         </div>
       </Section>
-      <Section className={styles.following}>
-        <SectionHead eyebrow={block(process, "span.eyebrow").text} title={block(process, "h2.big").text} />
-        <Frame as="ol" className={styles.timeline}>
-          {steps.map(({ text }, i) => (
-            <Card as="li" key={text} className={styles.step}>
-              <b className={styles.stepNumber}>{numbers[i].text}</b>
-              <h3>{text}</h3>
-              <p className={styles.muted}>{descriptions[i].text.slice(text.length).trim()}</p>
-            </Card>
-          ))}
-        </Frame>
-      </Section>
+      {isAI ? null : (
+        <Section className={styles.following}>
+          <SectionHead eyebrow={block(process, "span.eyebrow").text} title={block(process, "h2.big").text} />
+          <Frame as="ol" className={styles.timeline}>
+            {steps.map(({ text }, i) => (
+              <Card as="li" key={text} className={styles.step}>
+                <b className={styles.stepNumber}>{numbers[i].text}</b>
+                <h3>{text}</h3>
+                <p className={styles.muted}>{descriptions[i].text.slice(text.length).trim()}</p>
+              </Card>
+            ))}
+          </Frame>
+        </Section>
+      )}
       <Section className={styles.following}>
         <ServiceCta blocks={section(entry, 4)} />
       </Section>
@@ -197,7 +201,7 @@ export function Area({ entry }) {
             ))}
           </Frame>
         </nav>
-        <Link href={studio.href} className={styles.studioLink}><ArrowLabel>{studio.text}</ArrowLabel></Link>
+        <Link href={studio.href} className={styles.studioLink} {...externalProps(studio.href)}><ArrowLabel>{studio.text}</ArrowLabel></Link>
       </Section>
     </>
   );
@@ -234,7 +238,10 @@ function DraftPrice({ note }) {
   );
 }
 
-function ServiceSection({ entry }) {
+// `level` keeps the heading outline: 3 under the "Services" introduction, 2 where the page has none.
+function ServiceSection({ entry, level }) {
+  const Title = `h${level}`;
+  const Label = `h${level + 1}`;
   const service = entry.record;
   const hero = section(entry, 0);
   const book = block(hero, "a.btn");
@@ -245,11 +252,11 @@ function ServiceSection({ entry }) {
     <section id={service.id} aria-labelledby={headingId} tabIndex={-1} data-service-section="" className={styles.service}>
       <div className={styles.serviceBody}>
         <div className={styles.serviceCopy}>
-          <h3 id={headingId}>{service.title}</h3>
+          <Title id={headingId} className={styles.serviceTitle}>{service.title}</Title>
           <p className={styles.serviceSummary}>{service.summary}</p>
           <p className={styles.muted}>{service.description}</p>
           <div className={styles.deliverables}>
-            <h4 className={styles.panelLabel}>{T.deliverables}</h4>
+            <Label className={styles.panelLabel}>{T.deliverables}</Label>
             <ul className={styles.activities} role="list">
               {service.deliverables.map((text) => <li key={text}><Check size={16} aria-hidden="true" focusable="false" />{text}</li>)}
             </ul>

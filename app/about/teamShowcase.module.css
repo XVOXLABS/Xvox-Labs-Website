@@ -1,0 +1,324 @@
+/* Team showcase (owner's reference, Dec 3, 2026): details on the left; a stack of portraits with vertical dots on
+   the right. The members before and after show as flat grey slabs above and below. Site colours, type and radii. */
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  min-width: 0;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+/* The label, name, role and text use the site's section type */
+.label {
+  display: flex;
+  line-height: 1;
+}
+
+.label > span {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--color-ink);
+}
+
+/* All members share one cell, so the buttons stay put whichever is shown */
+.panels {
+  display: grid;
+  width: 100%;
+  margin-block-start: 24px;
+}
+
+.panel {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out),
+    visibility 0s 0.2s;
+}
+
+.panel[data-active] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s var(--ease-out) 0.12s,
+    transform 0.45s var(--ease-out) 0.12s,
+    visibility 0s 0.12s;
+}
+
+.name {
+  max-width: 100%;
+  color: var(--color-ink);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  overflow-wrap: anywhere;
+}
+
+.role {
+  margin-block-start: 10px;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-h5);
+  line-height: 1.25;
+}
+
+.links {
+  display: flex;
+  gap: 10px;
+  margin-block-start: 28px;
+}
+
+.bio {
+  max-width: 40ch;
+  margin-block-start: 24px;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: 40px;
+}
+
+.square {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-control);
+  color: var(--color-ink);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.square:focus-visible {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.counter {
+  margin-inline-start: 10px;
+  color: var(--color-ink-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* The box has the photographs' own 4:5 shape, so nothing is trimmed */
+.stage {
+  position: relative;
+  flex: 0 1 340px;
+  min-width: 0;
+  aspect-ratio: 4 / 5;
+  touch-action: pan-y;
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-frame);
+  background: var(--color-frame);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  transition:
+    transform 0.6s var(--ease-out),
+    clip-path 0.6s var(--ease-out),
+    opacity 0.6s var(--ease-out);
+}
+
+.card[data-offset="0"] {
+  z-index: 1;
+}
+
+.card[data-offset="-3"],
+.card[data-offset="3"] {
+  opacity: 0;
+}
+
+.card[data-offset^="-"] {
+  transform: translateY(calc(-50% - 52px)) scale(0.9, 0.07);
+  clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%);
+}
+
+.card[data-offset="1"],
+.card[data-offset="2"],
+.card[data-offset="3"] {
+  transform: translateY(calc(50% + 52px)) scale(0.9, 0.07);
+  clip-path: polygon(0 0, 100% 0, 93% 100%, 7% 100%);
+}
+
+.card[data-offset="-2"] {
+  transform: translateY(calc(-50% - 94px)) scale(0.9, 0.07);
+  opacity: 0.55;
+}
+
+.card[data-offset="2"] {
+  transform: translateY(calc(50% + 94px)) scale(0.9, 0.07);
+  opacity: 0.55;
+}
+
+.card[data-offset="-3"] {
+  transform: translateY(calc(-50% - 120px)) scale(0.9, 0.07);
+}
+
+.card[data-offset="3"] {
+  transform: translateY(calc(50% + 120px)) scale(0.9, 0.07);
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  transition: opacity 0.35s var(--ease-out);
+}
+
+.card:not([data-offset="0"]) > * {
+  opacity: 0;
+}
+
+.place {
+  position: absolute;
+  inset-inline-start: 16px;
+  inset-block-end: 16px;
+  padding: 7px 10px;
+  border-radius: var(--radius-tag);
+  background: var(--color-tag);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: opacity 0.35s var(--ease-out);
+}
+
+.dots {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-tag);
+  background: none;
+}
+
+.dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ink) 22%, var(--color-surface));
+  transition:
+    height var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.dot[aria-current="true"]::before {
+  height: 16px;
+  background: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .square:hover {
+    background: var(--color-ink);
+    color: var(--color-surface);
+  }
+
+  .dot:not([aria-current="true"]):hover::before {
+    background: var(--color-ink);
+  }
+}
+
+/* Phones: the portrait first, without the slabs, then the details and buttons */
+@media (max-width: 809px) {
+  .visual {
+    order: -1;
+    gap: 6px;
+    padding-inline-start: 34px;
+  }
+
+  .card:not([data-offset="0"]) {
+    opacity: 0;
+    transform: translateY(-24px);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    pointer-events: none;
+  }
+
+  .card[data-offset="1"],
+  .card[data-offset="2"],
+  .card[data-offset="3"] {
+    transform: translateY(24px);
+  }
+
+  .stage {
+    flex-basis: 320px;
+  }
+
+  .controls {
+    margin-block-start: 28px;
+  }
+}
+
+/* Tablet and desktop: two columns, with room above and below the portrait for the slabs */
+@media (min-width: 810px) {
+  .showcase {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 96px);
+  }
+
+  .visual {
+    justify-content: flex-end;
+    gap: clamp(16px, 2.4vw, 36px);
+    padding-block: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel[data-active],
+  .card,
+  .portrait,
+  .place,
+  .dot::before {
+    transition: none;
+  }
+
+  .panel {
+    transform: none;
+  }
+}

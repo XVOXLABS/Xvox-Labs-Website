@@ -35,7 +35,7 @@
   scroll-margin-block-start: calc(var(--header-height) + var(--header-offset) + var(--gutter));
 }
 
-.serviceCopy h3,
+.serviceTitle,
 .categoryBanner h3 {
   font-size: var(--fs-h3);
   line-height: var(--lh-h3);

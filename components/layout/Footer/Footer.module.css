@@ -24,19 +24,20 @@
   display: contents;
 }
 
+/* The logo file in its own 3:1 box. The negative margins offset the file's transparent border, so the mark
+   lines up with the text below it and the column headings. */
 .logo {
-  display: inline-block;
-  padding: 4px 0;
-  font-size: 19px;
-  line-height: 28px;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  white-space: nowrap;
+  margin: -6px 0 0 -17px;
+}
+
+.logo img {
+  width: 180px;
+  height: 60px;
 }
 
 .intro {
   max-width: 30ch;
-  margin-top: 12px;
+  margin-top: 6px;
   font-size: 15px;
   line-height: 22.5px;
   color: var(--color-ink-muted);
@@ -263,7 +264,7 @@
   line-height: 0.8;
   font-weight: 600;
   letter-spacing: -0.07em;
-  color: var(--color-ink);
+  color: var(--color-wordmark);
   user-select: none;
 }
 

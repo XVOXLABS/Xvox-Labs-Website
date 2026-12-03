@@ -13,6 +13,7 @@ import ToolsStrip from "@/components/sections/home/ToolsStrip/ToolsStrip";
 import WaysToBuy from "@/components/sections/home/WaysToBuy/WaysToBuy";
 import WeekCompare from "@/components/sections/home/WeekCompare/WeekCompare";
 import ClosingCta from "@/components/sections/shared/ClosingCta/ClosingCta";
+import { clientRows, clientsTitle } from "@/data/clients";
 
 // Homepage, in the prototype's section order (Phase 4 plan, section B).
 // Sections still to be built are marked by step; nothing stands in for them.
@@ -21,7 +22,7 @@ export default function Home() {
     <>
       <HeroSequence />
       <PuzzleStage />
-      <ToolsStrip />
+      <ToolsStrip title={clientsTitle} rows={clientRows} />
       <ProblemTiles />
       <ForkCards />
       <TeamAtWork />

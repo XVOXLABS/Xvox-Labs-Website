@@ -23,6 +23,8 @@ const marketingTeam = {
 };
 
 export const solutionsText = {
+  // Heading of the shared tools section on the detail pages (owner, Dec 3, 2026)
+  toolsTitle: "Works with the tools you already use.",
   departmentWorkflow: "{name}, step by step.",
   moreIn: "More in {name}.",
   related: "Related",

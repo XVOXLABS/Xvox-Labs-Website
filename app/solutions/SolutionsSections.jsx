@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Check } from "lucide-react";
 import Link from "next/link";
 import BuyingLadder from "@/components/sections/shared/BuyingLadder/BuyingLadder";
+import ToolsStrip from "@/components/sections/home/ToolsStrip/ToolsStrip";
 import ItemCard from "@/components/sections/shared/ItemCard/ItemCard";
 import Orchestration from "@/components/sections/shared/Orchestration/Orchestration";
 import SectionHead from "@/components/sections/shared/SectionHead/SectionHead";
@@ -338,7 +339,8 @@ export function DetailSections({ entry }) {
         <SolutionsBooking href={book.href} about={solution.pain} path={T.bookAbout} variant="secondary">{book.text}</SolutionsBooking>
         <Button href={VOX_HREF} variant="secondary">{block(hero, "button.btn", 1).text}</Button>
       </Hero>
-      <Section className={styles.following}>
+      <ToolsStrip title={T.toolsTitle} />
+      <Section className={styles.afterTools}>
         <SectionHead eyebrow={block(team, "span.eyebrow").text} title={block(team, "h2.big").text} lead={block(team, "p.lead").text} />
         <Frame><Orchestration slug={solution.slug} spec={solutionOrchestration(solution)} /></Frame>
       </Section>

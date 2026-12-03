@@ -1,6 +1,5 @@
-import Link from "next/link";
-import { logo } from "@/lib/brand";
 import { getFooter } from "@/lib/navigation";
+import Logo from "@/components/layout/Logo/Logo";
 import Button from "@/components/ui/Button/Button";
 import FooterLink from "./FooterLink";
 import SocialLinks from "./SocialLinks";
@@ -9,7 +8,7 @@ import styles from "./Footer.module.css";
 
 // Footer (prototype drawFoot): one white card with the brand, intro and action beside the four link
 // columns, a row with the email form and social profiles, the large centred "xvox labs" wordmark, and the
-// fine print. The brand stays as text.
+// fine print. The brand is the supplied logo file (owner, Dec 3, 2026); the wordmark is a soft grey.
 export default function Footer() {
   const { intro, actions, columns, copyright } = getFooter();
 
@@ -18,9 +17,7 @@ export default function Footer() {
       <div className={styles.card}>
         <div className={styles.grid}>
           <div className={styles.brand}>
-            <Link href="/" className={styles.logo} aria-label={`${logo.alt} home`}>
-              {logo.alt}
-            </Link>
+            <Logo image className={styles.logo} />
             {intro ? <p className={styles.intro}>{intro}</p> : null}
             <div className={styles.actions}>
               {actions.map((a) => (

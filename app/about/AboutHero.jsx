@@ -6,6 +6,7 @@ import Section from "@/components/ui/Section/Section";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
 import { about } from "@/data/about";
 import { VOX_HREF } from "@/lib/actions";
+import { linkShown } from "@/lib/visibility";
 import TeamMap from "./TeamMap";
 import styles from "./aboutHero.module.css";
 
@@ -24,7 +25,7 @@ export default function AboutHero() {
               <Button href={VOX_HREF} className={styles.primary} arrow>{closing.plan}</Button>
               <Button href={hero.book.href} variant="secondary" arrow>{hero.book.label}</Button>
             </div>
-            <Link href={hero.how.href} className={styles.how}><ArrowLabel direction="right">{hero.how.label}</ArrowLabel></Link>
+            {linkShown(hero.how.href) ? <Link href={hero.how.href} className={styles.how}><ArrowLabel direction="right">{hero.how.label}</ArrowLabel></Link> : null}
           </div>}
         />
         <TeamMap />

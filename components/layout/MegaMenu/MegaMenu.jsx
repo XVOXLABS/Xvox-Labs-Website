@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { VOX_HREF, openVox } from "@/lib/actions";
+import { VOX_HREF, externalProps, openVox } from "@/lib/actions";
 import styles from "./MegaMenu.module.css";
 import ArrowLabel from "@/components/ui/Arrow/Arrow";
 
@@ -31,7 +31,7 @@ export default function MegaMenu({ id, label, menu, open, onNavigate, onPointerE
       );
     }
     return (
-      <Link key={item.label} href={item.href} className={styles.footLink} onClick={onNavigate}>
+      <Link key={item.label} href={item.href} className={styles.footLink} onClick={onNavigate} {...externalProps(item.href)}>
         {inner}
       </Link>
     );

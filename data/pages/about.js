@@ -4,6 +4,8 @@
 // hidden + reason "placeholder" = not shown publicly (decision Nov 21, 2026); text kept for reference.
 // Approved change (owner, Nov 26, 2026; CLAUDE.md REF-9): unverified delivery durations, speed claims, result
 // figures and agent quotes are removed or reworded. Records that held only such text are empty strings.
+// Approved change (owner, Dec 3, 2026): the "Four rules we keep" section (section 2) is removed.
+// The other sections keep their index numbers.
 
 export const page = {
   "prototypeRoute": "#about",
@@ -78,51 +80,6 @@ export const page = {
           "text": "Placeholder Real names, faces and roles replace these cards. Buyers look for the people before they book.",
           "hidden": true,
           "reason": "placeholder"
-        }
-      ]
-    },
-    {
-      "index": 2,
-      "blocks": [
-        {
-          "tag": "span.eyebrow",
-          "text": "How we work"
-        },
-        {
-          "tag": "h2.big",
-          "text": "Four rules we keep."
-        },
-        {
-          "tag": "h4",
-          "text": "Problem first"
-        },
-        {
-          "tag": "p",
-          "text": "We name the problem before we name a tool."
-        },
-        {
-          "tag": "h4",
-          "text": "A person approves"
-        },
-        {
-          "tag": "p",
-          "text": "Every agent has a human checkpoint."
-        },
-        {
-          "tag": "h4",
-          "text": "Plain when it’s enough"
-        },
-        {
-          "tag": "p",
-          "text": "No AI where simple automation does the job."
-        },
-        {
-          "tag": "h4",
-          "text": "You own it"
-        },
-        {
-          "tag": "p",
-          "text": "Download and Implement builds are yours."
         }
       ]
     },

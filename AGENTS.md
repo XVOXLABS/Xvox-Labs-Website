@@ -45,7 +45,7 @@ Read this file before any task. Then read [`CLAUDE.md`](CLAUDE.md) (project know
 - Corner radius: use only `--radius-frame`, `--radius-card`, `--radius-inner`, `--radius-control` (all buttons and fields) and `--radius-tag`, plus 50% and 999px for existing circles and pills (`CLAUDE.md`, "Corner radius scale").
 - Design values live as tokens in `app/globals.css`; components use tokens, not new raw values, unless the value is documented.
 - Demo mode: where there is no approved backend, forms, the quiz, the cart and the checkout never claim that something was sent, saved, emailed, ordered or paid. Use the demo wording (“Demo mode: nothing was stored in this view.”). The contact form (approved backend) may say a message was sent only after the server confirms that the email provider accepted it; while sending is switched off it stays in demo mode. API keys are read only on the server from environment variables; never hardcode them. Never store visitor submissions without approval, and never log them. See `CLAUDE.md` §8.
-- Logo: use the owner-supplied file `public/brand/xvox-logo.png` exactly as it is (no recolouring, redrawing, cropping or re-saving). It appears in the header only; the footer keeps the text “Xvox Labs” unless the owner approves otherwise. Owner-approved exception (Dec 2, 2026): the logo file also appears, unchanged, in the About page "You own it" illustration.
+- Logo: use the owner-supplied file `public/brand/xvox-logo.png` exactly as it is (no recolouring, redrawing, cropping or re-saving). It appears in the header and, by owner approval (Dec 3, 2026), as the footer's top-left brand; the large footer wordmark stays text in soft grey. Owner-approved exception (Dec 2, 2026): the logo file also appears, unchanged, in the About page "You own it" illustration.
 - Purchase UI is switched off (FINAL-1, executed Nov 25, 2026): `PURCHASE_ENABLED = false` in `lib/commerce.js`. New or changed pages show no money amounts, cart, buy or payment UI; purchase actions are **“Contact Our Team”** linking to `/book`. The Pricing page, its route and its navigation links stay: only its amounts and purchase actions are replaced. Never remove a page to hide pricing. Keep the cart, checkout and price code, add no online payment, leave unrelated CTAs unchanged, and turn the switch on only with explicit approval. See `CLAUDE.md` §8.
 - While the purchase UI is off, show no published or sample prices (descriptive copy such as “Free” stays). The earlier pricing rule (only **Free** and **$1,500**, otherwise **“Contact Us to Discuss Pricing”**) applies again if the switch is turned on. Original prices stay in `data/`. See `CLAUDE.md` §8.
 
@@ -61,7 +61,7 @@ Read this file before any task. Then read [`CLAUDE.md`](CLAUDE.md) (project know
 | Safe AI · `/services/safe` | `safe-review`, `ai-policy`, `release-reviews` |
 
 - Keep exact titles, concise descriptions grounded in existing capabilities, supported deliverables, and applicable existing CTAs in the service sections. The full title mapping is in `CLAUDE.md` §8. Preserve the mega menu, mobile category links, self-check, booking context and sticky-header clearance on service jumps.
-- The owner's category references govern the four layouts. SERVICES-8 approved the full-width hero and removed the "On this page" panel. SERVICES-9 approved the alternating, unnumbered capability rows with one service-specific illustration each. Keep the separate build process, per-service descriptions and deliverables, existing CTAs, reduced-motion support, focus and sticky-header clearance for direct service links, and `#packaged-automation`. See `CLAUDE.md` §8.
+- The owner's category references govern the four layouts. SERVICES-8 approved the full-width hero and removed the "On this page" panel. SERVICES-9 approved the alternating, unnumbered capability rows with one service-specific illustration each. Keep the separate build process, per-service descriptions and deliverables, existing CTAs, reduced-motion support, focus and sticky-header clearance for direct service links, and `#packaged-automation`. Exception (SERVICES-10): `/services/ai` has no hero buttons, services introduction or build process. See `CLAUDE.md` §8.
 
 **Core behaviour**
 1. Don't assume. Don't hide confusion. Surface trade-offs.
@@ -107,7 +107,7 @@ Framer is **not** a design reference: do not use it unless the owner asks for it
 
 1. Font: Inter (the reference uses Geist).
 2. Colour tokens: accent `#FF6038` and black `#000`.
-3. Brand: the supplied Xvox Labs logo in the header; text only in the footer.
+3. Brand: the supplied Xvox Labs logo in the header and the footer brand area; the large footer wordmark is soft grey (FOOTER-2).
 4. Prices and cart stay hidden; purchase actions are “Contact Our Team”.
 5. Placeholder content and prototype-only notes stay hidden.
 6. The working contact form and its email sending stay.
@@ -123,7 +123,7 @@ Framer is **not** a design reference: do not use it unless the owner asks for it
 
 16. Owner decisions of Dec 1, 2026 (details in `CLAUDE.md` "Release (Dec 1, 2026)"): one shared arrow icon (REF-16); white buttons with orange hover on dark panels (REF-17); the "Ways to buy" cards and the contact design follow the owner's own screenshots; Pricing is not in the navbar; the hero mascots are smaller than the prototype's.
 
-**Current release branch (owner, Dec 1, 2026):** `home-prive`, Vercel Preview only. No push or merge to `main` and no Production deployment without new explicit approval.
+**Current release branch (owner, Dec 3, 2026):** `phase-4-homepage`, Vercel Preview only for team review. Pushes to `home-prive` have published straight to Production: do not push there without explicit approval for a live release. No push or merge to `main` and no Production deployment without new explicit approval.
 
 **Contact links:** navbar "Book a call" opens `/book`; every other link to `/book` opens the shared contact popup (`components/sections/shared/ContactModal`). Use the shared `ContactForm` and `ContactPanels`; never add a second contact form or sending path.
 

@@ -6,6 +6,8 @@
 // figures and agent quotes are removed or reworded. Records that held only such text are empty strings.
 // Approved change (owner, Nov 27, 2026; CLAUDE.md REF-15): “Recommended pieces glow green.” now reads
 // “Recommended pieces are highlighted in orange.”
+// Approved change (owner, Dec 3, 2026): the four-step row under the heading (section 1) is removed.
+// The other sections keep their index numbers.
 
 export const page = {
   "prototypeRoute": "#how",
@@ -35,43 +37,6 @@ export const page = {
           "text": "Book a call ↗",
           "href": "/book",
           "prototypeHref": "#book"
-        }
-      ]
-    },
-    {
-      "index": 1,
-      "blocks": [
-        {
-          "tag": "h4",
-          "text": "1 · Problem"
-        },
-        {
-          "tag": "p",
-          "text": "You describe it in your own words, to Vox or to us."
-        },
-        {
-          "tag": "h4",
-          "text": "2 · Agent team"
-        },
-        {
-          "tag": "p",
-          "text": "We put together the agents for the job, inside your tools."
-        },
-        {
-          "tag": "h4",
-          "text": "3 · Sage checks"
-        },
-        {
-          "tag": "p",
-          "text": "Facts, tone, data and risk, on every output."
-        },
-        {
-          "tag": "h4",
-          "text": "4 · You approve"
-        },
-        {
-          "tag": "p",
-          "text": "Nothing important goes out without a person."
         }
       ]
     },

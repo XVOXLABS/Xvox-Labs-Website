@@ -34,7 +34,6 @@ export const servicesText = {
   draftPriceTitle: "Set by the team before launch",
   sampleCatalogue: "Sample catalogue",
   indexTitle: "Pick the help you need.",
-  automationIntro: "Four human-led services, plus packaged automation when you don’t need a custom build.",
   deliverables: "What you get",
   relatedMaterials: "Similar in the Marketplace",
   seeAll: { label: "See all", href: "/marketplace" },

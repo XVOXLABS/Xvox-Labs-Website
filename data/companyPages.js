@@ -29,7 +29,7 @@ export const companyText = {
   pricingLadderAbout: "Pricing page", // prototype ladderHTML('Pricing page')
   trustTopic: ["Trust and data", "Not sure yet"], // prototype data-pref on "Ask for our DPA"
   invalidEmail: "Add a valid email.", // prototype waitlist validation
-  aboutLinks: ["/careers", "/blog", "/studio"], // prototype #careers, #blog, #studio cards
+  aboutLinks: ["/careers", "/blog", "https://xvoxstudio.com/"], // prototype #careers, #blog, #studio cards (Studio: official site, STUDIO-1)
   tableScroll: "Compare Download, Implement, Hire and Custom",
 };
 

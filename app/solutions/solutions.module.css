@@ -37,6 +37,11 @@
   padding-block-start: 0;
 }
 
+/* Below the tools section, which already brings half a section space with it */
+.afterTools {
+  padding-block-start: calc(var(--section-pad-y) / 2);
+}
+
 .heroImage,
 .tileImage {
   position: relative;

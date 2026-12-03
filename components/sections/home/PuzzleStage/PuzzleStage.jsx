@@ -12,6 +12,7 @@ import { agents, coreAgentIds } from "@/data/agents";
 import { interactive } from "@/data/pages/home";
 import { agentImageSize } from "@/lib/agentImages";
 import { block, blocksByTag, fill, homeSection } from "@/lib/content";
+import { linkShown } from "@/lib/visibility";
 import { clamp } from "../HeroSequence/heroMotion";
 import { pieceProgress, pieceTransform, pieceWidth } from "./puzzleMotion";
 import styles from "./PuzzleStage.module.css";
@@ -140,9 +141,11 @@ export default function PuzzleStage() {
             {chip}
           </Badge>
           <span className={styles.hint}>{solved ? text.hintSolved : text.hint}</span>
-          <Button href={cta.href} className={styles.cta}>
-            {cta.text}
-          </Button>
+          {linkShown(cta.href) ? (
+            <Button href={cta.href} className={styles.cta}>
+              {cta.text}
+            </Button>
+          ) : null}
         </div>
       </div>
     </section>

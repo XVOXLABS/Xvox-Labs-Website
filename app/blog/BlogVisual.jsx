@@ -50,6 +50,41 @@ const DRAWINGS = {
       }))}
     </>
   ),
+  approve: (
+    <>
+      <circle className={styles.stroke} cx="50" cy="30" r="24" />
+      <path className={styles.stroke} d="M39 30.5l8 8 15-16" />
+      <circle className={styles.accent} cx="74" cy="30" r="3.6" />
+    </>
+  ),
+  shield: (
+    <>
+      <path className={styles.stroke} d="M50 6l21 8v15c0 13-9 21-21 25-12-4-21-12-21-25V14z" />
+      <circle className={styles.accent} cx="50" cy="29" r="4.4" />
+    </>
+  ),
+  blocks: (
+    <>
+      <rect className={styles.stroke} x="30" y="32" width="19" height="19" rx="4" />
+      <rect className={styles.stroke} x="51" y="32" width="19" height="19" rx="4" />
+      <rect className={styles.stroke} x="30" y="11" width="19" height="19" rx="4" />
+      <rect className={styles.accent} x="56" y="6" width="19" height="19" rx="4" />
+    </>
+  ),
+  team: (
+    <>
+      {[20, 35, 50, 65, 80].map((x) => <circle key={x} className={styles.stroke} cx={x} cy="40" r="5.5" />)}
+      <path className={styles.stroke} d="M50 20.5v14M46 19L23 35.5M48 20l-11 14.5M54 19l23 16.5M52 20l11 14.5" />
+      <circle className={styles.accent} cx="50" cy="15" r="5.5" />
+    </>
+  ),
+  window: (
+    <>
+      <rect className={styles.stroke} x="22" y="9" width="56" height="42" rx="6" />
+      <path className={styles.stroke} d="M22 19h56M31 29h26M31 36h18" />
+      <rect className={styles.accent} x="57" y="38" width="13" height="7" rx="3.5" />
+    </>
+  ),
 };
 
 export default function BlogVisual({ kind, className = "" }) {

@@ -109,7 +109,6 @@ export default function HowItWorksSections({ entry }) {
   const section = (index) => sectionBlocks(entry, index);
   const hero = section(0);
   const book = block(hero, "a.btn");
-  const steps = section(1);
   const work = section(2);
   const compatibility = section(7);
   const questions = section(9);
@@ -120,11 +119,6 @@ export default function HowItWorksSections({ entry }) {
           lead={block(hero, "p.lead").text} action={<div className={styles.actions}>
             <Button href={VOX_HREF}>{block(hero, "button.btn").text}</Button><Button href={book.href} variant="secondary">{book.text}</Button>
           </div>} />
-      </Section>
-      <Section className={styles.following}>
-        <Frame className={styles.four}>
-          {blocksByTag(steps, "h4").map(({ text }, i) => <Card key={text}><h2 className={styles.smallHead}>{text}</h2><p>{block(steps, "p", i).text}</p></Card>)}
-        </Frame>
       </Section>
       <Section className={styles.following}>
         <Head blocks={work} layout="center" />

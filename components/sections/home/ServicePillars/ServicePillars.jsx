@@ -7,13 +7,14 @@ import Section from "@/components/ui/Section/Section";
 import { interactive } from "@/data/pages/home";
 import { servicePillars } from "@/data/services";
 import { servicesForArea, servicesText } from "@/data/servicesPages";
+import { externalProps } from "@/lib/actions";
 import { block, blocksByTag, fill, homeSection } from "@/lib/content";
 import RevealWords from "../../shared/RevealWords/RevealWords";
 import styles from "./ServicePillars.module.css";
 import ArrowLabel, { Arrow } from "@/components/ui/Arrow/Arrow";
 
 // Section 8: heading and supporting text side by side, then four service-area cards in a grey frame
-// (owner's design, Dec 1, 2026) and the Xvox Studio note (internal /studio route; external URL pending).
+// (owner's design, Dec 1, 2026) and the Xvox Studio note (opens the official Studio site).
 export default function ServicePillars() {
   const s = homeSection(8);
   const links = blocksByTag(s, "a.pil");
@@ -59,7 +60,7 @@ export default function ServicePillars() {
       </Frame>
       <p className={styles.note}>
         {before}
-        <Link href={studio.href}><ArrowLabel>{studio.text}</ArrowLabel></Link>
+        <Link href={studio.href} {...externalProps(studio.href)}><ArrowLabel>{studio.text}</ArrowLabel></Link>
         {after}
       </p>
     </Section>

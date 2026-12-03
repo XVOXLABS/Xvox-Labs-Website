@@ -13,7 +13,8 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const article = articleBySlug(slug);
   if (!article) notFound();
-  return { title: article.title, description: article.summary };
+  const { title, summary: description } = article;
+  return { title, description, openGraph: { title, description, type: "article" } };
 }
 
 export default async function ArticlePage({ params }) {

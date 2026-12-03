@@ -1,3 +1,4 @@
+// Dec 3, 2026 (owner): Xvox Studio links open the official site, https://xvoxstudio.com/ (STUDIO-1).
 // Extracted verbatim from the Xvox Labs HTML prototype v5 (index.html).
 // Do not reword, shorten or remove content without approval (see BUILD_PLAN.md).
 // Every text block of this page in order. fromData = the same text also lives in a data/ list.
@@ -111,9 +112,8 @@ export const page = {
         {
           "tag": "a.studio",
           "text": "Sister company Video, film and production → Xvox Studio ↗ AI-native film-making, VFX, sound, micro dramas and launch videos live on their own site. ↗",
-          "href": "/studio",
-          "prototypeHref": "#studio",
-          "pending": "external Xvox Studio URL not available yet: link stays on the internal /studio page"
+          "href": "https://xvoxstudio.com/",
+          "prototypeHref": "#studio"
         },
         {
           "tag": "h3",

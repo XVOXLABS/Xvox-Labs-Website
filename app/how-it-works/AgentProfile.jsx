@@ -20,6 +20,7 @@ import { AgentClosing } from "./HowItWorksSections";
 import styles from "./how-it-works.module.css";
 import EnquiryButton from "@/components/ui/EnquiryButton/EnquiryButton";
 import { PURCHASE_ENABLED } from "@/lib/commerce";
+import { linkShown } from "@/lib/visibility";
 import ArrowLabel, { Arrow } from "@/components/ui/Arrow/Arrow";
 
 function Chips({ items }) {
@@ -29,7 +30,7 @@ function Chips({ items }) {
 function Hero({ agent, back, worksWith, quote, hire, marketplace, count }) {
   return (
     <Section className={styles.profileTop}>
-      <Link href={back.href} className={styles.back}><ArrowLabel>{back.text}</ArrowLabel></Link>
+      {linkShown(back.href) ? <Link href={back.href} className={styles.back}><ArrowLabel>{back.text}</ArrowLabel></Link> : null}
       <div className={styles.profileHero}>
         <Card tint={agent.tint} className={styles.portrait}>
           {quote ? <blockquote>{quote}</blockquote> : null}

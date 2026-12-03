@@ -6,6 +6,7 @@ import Section from "@/components/ui/Section/Section";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
 import { interactive } from "@/data/pages/home";
 import { block, blocksByTag, homeSection } from "@/lib/content";
+import { linkShown } from "@/lib/visibility";
 import RevealWords from "../../shared/RevealWords/RevealWords";
 import StepArt from "./StepArt";
 import styles from "./HowSteps.module.css";
@@ -39,11 +40,13 @@ export default function HowSteps() {
           </Appear>
         ))}
       </Frame>
-      <div>
-        <Button href={link.href} variant="secondary">
-          {link.text}
-        </Button>
-      </div>
+      {linkShown(link.href) ? (
+        <div>
+          <Button href={link.href} variant="secondary">
+            {link.text}
+          </Button>
+        </div>
+      ) : null}
     </Section>
   );
 }

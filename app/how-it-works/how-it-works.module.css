@@ -53,10 +53,6 @@
   color: var(--color-ink-muted);
 }
 
-.smallHead {
-  font-size: var(--fs-h4);
-}
-
 .agentCard,
 .voxCard {
   position: relative;
@@ -423,7 +419,6 @@
 }
 
 /* Prototype .pcell: small grey capitals above the text */
-.smallHead.smallHead,
 .cellHead h3 {
   font-size: 17px;
   font-weight: 500;

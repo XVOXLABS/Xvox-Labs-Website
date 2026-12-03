@@ -1,3 +1,4 @@
+// Dec 3, 2026 (owner): Xvox Studio links open the official site, https://xvoxstudio.com/ (STUDIO-1).
 // Extracted verbatim from the Xvox Labs HTML prototype v5 (index.html).
 // Do not reword, shorten or remove content without approval (see BUILD_PLAN.md).
 // Text blocks in prototype order. href = new route; prototypeHref = original hash link.
@@ -374,9 +375,8 @@ export const servicesMenu = [
   {
     "tag": "a",
     "text": "Video, film and production → Xvox Studio ↗",
-    "href": "/studio",
-    "prototypeHref": "#studio",
-    "pending": "external Xvox Studio URL not available yet: link stays on the internal /studio page"
+    "href": "https://xvoxstudio.com/",
+    "prototypeHref": "#studio"
   },
   {
     "tag": "a",
@@ -464,9 +464,8 @@ export const mobileMenu = [
   {
     "tag": "a",
     "text": "Xvox Studio ↗",
-    "href": "/studio",
-    "prototypeHref": "#studio",
-    "pending": "external Xvox Studio URL not available yet: link stays on the internal /studio page"
+    "href": "https://xvoxstudio.com/",
+    "prototypeHref": "#studio"
   },
   {
     "tag": "h5",
@@ -612,9 +611,8 @@ export const footer = [
   {
     "tag": "a",
     "text": "Xvox Studio ↗",
-    "href": "/studio",
-    "prototypeHref": "#studio",
-    "pending": "external Xvox Studio URL not available yet: link stays on the internal /studio page"
+    "href": "https://xvoxstudio.com/",
+    "prototypeHref": "#studio"
   },
   {
     "tag": "h5",
