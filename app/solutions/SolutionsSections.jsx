@@ -254,8 +254,6 @@ function CaseStudies({ category }) {
 }
 
 function BuyingPaths({ blocks, solution, blueprint }) {
-  const link = block(blocks, "a");
-  const note = block(blocks, "p.muted");
   return (
     <Section className={styles.following}>
       <SectionHead layout="center" eyebrow={block(blocks, "span.eyebrow").text} title={block(blocks, "h2.big").text} />
@@ -287,15 +285,6 @@ function BuyingPaths({ blocks, solution, blueprint }) {
       <DraftPrices steps={waysToBuy.filter(({ priceStatus }) => priceStatus === "to-set").map(({ name }) => ({
         name, unit: name === "Hire" ? block(blocks, "small", 1).text : null,
       }))} />
-      <div className={styles.unsureFrame}>
-        <div className={styles.unsureCard}>
-          <div>
-            <b>{block(blocks, "b").text}</b>
-            <p>{note.text.slice(0, -link.text.length)}<Link href={link.href}>{link.text}</Link></p>
-          </div>
-          <Button href={VOX_HREF} arrow>{block(blocks, "button.btn", 1).text}</Button>
-        </div>
-      </div>
     </Section>
   );
 }
