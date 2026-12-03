@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Check } from "lucide-react";
 import SectionHead from "@/components/sections/shared/SectionHead/SectionHead";
 import ServiceCta from "@/components/sections/shared/ServiceCta/ServiceCta";
 import Button from "@/components/ui/Button/Button";
@@ -153,7 +152,7 @@ export function Area({ entry }) {
         {isAI ? null : <SectionHead eyebrow={categoryLabel.text} title={T.indexTitle} />}
         <div className={styles.serviceList}>
           <div className={styles.capabilityRows}>
-            {services.map((service) => <ServiceSection key={service.record.id} entry={service} level={isAI ? 2 : 3} />)}
+            {services.map((service) => <ServiceSection key={service.record.id} entry={service} category={area.name} level={isAI ? 2 : 3} />)}
           </div>
           {isAI ? (
             <CategoryBanner id={T.packagedAutomation.id} label={T.packagedAutomation.title}
@@ -239,7 +238,7 @@ function DraftPrice({ note }) {
 }
 
 // `level` keeps the heading outline: 3 under the "Services" introduction, 2 where the page has none.
-function ServiceSection({ entry, level }) {
+function ServiceSection({ entry, category, level }) {
   const Title = `h${level}`;
   const Label = `h${level + 1}`;
   const service = entry.record;
@@ -252,16 +251,17 @@ function ServiceSection({ entry, level }) {
     <section id={service.id} aria-labelledby={headingId} tabIndex={-1} data-service-section="" className={styles.service}>
       <div className={styles.serviceBody}>
         <div className={styles.serviceCopy}>
+          <p className={styles.serviceCategory}>{category}</p>
           <Title id={headingId} className={styles.serviceTitle}>{service.title}</Title>
           <p className={styles.serviceSummary}>{service.summary}</p>
           <p className={styles.muted}>{service.description}</p>
           <div className={styles.deliverables}>
             <Label className={styles.panelLabel}>{T.deliverables}</Label>
             <ul className={styles.activities} role="list">
-              {service.deliverables.map((text) => <li key={text}><Check size={16} aria-hidden="true" focusable="false" />{text}</li>)}
+              {service.deliverables.map((text) => <li key={text}>{text}</li>)}
             </ul>
           </div>
-          <div className={styles.actions}>
+          <div className={`${styles.actions} ${styles.serviceActions}`}>
             {isReview ? (
               <>
                 <Button href={safe.selfCheckHref}>{entry.computedText[2]}</Button>

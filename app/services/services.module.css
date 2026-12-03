@@ -339,53 +339,81 @@
 }
 
 .capabilityRows {
-  position: relative;
-  gap: clamp(40px, 7vw, 88px);
+  gap: clamp(20px, 3vw, 32px);
 }
 
+/* One card per service (owner's reference, Dec 3, 2026): a grey frame around a white card, the service's words
+   first and its illustration beside them. The radii step in with each 8px ring. */
 .service {
-  position: relative;
   display: grid;
-  gap: 16px;
+  grid-template-rows: 1fr auto;
   min-inline-size: 0;
+  padding: 8px;
+  border-radius: var(--radius-frame);
+  background: var(--color-frame);
 }
 
 .serviceBody {
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "copy" "art";
-  align-items: center;
-  gap: clamp(20px, 4vw, 56px);
+  align-content: stretch;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
 }
 
-.serviceArt {
-  grid-area: art;
+.serviceArt.serviceArt {
+  border: 0;
+  border-radius: var(--radius-inner);
+}
+
+.serviceArt > svg {
+  display: block;
+  border-radius: var(--radius-inner);
 }
 
 .serviceCopy {
-  grid-area: copy;
-  justify-items: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 14px;
+  padding: clamp(14px, 2.6vw, 32px) clamp(10px, 2.4vw, 32px);
+}
+
+.serviceCategory {
+  padding: 4px 10px;
+  border-radius: var(--radius-tag);
+  background: var(--color-control);
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 
 .deliverables {
   min-inline-size: 0;
   display: grid;
-  gap: 8px;
+  gap: 10px;
   margin-block-start: 4px;
 }
 
 .activities {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .serviceSummary {
   font-weight: 500;
 }
 
-.serviceCopy .actions {
-  margin-block-start: 6px;
+/* The buttons sit under a rule at the foot of the card, so they line up from card to card */
+.serviceActions {
+  align-self: stretch;
+  margin-block-start: auto;
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--color-line);
 }
 
 .serviceCopy .actions > *,
@@ -405,15 +433,11 @@
 }
 
 .activities li {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.activities svg {
-  flex: none;
-  margin-block-start: 4px;
-  color: var(--color-accent);
+  padding: 6px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-tag);
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
 .resources {
@@ -630,23 +654,24 @@
 }
 
 @media (min-width: 810px) {
-  .capabilityRows::before {
-    content: "";
-    position: absolute;
-    inset-block: var(--gutter);
-    inset-inline-start: 50%;
-    border-inline-start: 1px dashed var(--color-line);
-    pointer-events: none;
+  /* Every card on a page takes the height of the tallest; the illustration fills the right side and its drawing
+     stays centred and in proportion */
+  .capabilityRows {
+    grid-auto-rows: 1fr;
   }
 
   .serviceBody {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas: "art copy";
-    column-gap: clamp(48px, 8vw, 96px);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    min-block-size: 480px;
   }
 
-  .service:nth-child(even) .serviceBody {
-    grid-template-areas: "copy art";
+  .serviceArt.serviceArt {
+    display: grid;
+  }
+
+  .serviceArt > svg {
+    block-size: 100%;
+    aspect-ratio: auto;
   }
 
   .categoryBanner.categoryBanner {
