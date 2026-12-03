@@ -162,8 +162,7 @@
 .flowFooter,
 .checklist,
 .facts p,
-.comparison ul,
-.proof h3 {
+.comparison ul {
   margin-block-start: 10px;
 }
 

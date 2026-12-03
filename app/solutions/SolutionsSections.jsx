@@ -20,10 +20,12 @@ import { faq } from "@/data/faq";
 import { orchestrationText } from "@/data/orchestration";
 import { ladder, pricingDisplay, waysToBuy } from "@/data/pricing";
 import { departmentSolutions, hubSolutions, solutionInfo, solutionMarketplace, solutionOrchestration, solutionsText as T } from "@/data/solutionsPages";
+import { projectsFor, projectsText } from "@/data/projects";
 import { VOX_HREF } from "@/lib/actions";
 import { block, blocksByTag, fill } from "@/lib/content";
 import DepartmentReference, { DepartmentChips, DepartmentClosing, DepartmentHead, DepartmentSection } from "./DepartmentReference";
 import { BlueprintButton, DepartmentFilter, DepartmentWork, SolutionsBooking } from "./SolutionsInteractions";
+import ProjectPreviews from "./ProjectPreviews";
 import styles from "./solutions.module.css";
 import EnquiryButton from "@/components/ui/EnquiryButton/EnquiryButton";
 import { PURCHASE_ENABLED } from "@/lib/commerce";
@@ -237,12 +239,16 @@ function Comparison({ blocks, solution }) {
           <Card><h3>{headings[3].text}</h3><ul className={styles.tools}>{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul></Card>
           <Card><h3>{headings[4].text}</h3><p>{data.text.slice(0, -trust.text.length)}<Link href={trust.href}><ArrowLabel>{trust.text}</ArrowLabel></Link></p></Card>
         </div>
-        <Card tint={solution.category.tint} className={styles.proof}>
-          <Category>{blocksByTag(blocks, "span.chip", { includeHidden: true })[0].text}</Category>
-          <h3>{blocksByTag(blocks, "h3", { includeHidden: true })[0].text}</h3>
-          <p>{block(blocks, "p.muted").text}</p>
-        </Card>
       </Frame>
+    </Section>
+  );
+}
+
+function CaseStudies({ category }) {
+  return (
+    <Section className={styles.following}>
+      <SectionHead title={projectsText.title} />
+      <ProjectPreviews projects={projectsFor(category)} />
     </Section>
   );
 }
@@ -345,6 +351,7 @@ export function DetailSections({ entry }) {
         <Frame><Orchestration slug={solution.slug} spec={solutionOrchestration(solution)} /></Frame>
       </Section>
       <Comparison blocks={section(entry, 2)} solution={solution} />
+      <CaseStudies category={solution.category.id} />
       <BuyingPaths blocks={section(entry, 3)} solution={solution} blueprint={blueprint} />
       {items.length ? <RelatedItems blocks={section(entry, 4)} items={items} /> : null}
       {siblings.length ? (
