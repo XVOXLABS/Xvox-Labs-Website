@@ -11,7 +11,7 @@ import { VOX_HREF } from "@/lib/actions";
 import { PURCHASE_ENABLED } from "@/lib/commerce";
 import { block, blocksByTag, display, homeSection } from "@/lib/content";
 import ContactForm from "@/components/sections/home/Contact/ContactForm";
-import { WaitlistForm, TopicLink } from "./Interactions";
+import { WaitlistForm } from "./Interactions";
 import { bookForm } from "./bookForm";
 import ContactPanels from "@/components/sections/shared/ContactPanels/ContactPanels";
 import { Cell, Cells, Closing, Intro } from "./Shared";
@@ -119,29 +119,17 @@ export function BookPage({ entry }) {
 
 // ---- /trust ---------------------------------------------------------------------------------
 export function TrustPage({ entry }) {
-  const [head, cells, status, , closing] = [0, 1, 2, 3, 4].map((i) => sectionBlocks(entry, i));
-  const [dpa, review] = blocksByTag(head, "a.btn");
+  // The compliance status and subprocessors cells (section 2) are not shown (owner, Dec 4, 2026).
+  const [head, cells, , , closing] = [0, 1, 2, 3, 4].map((i) => sectionBlocks(entry, i));
   return (
     <>
-      <Intro blocks={head}>
-        <TopicLink href={dpa.href} about={T.trustTopic[0]} path={T.trustTopic[1]}>{dpa.text}</TopicLink>
-        <Button href={review.href} variant="secondary">{review.text}</Button>
-      </Intro>
+      {/* No buttons under this heading (owner, Dec 4, 2026) */}
+      <Intro blocks={head} />
       <Section className={styles.following}>
         <Cells cols={3}>
           {pairs(cells).map(({ title, text }) => (
             <Cell key={title} plain><h3>{title}</h3><p>{text}</p></Cell>
           ))}
-        </Cells>
-      </Section>
-      <Section className={styles.following}>
-        <Cells cols={2}>
-          {pairs(status).map(({ title, text }) => {
-            const draft = text.match(/(To confirm|To publish)$/)?.[0];
-            return (
-              <Cell key={title}><h3>{title}</h3><p>{draft ? text.slice(0, -draft.length) : text}{draft ? <span className={styles.draft}>{draft}</span> : null}</p></Cell>
-            );
-          })}
         </Cells>
       </Section>
       <SafeAiBox />

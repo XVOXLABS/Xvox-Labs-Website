@@ -45,10 +45,15 @@ export default function PuzzleStage() {
     const reduced = window.matchMedia(REDUCED);
     const phone = window.matchMedia(PHONE);
     let raf = 0;
+    let disposed = false;
+
+    // Navigation can detach the refs before the effect cleanup runs, and fonts can resolve after it.
+    const isActive = () => !disposed && boardRef.current !== null && pieces.every(Boolean);
 
     // Prototype puzUpdate: progress straight from the scroll position (no smoothing).
     const apply = () => {
       raf = 0;
+      if (!isActive()) return;
       const r = sec.getBoundingClientRect();
       const total = sec.offsetHeight - window.innerHeight;
       const p = reduced.matches ? 1 : total > 0 ? clamp(-r.top / total) : 0;
@@ -69,7 +74,7 @@ export default function PuzzleStage() {
       setDone(locked);
     };
     const kick = () => {
-      if (!raf) raf = window.requestAnimationFrame(apply);
+      if (!raf && isActive()) raf = window.requestAnimationFrame(apply);
     };
 
     kick();
@@ -79,6 +84,7 @@ export default function PuzzleStage() {
     phone.addEventListener("change", kick);
     document.fonts?.ready.then(kick);
     return () => {
+      disposed = true;
       window.cancelAnimationFrame(raf);
       window.removeEventListener("scroll", kick);
       window.removeEventListener("resize", kick);

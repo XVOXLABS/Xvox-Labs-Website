@@ -43,5 +43,6 @@ export const teamBanner = {
 export const agentPageText = {
   modelToast: "All agents now running on {model} (demo)",
   voxRole: "Your guide",
+  marketplaceCount: "{count} items in the marketplace",
   sampleCatalogue: "Sample catalogue",
 };

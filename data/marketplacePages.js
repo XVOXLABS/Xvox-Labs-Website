@@ -25,6 +25,7 @@ export const marketplaceText = {
   installBody: "We can set up {name} in your own tools, or host it for you.",
   agentLabel: "Agent",
   useCaseLabel: "Use case",
+  supportAgentLabel: "Supporting agent",
   forAgent: "for",
   hubInstallPath: "We implement it",
   hubInstallAbout: "Marketplace",
@@ -48,6 +49,7 @@ export function relatedItems(item) {
 
 // Filter lists come from the prototype's button blocks (label text, original order). Values are matched
 // by name; counts are computed over the whole catalogue like the prototype (independent of other filters).
+// An option with no products is not offered (MARKET-1).
 function facet(blocks, heading, valueFor, countFor) {
   const start = blocks.findIndex(({ tag, text }) => tag === "h5" && text === heading);
   const rest = blocks.slice(start + 1);
@@ -60,7 +62,7 @@ function facet(blocks, heading, valueFor, countFor) {
       const value = index === 0 ? "all" : valueFor(label);
       if (!value) throw new Error(`Marketplace filter "${label}" has no matching value`);
       return { value, label, count: index === 0 ? items.length : countFor(value) };
-    }),
+    }).filter(({ count }) => count > 0),
   };
 }
 

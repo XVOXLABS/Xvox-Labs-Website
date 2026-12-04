@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { VOX_HREF, isExternal, openVox } from "@/lib/actions";
 import styles from "./Button.module.css";
-import { Arrow, splitArrow } from "@/components/ui/Arrow/Arrow";
+import { Arrow, isPlainLabel, splitArrow } from "@/components/ui/Arrow/Arrow";
 
 // Buttons (Framer styles):
 //   primary   black, light text        secondary  grey, dark text
@@ -13,7 +13,7 @@ export default function Button({ href, variant = "primary", full = false, arrow 
   const classes = `${styles.button} ${styles[variant]} ${full ? styles.full : ""} ${className}`.trim();
   // A trailing (or leading "back") arrow character in the label is shown as the shared icon.
   const { text, direction } = splitArrow(children);
-  const icon = direction === "left" ? null : direction ?? (arrow ? "right" : null);
+  const icon = direction === "left" ? null : direction ?? (arrow && !isPlainLabel(text) ? "right" : null);
   const content = (
     <>
       {direction === "left" ? <Arrow direction="left" /> : null}

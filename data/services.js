@@ -178,7 +178,7 @@ export const services = [
     "pillar": "design",
     "title": "White-label support for agencies",
     "summary": "Design and AI capacity under your agency’s name.",
-    "description": "Add design and AI capacity under your agency?s name. Dedicated designers work within your existing process and brand, with flexible monthly capacity.",
+    "description": "Add design and AI capacity under your agency’s name. Dedicated designers work within your existing process and brand, with flexible monthly capacity.",
     "deliverables": [
       "Dedicated designers",
       "Your process and brand",
@@ -206,7 +206,7 @@ export const services = [
     "pillar": "ai",
     "title": "AI workspace setup",
     "summary": "Claude, ChatGPT, Grok or Muse set up properly for your team: projects, skills, connectors and permissions.",
-    "description": "Configure your team?s AI workspace around the way people work and the access they need. Set up projects, skills, custom instructions and connections to the tools your team uses.",
+    "description": "Configure your team’s AI workspace around the way people work and the access they need. Set up projects, skills, custom instructions and connections to the tools your team uses.",
     "deliverables": [
       "Workspace and permissions",
       "Skills and custom instructions",
@@ -234,7 +234,7 @@ export const services = [
     "pillar": "ai",
     "title": "Team enablement and training",
     "summary": "Hands-on sessions so your team uses AI well, and safely.",
-    "description": "Give people hands-on practice with AI for the work they do in their role. Workshops cover prompts, skills and when to apply your team?s usage policy.",
+    "description": "Give people hands-on practice with AI for the work they do in their role. Workshops cover prompts, skills and when to apply your team’s usage policy.",
     "deliverables": [
       "Role-based workshops",
       "Prompt and skill libraries",

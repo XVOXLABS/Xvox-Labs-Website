@@ -6,7 +6,7 @@ import styles from "./page.module.css";
 
 // Demo of the Tabs component using the prototype's marketplace types.
 export default function StyleGuideTabs() {
-  const tabs = Object.entries(itemTypes).map(([id, type]) => ({
+  const tabs = Object.entries(itemTypes).filter(([id]) => items.some((i) => i.type === id)).map(([id, type]) => ({
     id,
     label: type.name,
     content: (

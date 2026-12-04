@@ -33,7 +33,7 @@ export const articles = [
       "Zapier offers a visual approach to connecting applications, while n8n supports flexible workflows and can be self-hosted. The right choice depends on your integrations, technical resources and data requirements.",
       "Map one real workflow before choosing a tool. Check authentication, branching, error handling and maintenance requirements. Compare the cost at your expected usage rather than relying on the number on a pricing page.",
       "Ask who will look after it. A workflow that only one person understands is a risk whichever platform runs it, so write down what starts it, what it changes and who is told when it fails.",
-      "Our automation blueprints in the marketplace include both n8n and Zapier packs with a setup guide, so the choice of platform can follow your team rather than the other way round. If you would rather have it built for you, our custom agents and workflows service starts by mapping your process.",
+      "The choice of platform can follow your team rather than the other way round. If you would rather have it built for you, our custom agents and workflows service starts by mapping your process.",
     ],
   },
   {
@@ -147,8 +147,8 @@ export const articles = [
     subtitle: "It depends on how unusual your process is and who will run it.",
     category: "Software Development", visual: "blocks",
     body: [
-      "A ready-made blueprint suits a common process that your team is comfortable setting up. Ours describe the agents, workflows and approval steps, with flow diagrams, a setup guide and automation packs.",
-      "The marketplace also holds smaller pieces, including Claude skills, automation packs, micro tools and templates, for when you only need one part of the job.",
+      "A ready-made blueprint suits a common process that your team is comfortable setting up. Ours cover areas such as lead management, content automation and business operations, and each one lists what you get.",
+      "The marketplace also holds smaller pieces, including Claude skills, automation packs and micro tools, for when you only need one part of the job.",
       "A custom build makes sense when your process has its own rules, connects tools in an unusual way or involves sensitive decisions. It starts with mapping the process and agreeing where people stay in the loop.",
       "If you cannot yet describe the process in a few steps, do that first. It is useful whichever route you take, and it often shows that only part of the work needs anything custom.",
     ],

@@ -63,8 +63,7 @@ const TYPE = [
 
 export default function StyleGuidePage() {
   const sample = solutions.find((s) => s.workflow);
-  const blueprint = items.find((i) => i.priceStatus === "published");
-  const internal = items.find((i) => i.priceStatus !== "published");
+  const blueprint = items.find((i) => i.type === "blueprint");
   const scout = agents[0];
 
   return (
@@ -167,12 +166,8 @@ export default function StyleGuidePage() {
           <h2 id="sg-price" className={styles.h}>Price display rule</h2>
           <Frame columns={2}>
             <Card>
-              <p className={styles.muted}>{blueprint.name} (published)</p>
+              <p className={styles.muted}>{blueprint.name}</p>
               <Price price={blueprint.price} unit={blueprint.unit} status={blueprint.priceStatus} />
-            </Card>
-            <Card>
-              <p className={styles.muted}>{internal.name} (internal price, not shown)</p>
-              <Price price={internal.price} unit={internal.unit} status={internal.priceStatus} />
             </Card>
           </Frame>
         </Section>

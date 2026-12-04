@@ -27,7 +27,7 @@ export default function BuildPage() {
         <SectionHead eyebrow={block(complete, "span.eyebrow").text} title={block(complete, "h2.big").text} />
         <Frame className={styles.complete}>
           <div className={styles.image}>
-            <Image src="/images/team.webp" alt={missionBoardText.teamAlt} fill sizes="(max-width: 809px) 100vw, 640px" />
+            <Image src="/images/team.webp" alt={missionBoardText.teamAlt} fill sizes="(max-width: 1199px) 100vw, 1100px" />
           </div>
           <div className={styles.actions}>
             <Button href={team.href}>{team.text}</Button>

@@ -1,0 +1,246 @@
+.section {
+  padding-block-start: 0;
+}
+
+/* Three shared rows of points, so each problem sits level with its answer */
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto repeat(3, auto);
+  column-gap: 16px;
+}
+
+.side {
+  display: grid;
+  grid-row: 1 / span 4;
+  grid-template-rows: subgrid;
+  min-inline-size: 0;
+  padding: 32px;
+  border-radius: var(--radius-card);
+}
+
+.before {
+  grid-column: 1;
+  background: var(--color-control);
+  --rule: color-mix(in srgb, var(--color-ink) 12%, transparent);
+  --row-hover: var(--color-surface);
+  --mark-bg: color-mix(in srgb, var(--color-ink) 42%, var(--color-surface));
+}
+
+.after {
+  grid-column: 2;
+  background: var(--color-dark);
+  color: var(--color-on-dark);
+  --rule: color-mix(in srgb, var(--color-on-dark) 16%, transparent);
+  --row-hover: color-mix(in srgb, var(--color-on-dark) 9%, transparent);
+  --mark-bg: var(--color-accent);
+}
+
+.sideHead {
+  padding-block-end: 20px;
+  border-block-end: 1px solid var(--rule);
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.sideHead h3 {
+  margin-block-start: 6px;
+  font-size: var(--fs-h4);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.points {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-inline: -12px;
+  padding: 14px 12px;
+  border-radius: var(--radius-inner);
+  line-height: 1.45;
+  transition: background-color 200ms ease;
+}
+
+.points li:first-child {
+  margin-block-start: 12px;
+}
+
+.mark {
+  display: grid;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mark-bg);
+  color: var(--color-surface);
+  transition: transform 200ms ease;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-block-start: 16px;
+  padding-block: 24px;
+  border-block-end: 1px solid var(--color-line);
+}
+
+.tools h3 {
+  flex: none;
+}
+
+.tools ul {
+  display: flex;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tools li {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-inline-size: 0;
+  padding-inline: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.tools li + li {
+  border-inline-start: 1px solid var(--color-line);
+}
+
+.logo {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.logo.wide {
+  width: 56px;
+}
+
+.data {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block-start: 24px;
+}
+
+.data h3 {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.data p {
+  margin-block-start: 4px;
+  color: var(--color-ink-muted);
+}
+
+.data a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (hover: hover) {
+  /* Pointing at either side lights the matching pair */
+  .compare:has(li:nth-child(1):hover) li:nth-child(1),
+  .compare:has(li:nth-child(2):hover) li:nth-child(2),
+  .compare:has(li:nth-child(3):hover) li:nth-child(3) {
+    background: var(--row-hover);
+  }
+
+  .compare:has(li:nth-child(1):hover) li:nth-child(1) .mark,
+  .compare:has(li:nth-child(2):hover) li:nth-child(2) .mark,
+  .compare:has(li:nth-child(3):hover) li:nth-child(3) .mark {
+    transform: scale(1.12);
+  }
+}
+
+/* Label above the tools, two to a line, once four no longer fit beside it */
+@media (max-width: 1023px) {
+  .tools {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .tools ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
+  }
+
+  .tools li {
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  .tools li + li {
+    border: 0;
+  }
+}
+
+@media (max-width: 809px) {
+  .compare {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .side {
+    display: block;
+    padding: 24px 20px;
+  }
+
+  .points {
+    display: block;
+    padding-block-start: 12px;
+  }
+
+  .points li:first-child {
+    margin-block-start: 0;
+  }
+}
+
+/* One tool to a line on the narrowest phones, so no name is cut */
+@media (max-width: 359px) {
+  .tools ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .points li,
+  .mark {
+    transition: none;
+  }
+}

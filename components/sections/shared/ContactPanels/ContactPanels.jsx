@@ -26,7 +26,7 @@ export default function ContactPanels({ title, titleId, level = 2, onAskVox, clo
           </ol>
           <div className={styles.vox}>
             <p>{text.voxNote}</p>
-            <Button href={onAskVox ? undefined : VOX_HREF} onClick={onAskVox} variant="secondary" className={styles.voxButton} arrow>
+            <Button href={onAskVox ? undefined : VOX_HREF} onClick={onAskVox} variant="secondary" className={styles.voxButton}>
               <span className={styles.wide}>{text.voxButton}</span>
               <span className={styles.phone}>{text.voxButtonPhone}</span>
             </Button>

@@ -265,7 +265,7 @@ function Board({ initialMission, labels }) {
               <span className={styles.chip}>{T.completeChip}</span>
               <b>{T.win}</b>
               <div className={styles.actions}>
-                {!PURCHASE_ENABLED ? <EnquiryButton about={blueprint.name} path={itemTypes.blueprint.name} />
+                {!blueprint ? null : !PURCHASE_ENABLED ? <EnquiryButton about={blueprint.name} path={itemTypes.blueprint.name} />
                   : price ? <Button onClick={() => { addToCart(mission.blueprint, { silent: true }); openCart(); }}>{fill(T.buy, { price })}</Button> : null}
                 <Button href="/book" variant="secondary" onClick={() => savePreference(fill(T.hireAbout, { name: mission.name, agents: names }), T.hirePath)}>{T.hire}</Button>
                 <Button href="/book" variant="secondary" onClick={() => savePreference(fill(T.buildAbout, { name: mission.name }), T.buildPath)}>{T.build}</Button>

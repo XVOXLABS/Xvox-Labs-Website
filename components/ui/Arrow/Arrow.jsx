@@ -13,10 +13,14 @@ export function Arrow({ direction = "right", className = "" }) {
 // Content in data/ keeps the prototype's arrow characters; they are replaced by the icon when shown.
 const PATTERNS = [["left", /^\s*←\s*/], ["right", /\s*[→↗➜›]\s*$/], ["down", /\s*↓\s*$/]];
 
+// "Ask Vox" buttons and links, and every "Get your AI plan" button and link, show no arrow (owner, Dec 4, 2026).
+const PLAN_LABEL = /Get your (2-minute )?AI plan/;
+export const isPlainLabel = (label) => typeof label === "string" && (label.includes("Ask Vox") || PLAN_LABEL.test(label));
+
 export function splitArrow(label) {
   if (typeof label === "string") {
     for (const [direction, pattern] of PATTERNS) {
-      if (pattern.test(label)) return { text: label.replace(pattern, ""), direction };
+      if (pattern.test(label)) return { text: label.replace(pattern, ""), direction: isPlainLabel(label) ? null : direction };
     }
   }
   return { text: label, direction: null };
@@ -26,8 +30,8 @@ export function splitArrow(label) {
 // `direction` adds an icon to a label that has no arrow character of its own.
 export default function ArrowLabel({ direction, children }) {
   const split = splitArrow(children);
-  const side = split.direction ?? direction;
-  if (!side || typeof split.text !== "string") return children;
+  const side = split.direction ?? (isPlainLabel(children) ? null : direction);
+  if (!side || typeof split.text !== "string") return split.text;
   const words = split.text.split(" ");
   if (side === "left") {
     const [first, ...rest] = words;

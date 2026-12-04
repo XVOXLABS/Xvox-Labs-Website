@@ -10,16 +10,21 @@
 // they are each logo's text alternative.
 export const clientsTitle = "Our partners.";
 
-export const clientRows = [
-  [
-    { name: "ARCHCONS", logo: "archcons", width: 613, height: 190, box: [108, 34], tone: "white" },
-    { name: "unthink.ai", logo: "unthink", width: 530, height: 81, box: [116, 20] },
-    { name: "Akshaya Holidays", logo: "akshaya-holidays", width: 600, height: 239, box: [96, 39], tone: "white" },
-    { name: "VJuice", logo: "vjuice", width: 157, height: 70, box: [84, 38] },
-  ],
-  [
-    { name: "Millennium Tours", logo: "millennium-tours", width: 124, height: 54, box: [88, 39], tone: "white" },
-    { name: "Texel", logo: "texel", width: 600, height: 132, box: [108, 25] },
-    { name: "Oats & Co. Dubai", logo: "oats-and-co", width: 457, height: 121, box: [110, 30], tone: "light" },
-  ],
+// Each partner is listed once. Both rows show all of them, each in its own shuffled order (owner, Dec 4, 2026),
+// so a row runs through every logo before one comes round again.
+const clients = [
+  { name: "Akshaya Holidays", logo: "akshaya-holidays", width: 600, height: 239, box: [96, 39], tone: "white" },
+  { name: "Texel", logo: "texel", width: 600, height: 132, box: [108, 25] },
+  { name: "ARCHCONS", logo: "archcons", width: 613, height: 190, box: [108, 34], tone: "white" },
+  { name: "VJuice", logo: "vjuice", width: 157, height: 70, box: [84, 38] },
+  { name: "unthink.ai", logo: "unthink", width: 530, height: 81, box: [116, 20] },
+  { name: "Millennium Tours", logo: "millennium-tours", width: 124, height: 54, box: [88, 39], tone: "white" },
+  { name: "Oats & Co. Dubai", logo: "oats-and-co", width: 457, height: 121, box: [110, 30], tone: "light" },
 ];
+
+const ROW_ORDER = [
+  ["akshaya-holidays", "texel", "archcons", "unthink", "millennium-tours", "oats-and-co", "vjuice"],
+  ["unthink", "millennium-tours", "oats-and-co", "archcons", "vjuice", "akshaya-holidays", "texel"],
+];
+
+export const clientRows = ROW_ORDER.map((order) => order.map((logo) => clients.find((client) => client.logo === logo)));

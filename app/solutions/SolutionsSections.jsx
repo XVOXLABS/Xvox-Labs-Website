@@ -16,7 +16,9 @@ import Section from "@/components/ui/Section/Section";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
 import { agents } from "@/data/agents";
 import { departments } from "@/data/departments";
+import { enquiry } from "@/data/enquiry";
 import { faq } from "@/data/faq";
+import { departmentDetails, solutionDetails, solutionHeroCta } from "@/data/solutionDetails";
 import { orchestrationText } from "@/data/orchestration";
 import { ladder, pricingDisplay, waysToBuy } from "@/data/pricing";
 import { departmentSolutions, hubSolutions, solutionInfo, solutionMarketplace, solutionOrchestration, solutionsText as T } from "@/data/solutionsPages";
@@ -26,6 +28,7 @@ import { block, blocksByTag, fill } from "@/lib/content";
 import DepartmentReference, { DepartmentChips, DepartmentClosing, DepartmentHead, DepartmentSection } from "./DepartmentReference";
 import { BlueprintButton, DepartmentFilter, DepartmentWork, SolutionsBooking } from "./SolutionsInteractions";
 import ProjectPreviews from "./ProjectPreviews";
+import SolutionComparison from "./SolutionComparison";
 import styles from "./solutions.module.css";
 import EnquiryButton from "@/components/ui/EnquiryButton/EnquiryButton";
 import { PURCHASE_ENABLED } from "@/lib/commerce";
@@ -185,7 +188,7 @@ export function DepartmentSections({ entry }) {
       <DepartmentReference
         eyebrow={department.name}
         title={department.pain}
-        lead={entry.computedText[0]}
+        lead={entry.computedText[0].replace(/(?= Pick a solution)/, ` ${departmentDetails[department.id]}`)}
         image={department.image}
         breadcrumbs={[block(hero, "a"), { text: department.name }]}
         solutions={solutions}
@@ -222,25 +225,14 @@ export function DepartmentSections({ entry }) {
 function Comparison({ blocks, solution }) {
   const trust = block(blocks, "a");
   const data = block(blocks, "p");
-  const tools = agents.find(({ id }) => id === solution.agentIds[0]).tools;
-  const headings = blocksByTag(blocks, "h4");
   return (
-    <Section className={styles.following}>
-      <Frame>
-        <div className={styles.comparison}>
-          {[solution.without, solution.with].map((entries, i) => (
-            <Card key={headings[i].text} tint={i ? "p3" : undefined}>
-              <h3>{headings[i].text}</h3>
-              <ul>{entries.map((text) => <li key={text}>{text}</li>)}</ul>
-            </Card>
-          ))}
-        </div>
-        <div className={styles.facts}>
-          <Card><h3>{headings[3].text}</h3><ul className={styles.tools}>{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul></Card>
-          <Card><h3>{headings[4].text}</h3><p>{data.text.slice(0, -trust.text.length)}<Link href={trust.href}><ArrowLabel>{trust.text}</ArrowLabel></Link></p></Card>
-        </div>
-      </Frame>
-    </Section>
+    <SolutionComparison
+      solution={solution}
+      headings={blocksByTag(blocks, "h4").map(({ text }) => text)}
+      tools={agents.find(({ id }) => id === solution.agentIds[0]).tools}
+      dataLine={data.text.slice(0, -trust.text.length).trim()}
+      trust={trust}
+    />
   );
 }
 
@@ -322,17 +314,14 @@ export function DetailSections({ entry }) {
     ? { href: `/solutions/${solution.group.id}`, text: solution.category.name }
     : { href: entry.parentHref, text: solution.category.name };
   const siblings = solution.group ? departmentSolutions.filter(({ group, slug }) => group.id === solution.group.id && slug !== solution.slug).slice(0, 3) : [];
-  const book = block(hero, "a.btn");
   const root = solution.group ? { href: "/solutions", text: entry.computedText[0] } : { href: "/services", text: entry.computedText[0] };
 
   return (
     <>
-      <Hero title={solution.title} lead={solution.description ?? solution.summary}
+      <Hero title={solution.title} lead={`${solution.description ?? solution.summary} ${solutionDetails[solution.slug]}`}
         eyebrow={solution.category.name} breadcrumbs={[root, parent, { text: solution.title }]}>
-        {blueprint ? (PURCHASE_ENABLED ? <BlueprintButton id={blueprint.id}>{block(hero, "button.btn").text}</BlueprintButton>
-          : <EnquiryButton about={solution.pain} path={waysToBuy.find(({ action }) => action === "buy").name} />) : null}
-        <SolutionsBooking href={book.href} about={solution.pain} path={T.bookAbout} variant="secondary">{book.text}</SolutionsBooking>
-        <Button href={VOX_HREF} variant="secondary">{block(hero, "button.btn", 1).text}</Button>
+        {blueprint && PURCHASE_ENABLED ? <BlueprintButton id={blueprint.id}>{block(hero, "button.btn").text}</BlueprintButton> : null}
+        <SolutionsBooking href={enquiry.href} about={solution.pain} path={T.bookAbout}>{solutionHeroCta}</SolutionsBooking>
       </Hero>
       <ToolsStrip title={T.toolsTitle} />
       <Section className={styles.afterTools}>

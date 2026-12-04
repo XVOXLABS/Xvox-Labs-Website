@@ -42,7 +42,7 @@ function Hero({ agent, back, worksWith, quote, hire, marketplace, count }) {
           <Chips items={agent.traits} />
           <div><strong>{worksWith}</strong><Chips items={agent.tools} /></div>
           <div className={styles.actions}>
-            <Button href={`#${agentHireSection}`}>{hire}</Button><Button href={marketplace} variant="secondary">{count}</Button>
+            <Button href={`#${agentHireSection}`}>{hire}</Button>{count ? <Button href={marketplace} variant="secondary">{count}</Button> : null}
           </div>
         </div>
       </div>
@@ -82,7 +82,7 @@ function BuyingPaths({ blocks, agent, blueprint, title }) {
           <Card key={path.name} tint={path.highlight ? "p2" : undefined}>
             <h3>{path.name}</h3><p>{path.summary}</p>
             <Price status={path.priceStatus} price={path.price} unit={path.note?.trim()} showCta={false} />
-            {path.action === "buy" ? (PURCHASE_ENABLED ? <BlueprintButton id={blueprint.id} full>{block(blocks, "button.btn").text}</BlueprintButton>
+            {path.action === "buy" ? (PURCHASE_ENABLED && blueprint ? <BlueprintButton id={blueprint.id} full>{block(blocks, "button.btn").text}</BlueprintButton>
               : <EnquiryButton about={about} path={path.name} full />) : PURCHASE_ENABLED ? (
               <SolutionsBooking href={book.href} about={about} path={path.name} full variant={path.highlight ? "primary" : "secondary"}>
                 {book.text}
@@ -114,7 +114,8 @@ export default function AgentProfile({ entry }) {
   const section = (index) => sectionBlocks(entry, index);
   const copy = (prefix) => entry.computedText.find((text) => text.startsWith(prefix));
   const { catalogue, blueprint, related, jobs } = profileCollections(agent);
-  const [quote, hire, count] = entry.computedText;
+  const [quote, hire] = entry.computedText;
+  const count = catalogue.length ? fill(agentPageText.marketplaceCount, { count: catalogue.length }) : null;
   const market = `/marketplace?agent=${agent.id}`;
   const persona = section(2);
   const skills = section(3);
@@ -165,7 +166,8 @@ export default function AgentProfile({ entry }) {
           </Card>)}
         </Frame>
       </Section>
-      <ProfileMarket blocks={section(6)} catalogue={catalogue} href={market} title={copy("Skills, blueprints and tools for ")} all={copy("See all ")} />
+      {catalogue.length ? <ProfileMarket blocks={section(6)} catalogue={catalogue} href={market} title={copy("Skills, blueprints and tools for ")}
+        all={copy("See all ").replace(/\d+/, catalogue.length)} /> : null}
       <BuyingPaths blocks={section(7)} agent={agent} blueprint={blueprint} title={copy("Put ")} />
       <Section className={styles.following}>
         <SectionHead eyebrow={block(team, "span.eyebrow").text} title={block(team, "h2.big").text} />

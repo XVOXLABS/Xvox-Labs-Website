@@ -1,4 +1,9 @@
 // Dec 3, 2026 (owner): Xvox Studio links open the official site, https://xvoxstudio.com/ (STUDIO-1).
+// Approved change (owner, Dec 4, 2026; HOME-1): the hero plan button has no arrow, and the "Get a team" card
+// opens /about. Changed the same day (HOME-5): the card opens /build (Mission board).
+// Approved change (owner, Dec 4, 2026; HOME-2): the "Safe AI Review" button in the Safe AI section opens /about and reads "About us".
+// Approved change (owner, Dec 4, 2026; HOME-6): the "Trust and data" button in the Safe AI section reads
+// "Marketplace" and opens /marketplace.
 // Extracted verbatim from the Xvox Labs HTML prototype v5 (index.html).
 // Do not reword, shorten or remove content without approval (see BUILD_PLAN.md).
 // Every text block of this page in order. fromData = the same text also lives in a data/ list.
@@ -7,6 +12,8 @@
 // figures and agent quotes are removed or reworded. Records that held only such text are empty strings.
 // Approved change (owner, Dec 1, 2026): the services heading reads "Expert work, led by people."; the card
 // label and "+{count} more" chip text are removed with the new card design.
+
+// Approved change (owner, Dec 4, 2026; CLAUDE.md MARKET-1): the prototype's sample products are removed.
 
 export const page = {
   "prototypeRoute": "#home",
@@ -26,7 +33,7 @@ export const page = {
         },
         {
           "tag": "button.btn",
-          "text": "Get your 2-minute AI plan →"
+          "text": "Get your 2-minute AI plan"
         },
         {
           "tag": "a.btn",
@@ -387,7 +394,7 @@ export const page = {
         {
           "tag": "a.fcard",
           "text": "01 / Get a team “I need a team.” A coordinated set of agents for a whole job, like marketing or support. Built in your tools, checked by Sage, approved by you. ↗",
-          "href": "/solutions",
+          "href": "/build",
           "prototypeHref": "#solutions"
         },
         {
@@ -837,14 +844,14 @@ export const page = {
         },
         {
           "tag": "a.btn",
-          "text": "Trust and data ↗",
-          "href": "/trust",
+          "text": "Marketplace ↗",
+          "href": "/marketplace",
           "prototypeHref": "#trust"
         },
         {
           "tag": "a.btn",
-          "text": "Safe AI Review ↗",
-          "href": "/services/safe#safe-review",
+          "text": "About us ↗",
+          "href": "/about",
           "prototypeHref": "#service-safe-review"
         },
         {
@@ -1100,7 +1107,7 @@ export const page = {
         },
         {
           "tag": "p.lead",
-          "text": "Blueprints, Claude skills, automation packs, nano tools and templates."
+          "text": "Blueprints, Claude skills, automation packs and micro tools."
         },
         {
           "tag": "button",
@@ -1125,133 +1132,6 @@ export const page = {
         {
           "tag": "button",
           "text": "Templates"
-        },
-        {
-          "tag": "a.mcard",
-          "text": "Blueprint ▦ Inbound lead response blueprint The complete system for inbound lead response: agents, workflows, approval steps and setup packs. $1,500 +",
-          "href": "/marketplace/bp-leads-go-cold",
-          "prototypeHref": "#item-bp-leads-go-cold"
-        },
-        {
-          "tag": "h4",
-          "text": "Inbound lead response blueprint",
-          "fromData": true
-        },
-        {
-          "tag": "button.addbtn",
-          "text": "+"
-        },
-        {
-          "tag": "a.mcard",
-          "text": "Claude skill ✦ Brand voice writer Teaches Claude your tone from five examples, then writes posts and emails that sound like you. $79 +",
-          "href": "/marketplace/sk-brand-voice",
-          "prototypeHref": "#item-sk-brand-voice",
-          "priceStatus": "placeholder"
-        },
-        {
-          "tag": "h4",
-          "text": "Brand voice writer",
-          "fromData": true
-        },
-        {
-          "tag": "button.addbtn",
-          "text": "+"
-        },
-        {
-          "tag": "a.mcard",
-          "text": "Automation pack ⇄ Lead router Catches every enquiry, logs it in the CRM and sends the first reply. $249 +",
-          "href": "/marketplace/au-lead-router",
-          "prototypeHref": "#item-au-lead-router",
-          "priceStatus": "placeholder"
-        },
-        {
-          "tag": "h4",
-          "text": "Lead router",
-          "fromData": true
-        },
-        {
-          "tag": "button.addbtn",
-          "text": "+"
-        },
-        {
-          "tag": "a.mcard",
-          "text": "Micro tool ◧ Lead inbox One screen for every lead, its status and what Relay did. Built for small teams. $29 / month +",
-          "href": "/marketplace/tl-lead-inbox",
-          "prototypeHref": "#item-tl-lead-inbox",
-          "priceStatus": "placeholder"
-        },
-        {
-          "tag": "h4",
-          "text": "Lead inbox",
-          "fromData": true
-        },
-        {
-          "tag": "button.addbtn",
-          "text": "+"
-        },
-        {
-          "tag": "a.mcard",
-          "text": "Template ▤ Content calendar A 12-week calendar with post types, approvals and a weekly rhythm. $29 +",
-          "href": "/marketplace/tp-content-calendar",
-          "prototypeHref": "#item-tp-content-calendar",
-          "priceStatus": "placeholder"
-        },
-        {
-          "tag": "h4",
-          "text": "Content calendar",
-          "fromData": true
-        },
-        {
-          "tag": "button.addbtn",
-          "text": "+"
-        },
-        {
-          "tag": "a.mcard",
-          "text": "Claude skill ✦ AI answer visibility audit Checks how your business shows up in AI assistant answers and drafts fixes. $99 +",
-          "href": "/marketplace/sk-aeo-audit",
-          "prototypeHref": "#item-sk-aeo-audit",
-          "priceStatus": "placeholder"
-        },
-        {
-          "tag": "h4",
-          "text": "AI answer visibility audit",
-          "fromData": true
-        },
-        {
-          "tag": "button.addbtn",
-          "text": "+"
-        },
-        {
-          "tag": "a.mcard",
-          "text": "Automation pack ⇄ CRM and projects sync Keeps clients and projects in step between your CRM and monday.com. Plain automation. $299 +",
-          "href": "/marketplace/au-crm-sync",
-          "prototypeHref": "#item-au-crm-sync",
-          "priceStatus": "placeholder"
-        },
-        {
-          "tag": "h4",
-          "text": "CRM and projects sync",
-          "fromData": true
-        },
-        {
-          "tag": "button.addbtn",
-          "text": "+"
-        },
-        {
-          "tag": "a.mcard",
-          "text": "Micro tool ◧ Agent monitor Shows what each agent did, what it could see and anything Sage flagged. $49 / month +",
-          "href": "/marketplace/tl-agent-monitor",
-          "prototypeHref": "#item-tl-agent-monitor",
-          "priceStatus": "placeholder"
-        },
-        {
-          "tag": "h4",
-          "text": "Agent monitor",
-          "fromData": true
-        },
-        {
-          "tag": "button.addbtn",
-          "text": "+"
         },
         {
           "tag": "span.chip",
@@ -1650,7 +1530,7 @@ export const interactive = {
   // Relay, Sage) sits before phrase i + 1.
   "heroSentence": ["Your AI team", "researches,", "writes content,", "handles SEO,", "follows up, and", "checks it all before you approve."],
   // Marketplace "Featured" tab: the prototype's fixed list, in order. Type tabs show the first 8 of that type.
-  "featuredItems": ["bp-leads-go-cold", "sk-brand-voice", "au-lead-router", "tl-lead-inbox", "tp-content-calendar", "sk-aeo-audit", "au-crm-sync", "tl-agent-monitor"],
+  "featuredItems": ["bp-lead-management", "sk-lead-qualifier", "au-lead-router", "tl-lead-inbox", "bp-blog-content", "sk-seo-blog-writer", "au-blog-automation", "tl-sales-dashboard"],
   // Saved topic for /book: "About" set by the homepage ladder buttons ("Home page|{step title}").
   "ladderAbout": "Home page",
   // Lead under the "Ways to buy" heading (owner's designs, Dec 1, 2026).

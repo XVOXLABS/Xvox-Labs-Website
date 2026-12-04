@@ -1,7 +1,9 @@
-// Extracted verbatim from the Xvox Labs HTML prototype v5 (index.html).
-// Do not reword, shorten or remove content without approval (see BUILD_PLAN.md).
-// Approved change (owner, Nov 26, 2026; CLAUDE.md REF-9): unverified delivery durations, speed claims, result
-// figures and agent quotes are removed or reworded. Records that held only such text are empty strings.
+// Marketplace catalogue (owner, Dec 4, 2026; CLAUDE.md MARKET-1): only the products in the owner's two
+// marketplace content documents, with their descriptions, "What you get" lists, tools and connected agents.
+// It replaces the prototype's sample catalogue. No prices were supplied. `agentRole` is the role as the
+// product document words it, where it differs from the agent's own; `supportAgent` is a second agent.
+// `solutions` links a product to existing use cases; the documents do not give these links.
+// A type with no products (templates) is not shown on the site.
 
 export const itemTypes = {
   "blueprint": {
@@ -33,562 +35,343 @@ export const itemTypes = {
 
 export const items = [
   {
-    "id": "bp-consistent-posting",
+    "id": "bp-lead-management",
     "type": "blueprint",
-    "name": "Social media content blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
+    "name": "Intelligent lead management blueprint",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
+    "agent": "relay",
+    "agentRole": "Sales & Operations agent",
+    "solutions": [
+      "leads-go-cold"
+    ],
+    "tools": [
+      "Meta Ads",
+      "Claude AI",
+      "ElevenLabs",
+      "Vobiz",
+      "WhatsApp",
+      "Google Sheets",
+      "Excel / CSV"
+    ],
+    "description": "Capture, qualify and manage leads with AI-powered customer analysis, intelligent lead routing, follow-up reminders and centralized sales management.",
+    "includes": [
+      "Centralized lead management system",
+      "Multi-channel lead capture workflows",
+      "AI-powered lead qualification and scoring",
+      "Intelligent lead routing and assignment",
+      "Customer requirement summaries and sales strategies",
+      "Sales pipeline and follow-up management",
+      "Team performance analytics and reporting"
+    ]
+  },
+  {
+    "id": "bp-knowledge",
+    "type": "blueprint",
+    "name": "Conversational AI knowledge blueprint",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
+    "agent": "scout",
+    "agentRole": "Research & Knowledge agent",
+    "solutions": [],
+    "tools": [
+      "OpenAI",
+      "Supabase",
+      "pgvector",
+      "Google Authentication"
+    ],
+    "description": "Transform specialized knowledge into interactive AI experiences with contextual answers, natural voice conversations and intelligent knowledge retrieval.",
+    "includes": [
+      "Conversational AI system design",
+      "RAG-based knowledge retrieval workflow",
+      "Knowledge ingestion and vector search",
+      "Context-aware AI response generation",
+      "Interactive voice conversation experience",
+      "Digital knowledge reader",
+      "Daily knowledge and reflection experience"
+    ]
+  },
+  {
+    "id": "bp-blog-content",
+    "type": "blueprint",
+    "name": "Blog & content automation blueprint",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
     "agent": "quill",
     "solutions": [
       "consistent-posting"
     ],
     "tools": [
-      "Meta Business Suite",
-      "Canva",
-      "Google Drive"
+      "Claude AI",
+      "Claude Cowork",
+      "Claude Scheduling"
     ],
-    "description": "The complete system for social media content: agents, workflows, approval steps and setup packs.",
+    "description": "Streamline content creation with scheduled AI workflows, intelligent topic discovery, brand-focused writing and content review processes.",
     "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
+      "AI-powered topic research workflow",
+      "Automated blog content generation",
+      "Brand-specific content instructions",
+      "SEO, AEO and GEO optimization instructions",
+      "Scheduled content creation workflows",
+      "Reusable AI writing prompts",
+      "Content review and approval workflow"
     ]
   },
   {
-    "id": "bp-found-online",
+    "id": "bp-business-ops",
     "type": "blueprint",
-    "name": "SEO and AI search visibility blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
-    "agent": "beacon",
-    "solutions": [
-      "found-online"
-    ],
-    "tools": [
-      "Google Search Console",
-      "Google Analytics",
-      "WordPress"
-    ],
-    "description": "The complete system for seo and ai search visibility: agents, workflows, approval steps and setup packs.",
-    "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
-    ]
-  },
-  {
-    "id": "bp-leads-go-cold",
-    "type": "blueprint",
-    "name": "Inbound lead response blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
-    "agent": "scout",
-    "solutions": [
-      "leads-go-cold"
-    ],
-    "tools": [
-      "Google Search",
-      "Meta Ad Library",
-      "LinkedIn"
-    ],
-    "description": "The complete system for inbound lead response: agents, workflows, approval steps and setup packs.",
-    "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
-    ]
-  },
-  {
-    "id": "bp-prospecting",
-    "type": "blueprint",
-    "name": "Lead research and outreach blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
-    "agent": "scout",
-    "solutions": [
-      "prospecting"
-    ],
-    "tools": [
-      "Google Search",
-      "Meta Ad Library",
-      "LinkedIn"
-    ],
-    "description": "The complete system for lead research and outreach: agents, workflows, approval steps and setup packs.",
-    "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
-    ]
-  },
-  {
-    "id": "bp-admin-overload",
-    "type": "blueprint",
-    "name": "Admin and data entry blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
+    "name": "Business operations management blueprint",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
     "agent": "relay",
+    "agentRole": "Sales & Operations agent",
     "solutions": [
       "admin-overload"
     ],
     "tools": [
-      "Zoho CRM",
-      "Gmail",
-      "Calendly"
+      "Google Authentication",
+      "Email",
+      "Web Browser"
     ],
-    "description": "The complete system for admin and data entry: agents, workflows, approval steps and setup packs.",
+    "description": "Simplify everyday business operations with a centralized system for employee management, project coordination, attendance, payroll and client administration.",
     "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
+      "Centralized business management system",
+      "Employee attendance and timesheet management",
+      "Employee leave management workflows",
+      "Project and task assignment",
+      "Employee and manager payroll workflows",
+      "Client onboarding management",
+      "Quotation and invoice management",
+      "Employee, manager and administrator dashboards"
     ]
   },
   {
-    "id": "bp-tools-dont-talk",
+    "id": "bp-travel-planning",
     "type": "blueprint",
-    "name": "Tool integrations blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
-    "agent": "sage",
-    "solutions": [
-      "tools-dont-talk"
-    ],
-    "tools": [
-      "Your agents",
-      "Zoho One",
-      "monday.com"
-    ],
-    "description": "The complete system for tool integrations: agents, workflows, approval steps and setup packs.",
-    "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
-    ]
-  },
-  {
-    "id": "bp-slow-replies",
-    "type": "blueprint",
-    "name": "AI chat and voice support blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
-    "agent": "beacon",
-    "solutions": [
-      "slow-replies"
-    ],
-    "tools": [
-      "Google Search Console",
-      "Google Analytics",
-      "WordPress"
-    ],
-    "description": "The complete system for ai chat and voice support: agents, workflows, approval steps and setup packs.",
-    "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
-    ]
-  },
-  {
-    "id": "bp-manual-onboarding",
-    "type": "blueprint",
-    "name": "Client onboarding blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
-    "agent": "relay",
-    "solutions": [
-      "manual-onboarding"
-    ],
-    "tools": [
-      "Zoho CRM",
-      "Gmail",
-      "Calendly"
-    ],
-    "description": "The complete system for client onboarding: agents, workflows, approval steps and setup packs.",
-    "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
-    ]
-  },
-  {
-    "id": "bp-confusing-site",
-    "type": "blueprint",
-    "name": "Website redesign blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
-    "agent": "beacon",
-    "solutions": [
-      "confusing-site"
-    ],
-    "tools": [
-      "Google Search Console",
-      "Google Analytics",
-      "WordPress"
-    ],
-    "description": "The complete system for website redesign: agents, workflows, approval steps and setup packs.",
-    "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
-    ]
-  },
-  {
-    "id": "bp-inconsistent-brand",
-    "type": "blueprint",
-    "name": "Brand consistency kit blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
-    "agent": "quill",
-    "solutions": [
-      "inconsistent-brand"
-    ],
-    "tools": [
-      "Meta Business Suite",
-      "Canva",
-      "Google Drive"
-    ],
-    "description": "The complete system for brand consistency kit: agents, workflows, approval steps and setup packs.",
-    "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
-    ]
-  },
-  {
-    "id": "bp-video-content",
-    "type": "blueprint",
-    "name": "Short-form video blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
-    "agent": "reel",
-    "solutions": [
-      "video-content"
-    ],
-    "tools": [
-      "CapCut",
-      "Premiere Pro",
-      "Descript"
-    ],
-    "description": "The complete system for short-form video: agents, workflows, approval steps and setup packs.",
-    "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
-    ]
-  },
-  {
-    "id": "bp-is-it-safe",
-    "type": "blueprint",
-    "name": "AI safety check blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
-    "agent": "sage",
-    "solutions": [
-      "is-it-safe"
-    ],
-    "tools": [
-      "Your agents",
-      "Zoho One",
-      "monday.com"
-    ],
-    "description": "The complete system for ai safety check: agents, workflows, approval steps and setup packs.",
-    "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
-    ]
-  },
-  {
-    "id": "bp-review-my-agent",
-    "type": "blueprint",
-    "name": "AI agent review blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
-    "agent": "sage",
-    "solutions": [
-      "review-my-agent"
-    ],
-    "tools": [
-      "Your agents",
-      "Zoho One",
-      "monday.com"
-    ],
-    "description": "The complete system for ai agent review: agents, workflows, approval steps and setup packs.",
-    "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
-    ]
-  },
-  {
-    "id": "bp-client-updates",
-    "type": "blueprint",
-    "name": "Client progress updates blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
-    "agent": "quill",
-    "solutions": [
-      "client-updates"
-    ],
-    "tools": [
-      "Meta Business Suite",
-      "Canva",
-      "Google Drive"
-    ],
-    "description": "The complete system for client progress updates: agents, workflows, approval steps and setup packs.",
-    "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
-    ]
-  },
-  {
-    "id": "bp-proposals",
-    "type": "blueprint",
-    "name": "Proposals and quotes blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
+    "name": "AI travel planning blueprint",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
     "agent": "scout",
-    "solutions": [
-      "proposals"
-    ],
+    "solutions": [],
     "tools": [
-      "Google Search",
-      "Meta Ad Library",
-      "LinkedIn"
+      "AI Models",
+      "Map APIs",
+      "Flight APIs",
+      "Hotel APIs",
+      "AWS"
     ],
-    "description": "The complete system for proposals and quotes: agents, workflows, approval steps and setup packs.",
+    "description": "Turn travel preferences into personalized itineraries with conversational AI, intelligent travel recommendations and interactive destination maps.",
     "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
+      "Conversational AI travel assistant",
+      "Personalized itinerary generation",
+      "Day-by-day travel planning workflows",
+      "Interactive destination maps",
+      "Flight recommendation system",
+      "Hotel recommendation system",
+      "User registration and authentication",
+      "Travel planning web interface"
     ]
   },
   {
-    "id": "bp-reporting",
+    "id": "bp-voice-engagement",
     "type": "blueprint",
-    "name": "Reporting and dashboards blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
-    "agent": "scout",
-    "solutions": [
-      "reporting"
-    ],
-    "tools": [
-      "Google Search",
-      "Meta Ad Library",
-      "LinkedIn"
-    ],
-    "description": "The complete system for reporting and dashboards: agents, workflows, approval steps and setup packs.",
-    "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
-    ]
-  },
-  {
-    "id": "bp-invoice-chase",
-    "type": "blueprint",
-    "name": "Invoice reminders blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
+    "name": "AI voice & customer engagement blueprint",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
     "agent": "relay",
+    "agentRole": "Sales & Operations agent",
     "solutions": [
-      "invoice-chase"
-    ],
-    "tools": [
-      "Zoho CRM",
-      "Gmail",
-      "Calendly"
-    ],
-    "description": "The complete system for invoice reminders: agents, workflows, approval steps and setup packs.",
-    "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
-    ]
-  },
-  {
-    "id": "bp-call-assistant",
-    "type": "blueprint",
-    "name": "Automated phone calls blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
-    "agent": "relay",
-    "solutions": [
+      "slow-replies",
       "call-assistant"
     ],
     "tools": [
-      "Zoho CRM",
-      "Gmail",
-      "Calendly"
+      "ElevenLabs",
+      "Vobiz",
+      "Meta WhatsApp",
+      "SIP Trunk",
+      "CRM APIs",
+      "Framer"
     ],
-    "description": "The complete system for automated phone calls: agents, workflows, approval steps and setup packs.",
+    "description": "Automate customer interactions with intelligent voice agents that handle inbound calls, outbound enquiries and WhatsApp conversations while keeping customer information connected to your CRM.",
     "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
+      "AI-powered inbound voice agent",
+      "AI-powered outbound calling workflow",
+      "Natural voice conversations",
+      "WhatsApp AI conversation integration",
+      "Telephony and SIP integration",
+      "Call transcripts and conversation history",
+      "CRM integration and call logging",
+      "Website conversational AI widget"
     ]
   },
   {
-    "id": "bp-meeting-notes",
-    "type": "blueprint",
-    "name": "Meeting notes and follow-ups blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
-    "agent": "quill",
+    "id": "sk-lead-qualifier",
+    "type": "skill",
+    "name": "Lead qualifier",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
+    "agent": "relay",
     "solutions": [
-      "meeting-notes"
+      "leads-go-cold"
     ],
     "tools": [
-      "Meta Business Suite",
-      "Canva",
-      "Google Drive"
+      "Claude"
     ],
-    "description": "The complete system for meeting notes and follow-ups: agents, workflows, approval steps and setup packs.",
+    "description": "Identify high-potential customers by analyzing travel enquiries and classifying leads based on their sales potential.",
     "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
+      "Customer enquiry analysis",
+      "Hot, Warm and Cold lead classification",
+      "Lead prioritization for sales teams"
     ]
   },
   {
-    "id": "bp-design-intake",
-    "type": "blueprint",
-    "name": "Design request intake blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
+    "id": "sk-enquiry-summarizer",
+    "type": "skill",
+    "name": "Travel enquiry summarizer",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
+    "agent": "relay",
+    "solutions": [
+      "leads-go-cold"
+    ],
+    "tools": [
+      "Claude"
+    ],
+    "description": "Turn detailed customer enquiries into clear, structured summaries that help sales teams quickly understand travel requirements.",
+    "includes": [
+      "Customer requirement analysis",
+      "Structured travel enquiry summaries",
+      "Concise customer context for sales teams"
+    ]
+  },
+  {
+    "id": "sk-closing-strategy",
+    "type": "skill",
+    "name": "Sales closing strategy writer",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
+    "agent": "relay",
+    "solutions": [
+      "leads-go-cold"
+    ],
+    "tools": [
+      "Claude"
+    ],
+    "description": "Create personalized sales strategies based on customer requirements to help your team approach sales conversations more effectively.",
+    "includes": [
+      "Customer requirement analysis",
+      "Personalized sales strategy drafts",
+      "Suggested sales closing approaches"
+    ]
+  },
+  {
+    "id": "sk-topic-researcher",
+    "type": "skill",
+    "name": "Content topic researcher",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
     "agent": "scout",
     "solutions": [
-      "design-intake"
+      "consistent-posting"
     ],
     "tools": [
-      "Google Search",
-      "Meta Ad Library",
-      "LinkedIn"
+      "Claude",
+      "Web Search"
     ],
-    "description": "The complete system for design request intake: agents, workflows, approval steps and setup packs.",
+    "description": "Discover relevant content ideas and research opportunities aligned with your business, target audience and marketing goals.",
     "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
+      "Business-focused topic research",
+      "Relevant and trending content ideas",
+      "Ranked topic recommendations",
+      "Supporting research and topic insights"
     ]
   },
   {
-    "id": "bp-asset-variants",
-    "type": "blueprint",
-    "name": "Asset resizing and variants blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
-    "agent": "reel",
-    "solutions": [
-      "asset-variants"
-    ],
-    "tools": [
-      "CapCut",
-      "Premiere Pro",
-      "Descript"
-    ],
-    "description": "The complete system for asset resizing and variants: agents, workflows, approval steps and setup packs.",
-    "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
-    ]
-  },
-  {
-    "id": "bp-design-qa",
-    "type": "blueprint",
-    "name": "Design QA and handoff blueprint",
-    "price": 1500,
-    "unit": "one-time",
-    "priceStatus": "published",
-    "agent": "beacon",
-    "solutions": [
-      "design-qa"
-    ],
-    "tools": [
-      "Google Search Console",
-      "Google Analytics",
-      "WordPress"
-    ],
-    "description": "The complete system for design qa and handoff: agents, workflows, approval steps and setup packs.",
-    "includes": [
-      "System design and flow diagrams",
-      "Step-by-step setup guide",
-      "n8n and Zapier packs",
-      "Claude skills and OpenAI prompts",
-      "Vibe-coding pack for custom screens"
-    ]
-  },
-  {
-    "id": "sk-brand-voice",
+    "id": "sk-seo-blog-writer",
     "type": "skill",
-    "name": "Brand voice writer",
-    "price": 79,
-    "unit": "one-time",
-    "priceStatus": "placeholder",
+    "name": "SEO blog writer",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
+    "agent": "quill",
+    "solutions": [
+      "consistent-posting",
+      "found-online"
+    ],
+    "tools": [
+      "Claude"
+    ],
+    "description": "Turn selected topics into structured, search-optimized blog articles that align with your brand voice and audience requirements.",
+    "includes": [
+      "SEO-focused blog drafts",
+      "Structured article headings and content",
+      "Brand-aligned writing",
+      "SEO, AEO and GEO optimization guidance"
+    ]
+  },
+  {
+    "id": "sk-content-auditor",
+    "type": "skill",
+    "name": "Content quality auditor",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
+    "agent": "quill",
+    "solutions": [
+      "consistent-posting",
+      "found-online"
+    ],
+    "tools": [
+      "Claude"
+    ],
+    "description": "Review blog content for quality, clarity, brand consistency and search optimization before publication.",
+    "includes": [
+      "Content quality assessment",
+      "Editorial and accuracy review",
+      "SEO, AEO and GEO evaluation",
+      "Actionable improvement recommendations"
+    ]
+  },
+  {
+    "id": "sk-social-content",
+    "type": "skill",
+    "name": "Social media content creator",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
+    "agent": "quill",
+    "solutions": [
+      "consistent-posting"
+    ],
+    "tools": [
+      "Claude"
+    ],
+    "description": "Transform existing blog articles into engaging social media content tailored to different platforms and audiences.",
+    "includes": [
+      "Blog-to-social content repurposing",
+      "LinkedIn post drafts",
+      "Instagram caption drafts",
+      "Platform-specific content suggestions",
+      "Social media carousel content"
+    ]
+  },
+  {
+    "id": "sk-brand-visual",
+    "type": "skill",
+    "name": "Brand visual designer",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
     "agent": "quill",
     "solutions": [
       "consistent-posting",
@@ -597,481 +380,190 @@ export const items = [
     "tools": [
       "Claude"
     ],
-    "description": "Teaches Claude your tone from five examples, then writes posts and emails that sound like you.",
+    "description": "Create visual content concepts that complement your marketing content and align with your brand identity.",
     "includes": [
-      "Claude skill file",
-      "Voice worksheet",
-      "10 example prompts"
+      "Brand-aligned visual concepts",
+      "Blog cover design briefs",
+      "Social media visual suggestions",
+      "Image generation prompts",
+      "Creative direction for marketing visuals"
     ]
   },
   {
-    "id": "sk-competitor-brief",
+    "id": "sk-weekly-content-review",
     "type": "skill",
-    "name": "Competitor weekly brief",
-    "price": 49,
-    "unit": "one-time",
-    "priceStatus": "placeholder",
-    "agent": "scout",
+    "name": "Weekly content reviewer",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
+    "agent": "quill",
     "solutions": [
-      "prospecting",
       "consistent-posting"
-    ],
-    "tools": [
-      "Claude",
-      "Google Sheets"
-    ],
-    "description": "A one-page weekly brief on what competitors changed, with three things worth acting on.",
-    "includes": [
-      "Claude skill file",
-      "Brief template",
-      "Competitor tracking sheet"
-    ]
-  },
-  {
-    "id": "sk-aeo-audit",
-    "type": "skill",
-    "name": "AI answer visibility audit",
-    "price": 99,
-    "unit": "one-time",
-    "priceStatus": "placeholder",
-    "agent": "beacon",
-    "solutions": [
-      "found-online",
-      "confusing-site"
-    ],
-    "tools": [
-      "Claude",
-      "Google Search Console"
-    ],
-    "description": "Checks how your business shows up in AI assistant answers and drafts fixes.",
-    "includes": [
-      "Claude skill file",
-      "Audit checklist",
-      "Answer-section templates"
-    ]
-  },
-  {
-    "id": "sk-lead-qualifier",
-    "type": "skill",
-    "name": "Lead qualifier",
-    "price": 69,
-    "unit": "one-time",
-    "priceStatus": "placeholder",
-    "agent": "relay",
-    "solutions": [
-      "leads-go-cold",
-      "prospecting"
-    ],
-    "tools": [
-      "Claude",
-      "Zoho CRM"
-    ],
-    "description": "Scores new leads against your best clients and writes the first reply.",
-    "includes": [
-      "Claude skill file",
-      "Scoring rubric",
-      "Reply templates"
-    ]
-  },
-  {
-    "id": "sk-safety-checklist",
-    "type": "skill",
-    "name": "Agent safety checklist",
-    "price": 59,
-    "unit": "one-time",
-    "priceStatus": "placeholder",
-    "agent": "sage",
-    "solutions": [
-      "is-it-safe",
-      "review-my-agent"
     ],
     "tools": [
       "Claude"
     ],
-    "description": "Runs an agent through privacy, safety and human-in-the-loop checks and writes a plain report.",
+    "description": "Review your weekly content activities and available performance information to identify opportunities for improving your content strategy.",
     "includes": [
-      "Claude skill file",
-      "40-point checklist",
-      "Report template"
-    ]
-  },
-  {
-    "id": "sk-proposal-writer",
-    "type": "skill",
-    "name": "Proposal writer",
-    "price": 89,
-    "unit": "one-time",
-    "priceStatus": "placeholder",
-    "agent": "quill",
-    "solutions": [
-      "leads-go-cold",
-      "manual-onboarding"
-    ],
-    "tools": [
-      "Claude",
-      "Google Docs"
-    ],
-    "description": "Turns call notes into a clean proposal in your format.",
-    "includes": [
-      "Claude skill file",
-      "Proposal template",
-      "Pricing table block"
-    ]
-  },
-  {
-    "id": "sk-weekly-report",
-    "type": "skill",
-    "name": "Weekly ops report",
-    "price": 49,
-    "unit": "one-time",
-    "priceStatus": "placeholder",
-    "agent": "relay",
-    "solutions": [
-      "admin-overload"
-    ],
-    "tools": [
-      "Claude",
-      "Google Sheets"
-    ],
-    "description": "Pulls numbers from your sheets and writes a short Monday report.",
-    "includes": [
-      "Claude skill file",
-      "Report layout",
-      "Sheet connector guide"
+      "Weekly content review",
+      "Content performance insights based on supplied data",
+      "Content improvement recommendations",
+      "Suggestions for upcoming content topics"
     ]
   },
   {
     "id": "au-lead-router",
     "type": "auto",
     "name": "Lead router",
-    "price": 249,
-    "unit": "one-time",
-    "priceStatus": "placeholder",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
     "agent": "relay",
     "solutions": [
       "leads-go-cold"
     ],
     "tools": [
-      "n8n",
-      "Zoho CRM",
-      "Gmail"
+      "XVOX Travel CRM"
     ],
-    "description": "Catches every enquiry, logs it in the CRM and sends the first reply.",
+    "description": "Automatically organize domestic and international travel enquiries and direct them to the appropriate sales team, reducing manual lead assignment.",
     "includes": [
-      "n8n workflow",
-      "Zapier version",
-      "Setup video"
+      "Travel enquiry classification",
+      "Domestic and international lead routing",
+      "Sales team assignment workflow",
+      "Centralized lead distribution"
     ]
   },
   {
-    "id": "au-invoice-reminders",
+    "id": "au-blog-drafting",
     "type": "auto",
-    "name": "Invoice reminders",
-    "price": 199,
-    "unit": "one-time",
-    "priceStatus": "placeholder",
-    "agent": "relay",
-    "solutions": [
-      "admin-overload"
-    ],
-    "tools": [
-      "Zapier",
-      "Zoho Books",
-      "Gmail"
-    ],
-    "description": "Polite reminders before and after due dates, and a weekly list of what is late. No AI needed.",
-    "includes": [
-      "Zapier workflow",
-      "Email templates",
-      "Setup guide"
-    ]
-  },
-  {
-    "id": "au-crm-sync",
-    "type": "auto",
-    "name": "CRM and projects sync",
-    "price": 299,
-    "unit": "one-time",
-    "priceStatus": "placeholder",
-    "agent": "sage",
-    "solutions": [
-      "tools-dont-talk"
-    ],
-    "tools": [
-      "n8n",
-      "Zoho CRM",
-      "monday.com"
-    ],
-    "description": "Keeps clients and projects in step between your CRM and monday.com. Plain automation.",
-    "includes": [
-      "n8n workflow",
-      "Field mapping sheet",
-      "Error alerts"
-    ]
-  },
-  {
-    "id": "au-social-scheduler",
-    "type": "auto",
-    "name": "Social scheduler",
-    "price": 199,
-    "unit": "one-time",
-    "priceStatus": "placeholder",
+    "name": "Scheduled blog drafting",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
     "agent": "quill",
     "solutions": [
       "consistent-posting"
     ],
     "tools": [
-      "Zapier",
-      "Meta Business Suite",
-      "Notion"
+      "Claude Cowork",
+      "Claude Scheduling"
     ],
-    "description": "Moves approved posts from your content calendar to Facebook and Instagram on schedule.",
+    "description": "Create blog content consistently with scheduled AI-powered writing workflows, without manually starting the content creation process every time.",
     "includes": [
-      "Zapier workflow",
-      "Notion calendar",
-      "Setup guide"
+      "Recurring blog creation workflow",
+      "Configurable content instructions",
+      "Scheduled AI content generation",
+      "Blog drafts for human review"
     ]
   },
   {
-    "id": "au-ticket-triage",
+    "id": "au-blog-automation",
     "type": "auto",
-    "name": "Ticket triage",
-    "price": 249,
-    "unit": "one-time",
-    "priceStatus": "placeholder",
-    "agent": "relay",
+    "name": "Complete blog automation",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
+    "agent": "quill",
+    "supportAgent": "scout",
     "solutions": [
-      "slow-replies"
+      "consistent-posting",
+      "found-online"
     ],
     "tools": [
-      "n8n",
-      "Gmail",
+      "Claude",
+      "Google Drive",
+      "Google Docs",
       "Slack"
     ],
-    "description": "Sorts incoming questions by urgency and sends the urgent ones to Slack.",
+    "description": "Bring topic research, blog writing, content quality checks and social media content preparation into one connected AI workflow with human approval checkpoints.",
     "includes": [
-      "n8n workflow",
-      "Urgency rules",
-      "Slack alerts"
+      "Complete content workflow orchestration",
+      "Business and brand configuration",
+      "Topic research and recommendations",
+      "SEO-focused blog writing workflow",
+      "Content quality review and improvement",
+      "Social media content preparation",
+      "Brand visual concepts and design briefs",
+      "CMS-ready content preparation",
+      "Human review and approval checkpoints",
+      "Content organization in Google Drive"
+    ]
+  },
+  {
+    "id": "au-sales-automation",
+    "type": "auto",
+    "name": "AI sales automation",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
+    "agent": "relay",
+    "solutions": [
+      "leads-go-cold",
+      "call-assistant"
+    ],
+    "tools": [
+      "ElevenLabs",
+      "Vobiz",
+      "Meta WhatsApp",
+      "CRM APIs"
+    ],
+    "description": "Handle customer enquiries and sales conversations with AI voice agents that make and receive calls, communicate with customers and connect conversation information to your lead management system.",
+    "includes": [
+      "AI-powered inbound calling",
+      "AI-powered outbound sales calling",
+      "Natural voice conversations",
+      "Customer enquiry handling",
+      "AI-powered WhatsApp conversations",
+      "Call transcripts and conversation history",
+      "CRM integration and call logging",
+      "Centralized customer interaction management"
     ]
   },
   {
     "id": "tl-lead-inbox",
     "type": "tool",
     "name": "Lead inbox",
-    "price": 29,
-    "unit": "/month",
-    "priceStatus": "placeholder",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
     "agent": "relay",
     "solutions": [
-      "leads-go-cold",
-      "prospecting"
+      "leads-go-cold"
     ],
     "tools": [
-      "Web app"
+      "XVOX Travel CRM",
+      "Web Browser"
     ],
-    "description": "One screen for every lead, its status and what Relay did. Built for small teams.",
+    "description": "Manage customer enquiries, track sales stages and access follow-up information from one centralized interface.",
     "includes": [
-      "Hosted web app",
-      "Up to 5 users",
-      "Email support"
+      "Centralized customer lead view",
+      "Sales pipeline management",
+      "Follow-up reminders",
+      "Call and WhatsApp conversation history"
     ]
   },
   {
-    "id": "tl-brand-kit",
+    "id": "tl-sales-dashboard",
     "type": "tool",
-    "name": "Brand kit studio",
-    "price": 19,
-    "unit": "/month",
-    "priceStatus": "placeholder",
-    "agent": "quill",
-    "solutions": [
-      "inconsistent-brand",
-      "consistent-posting"
-    ],
-    "tools": [
-      "Web app"
-    ],
-    "description": "Stores your colors, fonts and voice so every agent and teammate stays on brand.",
-    "includes": [
-      "Hosted web app",
-      "Asset library",
-      "Voice profile"
-    ]
-  },
-  {
-    "id": "tl-agent-monitor",
-    "type": "tool",
-    "name": "Agent monitor",
-    "price": 49,
-    "unit": "/month",
-    "priceStatus": "placeholder",
-    "agent": "sage",
-    "solutions": [
-      "is-it-safe",
-      "review-my-agent"
-    ],
-    "tools": [
-      "Web app"
-    ],
-    "description": "Shows what each agent did, what it could see and anything Sage flagged.",
-    "includes": [
-      "Hosted web app",
-      "Weekly safety report",
-      "Alert rules"
-    ]
-  },
-  {
-    "id": "sk-video-script",
-    "type": "skill",
-    "name": "Short video scriptwriter",
-    "price": 59,
-    "unit": "one-time",
-    "priceStatus": "placeholder",
-    "agent": "quill",
-    "solutions": [
-      "video-content"
-    ],
-    "tools": [
-      "Claude"
-    ],
-    "description": "Writes hooks and 30-second scripts from one idea or a blog post.",
-    "includes": [
-      "Claude skill file",
-      "Hook formulas",
-      "Script template"
-    ]
-  },
-  {
-    "id": "au-clip-cutter",
-    "type": "auto",
-    "name": "Long-to-short clip cutter",
-    "price": 249,
-    "unit": "one-time",
-    "priceStatus": "placeholder",
-    "agent": "reel",
-    "solutions": [
-      "video-content"
-    ],
-    "tools": [
-      "n8n",
-      "Descript",
-      "Google Drive"
-    ],
-    "description": "Drops long recordings into a folder and gets back short clips ready for review.",
-    "includes": [
-      "n8n workflow",
-      "Descript setup",
-      "Review checklist"
-    ]
-  },
-  {
-    "id": "tl-caption-studio",
-    "type": "tool",
-    "name": "Caption studio",
-    "price": 25,
-    "unit": "/month",
-    "priceStatus": "placeholder",
-    "agent": "reel",
-    "solutions": [
-      "video-content"
-    ],
-    "tools": [
-      "Web app"
-    ],
-    "description": "Brand-styled captions and every aspect ratio from one upload.",
-    "includes": [
-      "Hosted web app",
-      "Caption styles",
-      "Export presets"
-    ]
-  },
-  {
-    "id": "tp-content-calendar",
-    "type": "tpl",
-    "name": "Content calendar",
-    "price": 29,
-    "unit": "one-time",
-    "priceStatus": "placeholder",
-    "agent": "quill",
-    "solutions": [
-      "consistent-posting"
-    ],
-    "tools": [
-      "Notion",
-      "Google Sheets"
-    ],
-    "description": "A 12-week calendar with post types, approvals and a weekly rhythm.",
-    "includes": [
-      "Notion template",
-      "Sheets version",
-      "Posting guide"
-    ]
-  },
-  {
-    "id": "tp-onboarding-portal",
-    "type": "tpl",
-    "name": "Client onboarding portal",
-    "price": 99,
-    "unit": "one-time",
-    "priceStatus": "placeholder",
+    "name": "Sales performance dashboard",
+    "price": null,
+    "unit": null,
+    "priceStatus": "unpriced",
     "agent": "relay",
     "solutions": [
-      "manual-onboarding"
+      "reporting"
     ],
     "tools": [
-      "Notion",
-      "Typeform"
+      "XVOX Travel CRM",
+      "Excel",
+      "CSV"
     ],
-    "description": "A client-facing checklist with forms, documents and progress in one place.",
+    "description": "Track sales activities, monitor team performance and understand how leads progress through your sales pipeline.",
     "includes": [
-      "Notion portal",
-      "Intake form",
-      "Welcome emails"
-    ]
-  },
-  {
-    "id": "tp-design-system",
-    "type": "tpl",
-    "name": "Design system starter",
-    "price": 99,
-    "unit": "one-time",
-    "priceStatus": "placeholder",
-    "agent": "beacon",
-    "solutions": [
-      "confusing-site",
-      "inconsistent-brand"
-    ],
-    "tools": [
-      "Figma",
-      "Webflow"
-    ],
-    "description": "Colors, type, spacing and core components to rebuild your site on.",
-    "includes": [
-      "Figma library",
-      "Webflow style guide",
-      "Usage notes"
-    ]
-  },
-  {
-    "id": "tp-ai-policy",
-    "type": "tpl",
-    "name": "AI use policy",
-    "price": 49,
-    "unit": "one-time",
-    "priceStatus": "placeholder",
-    "agent": "sage",
-    "solutions": [
-      "is-it-safe"
-    ],
-    "tools": [
-      "Google Docs"
-    ],
-    "description": "A plain-language policy for how your team and your agents use AI.",
-    "includes": [
-      "Policy document",
-      "Staff one-pager",
-      "Review checklist"
+      "Sales team performance analytics",
+      "Lead pipeline overview",
+      "Lead progression insights",
+      "Excel and CSV data exports"
     ]
   }
 ];

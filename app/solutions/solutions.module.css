@@ -81,16 +81,12 @@
 .departmentGrid,
 .market,
 .buying,
-.comparison,
-.facts,
 .faq {
   display: grid;
   gap: 10px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.comparison,
-.facts,
 .faq {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -160,9 +156,7 @@
 
 .workTabs [role="tabpanel"],
 .flowFooter,
-.checklist,
-.facts p,
-.comparison ul {
+.checklist {
   margin-block-start: 10px;
 }
 
@@ -208,7 +202,6 @@
   object-fit: contain;
 }
 
-.comparison ul,
 .checklist ul,
 .sourceNote ul {
   padding-inline-start: 1.25em;
@@ -233,7 +226,6 @@
 }
 
 .sourceNote a,
-.facts a,
 .unsure a,
 .crumbs a {
   text-decoration: underline;
@@ -259,8 +251,6 @@
   .departmentGrid,
   .market,
   .buying,
-  .comparison,
-  .facts,
   .faq {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -350,33 +340,6 @@
 
 .departmentCard h3 {
   font-size: clamp(22px, 2.2vw, 28px);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-}
-
-.comparison > :last-child {
-  background: var(--color-dark) !important; /* the shared card sets its tint inline */
-  color: var(--color-on-dark);
-}
-
-.comparison h3 {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  opacity: 0.65;
-}
-
-.facts h3 {
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-}
-
-.facts + * h3 {
-  font-size: 24px;
   line-height: 1.04;
   letter-spacing: -0.03em;
 }

@@ -140,13 +140,15 @@ function PopupBody({ agent, onClose, initialTab }) {
               <Arrow />
             </Link>
           ))}
-          <Link href={`/marketplace?agent=${agent.id}`} onClick={onClose}>
-            <span>
-              <small>{t.marketplace}</small>
-              {fill(t.marketplaceCount, { count: agentItems.length })}
-            </span>
-            <Arrow />
-          </Link>
+          {agentItems.length ? (
+            <Link href={`/marketplace?agent=${agent.id}`} onClick={onClose}>
+              <span>
+                <small>{t.marketplace}</small>
+                {fill(t.marketplaceCount, { count: agentItems.length })}
+              </span>
+              <Arrow />
+            </Link>
+          ) : null}
         </div>
       ),
     },

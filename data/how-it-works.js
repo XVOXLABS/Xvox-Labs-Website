@@ -31,6 +31,7 @@ export const models = [
 ];
 
 // `preset: true` (prototype slot flag, restored Nov 24, 2026): the agent is already on this job and locked ("Included").
+// MARKET-1 (Dec 4, 2026): a mission without a matching product in the marketplace has no `blueprint`.
 export const missions = [
   {
     "id": "marketing",
@@ -40,7 +41,7 @@ export const missions = [
       "consistent-posting",
       "found-online"
     ],
-    "blueprint": "bp-consistent-posting",
+    "blueprint": "bp-blog-content",
     "slots": [
       {
         "job": "Research the market",
@@ -81,7 +82,7 @@ export const missions = [
       "leads-go-cold",
       "prospecting"
     ],
-    "blueprint": "bp-leads-go-cold",
+    "blueprint": "bp-lead-management",
     "slots": [
       {
         "job": "Find the right prospects",
@@ -114,7 +115,6 @@ export const missions = [
     "solutions": [
       "video-content"
     ],
-    "blueprint": "bp-video-content",
     "slots": [
       {
         "job": "Spot what is trending",
@@ -154,7 +154,7 @@ export const missions = [
       "slow-replies",
       "manual-onboarding"
     ],
-    "blueprint": "bp-slow-replies",
+    "blueprint": "bp-voice-engagement",
     "slots": [
       {
         "job": "Answer common questions",
@@ -188,7 +188,6 @@ export const missions = [
       "is-it-safe",
       "review-my-agent"
     ],
-    "blueprint": "bp-is-it-safe",
     "slots": [
       {
         "job": "Check data access",

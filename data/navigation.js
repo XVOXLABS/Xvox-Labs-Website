@@ -1,4 +1,5 @@
 // Dec 3, 2026 (owner): Xvox Studio links open the official site, https://xvoxstudio.com/ (STUDIO-1).
+// Dec 4, 2026 (owner, LEGAL-1): the footer link "Privacy and terms" is now "Privacy Policy" and "Terms & Conditions".
 // Extracted verbatim from the Xvox Labs HTML prototype v5 (index.html).
 // Do not reword, shorten or remove content without approval (see BUILD_PLAN.md).
 // Text blocks in prototype order. href = new route; prototypeHref = original hash link.
@@ -678,9 +679,14 @@ export const footer = [
   },
   {
     "tag": "a",
-    "text": "Privacy and terms",
+    "text": "Privacy Policy",
     "href": "/privacy",
     "prototypeHref": "#privacy"
+  },
+  {
+    "tag": "a",
+    "text": "Terms & Conditions",
+    "href": "/terms"
   },
   {
     "tag": "span",

@@ -7,6 +7,9 @@
 // Approved change (owner, Nov 27, 2026; CLAUDE.md REF-15): “Recommended pieces glow green.” now reads
 // “Recommended pieces are highlighted in orange.”
 
+// Approved change (owner, Dec 4, 2026; CLAUDE.md BUILD-1): the two "Or start complete" buttons are renamed
+// "Marketplace" (opens /marketplace) and "Ask Vox".
+
 export const page = {
   "prototypeRoute": "#build",
   "route": "/build",
@@ -263,13 +266,13 @@ export const page = {
         },
         {
           "tag": "a.btn",
-          "text": "Marketing team in a box ↗",
-          "href": "/solutions/marketing-team",
+          "text": "Marketplace ↗",
+          "href": "/marketplace",
           "prototypeHref": "#solution-marketing-team"
         },
         {
           "tag": "button.btn",
-          "text": "Ask Vox which pieces I need →"
+          "text": "Ask Vox"
         }
       ]
     },

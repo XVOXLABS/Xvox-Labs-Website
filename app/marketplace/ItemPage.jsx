@@ -23,6 +23,7 @@ export default function ItemPage({ entry }) {
   const item = entry.record;
   const type = itemTypes[item.type];
   const agent = agents.find(({ id }) => id === item.agent);
+  const support = agents.find(({ id }) => id === item.supportAgent);
   const nav = sectionBlocks(entry, 0);
   const main = sectionBlocks(entry, 1);
   const fits = sectionBlocks(entry, 2);
@@ -87,7 +88,12 @@ export default function ItemPage({ entry }) {
             <div className={styles.links}>
               {agent ? (
                 <Link href={`/how-it-works/agents/${agent.id}`}>
-                  <span><small>{T.agentLabel}</small>{agent.name} · {agent.role}</span><Arrow />
+                  <span><small>{T.agentLabel}</small>{agent.name} · {item.agentRole ?? agent.role}</span><Arrow />
+                </Link>
+              ) : null}
+              {support ? (
+                <Link href={`/how-it-works/agents/${support.id}`}>
+                  <span><small>{T.supportAgentLabel}</small>{support.name} · {support.role}</span><Arrow />
                 </Link>
               ) : null}
               {item.solutions.map((slug) => (

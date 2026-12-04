@@ -8,6 +8,7 @@ import Frame from "@/components/ui/Frame/Frame";
 import Price from "@/components/ui/Price/Price";
 import Section from "@/components/ui/Section/Section";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
+import { areaDetails, serviceDetails } from "@/data/serviceDetails";
 import { pricingDisplay } from "@/data/pricing";
 import { askVox } from "@/data/site";
 import { areasInOrder, safeReview as safe, servicesForArea, servicesText as T } from "@/data/servicesPages";
@@ -138,7 +139,7 @@ export function Area({ entry }) {
       <Section className={styles.areaHero}>
         <div>
           <Breadcrumbs items={[categoryLabel, { text: area.name }]} />
-          <SectionHeader level={1} title={area.name} lead={<>{area.line} {lead}</>}
+          <SectionHeader level={1} title={area.name} lead={<>{area.line} {areaDetails[area.id]} {lead}</>}
             action={isAI ? null : (
               <div className={styles.actions}>
                 <ServiceBooking href={book.href} about={area.name} path={T.bookPath}>{book.text}</ServiceBooking>
@@ -254,7 +255,7 @@ function ServiceSection({ entry, category, level }) {
           <p className={styles.serviceCategory}>{category}</p>
           <Title id={headingId} className={styles.serviceTitle}>{service.title}</Title>
           <p className={styles.serviceSummary}>{service.summary}</p>
-          <p className={styles.muted}>{service.description}</p>
+          <p className={styles.muted}>{service.description} {serviceDetails[service.id]}</p>
           <div className={styles.deliverables}>
             <Label className={styles.panelLabel}>{T.deliverables}</Label>
             <ul className={styles.activities} role="list">

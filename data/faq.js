@@ -29,6 +29,6 @@ export const faq = [
   },
   {
     "question": "Will you always use AI?",
-    "answer": "No. When plain automation between your tools is enough, we say so, and several marketplace packs use no AI at all."
+    "answer": "No. When plain automation between your tools is enough, we say so."
   }
 ];

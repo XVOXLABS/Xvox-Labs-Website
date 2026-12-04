@@ -4,19 +4,22 @@
 
 .complete.complete {
   display: grid;
-  gap: 20px;
+  gap: 8px;
   justify-items: center;
-  padding: clamp(16px, 3vw, 30px);
+  padding: 8px;
 }
 
+/* The box has the picture's own shape (1100 x 471), so it fills the frame with nothing trimmed. */
 .image {
   position: relative;
-  width: min(100%, 640px);
-  aspect-ratio: 16 / 9;
+  width: 100%;
+  aspect-ratio: 1100 / 471;
+  overflow: hidden;
+  border-radius: var(--radius-card);
 }
 
 .image img {
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .actions {
@@ -24,6 +27,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
+  padding: 12px 8px;
 }
 
 .actions :is(a, button) {
