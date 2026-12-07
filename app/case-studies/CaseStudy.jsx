@@ -12,6 +12,7 @@ import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
 import { caseStudies, caseStudyText as T } from "@/data/caseStudies";
 import { items } from "@/data/marketplace";
 import { projects } from "@/data/projects";
+import Timeline from "./Timeline";
 import ProjectPreviews from "@/app/solutions/ProjectPreviews";
 import { projectScenes } from "@/app/solutions/ProjectScenes";
 import styles from "./caseStudy.module.css";
@@ -133,18 +134,13 @@ export default function CaseStudy({ study }) {
             <SectionHeader size="h2" eyebrow={T.flowLabel} title={T.flowTitle} />
             <Steps items={d.flow} />
           </Section>
-
-          <Section className={styles.following}>
-            <SectionHeader size="h2" eyebrow={T.buildLabel} title={T.buildTitle} />
-            <Steps items={d.build} />
-          </Section>
         </>
       ) : null}
 
       {study.process?.length ? (
         <Section className={styles.following}>
           <SectionHeader size="h2" eyebrow={T.processLabel} title={T.processTitle} />
-          <Steps items={study.process} />
+          <Timeline items={study.process} />
         </Section>
       ) : null}
 

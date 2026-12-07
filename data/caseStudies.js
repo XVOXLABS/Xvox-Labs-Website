@@ -14,6 +14,7 @@ export const caseStudyText = {
   finalTitle: "Final design",
   moreTitle: "More case studies",
   view: "View case study",
+  completed: "Completed",
   challengeLabel: "The challenge",
   processLabel: "Process",
   processTitle: "Process, week by week",
@@ -28,8 +29,6 @@ export const caseStudyText = {
   pageTitle: "Home page, section by section",
   flowLabel: "User flow",
   flowTitle: "From first visit to enquiry.",
-  buildLabel: "How we built it",
-  buildTitle: "From plan to live website.",
   draftNote: "Planning, structure and flow are drafted from the live website and await the owner's review.",
   relatedEyebrow: "Related",
   relatedTitle: "Pieces of this, ready to download.",
@@ -66,22 +65,66 @@ export const caseStudies = [
       {
         "label": "Week 1",
         "title": "Discovery and content mapping",
-        "text": "Map destinations, package types, group tours and visa services into the site structure and agree the enquiry routes."
+        "text": "Map destinations, package types, group tours and visa services into the site structure and agree the enquiry routes.",
+        "points": [
+          "Listed destinations, package types and services",
+          "Grouped tours into domestic, international and group",
+          "Agreed the visa and enquiry routes",
+          "Chose which packages lead the home page"
+        ],
+        "outputs": [
+          "Content map",
+          "Package types",
+          "Enquiry routes"
+        ]
       },
       {
         "label": "Week 2",
         "title": "Wireframes and package card",
-        "text": "Lay out the home page sections and design the package card that repeats across the site."
+        "text": "Lay out the home page sections and design the package card that repeats across the site.",
+        "points": [
+          "Sketched the home page as browse sections",
+          "Designed one package card for reuse",
+          "Planned destination and visa pages",
+          "Set the navigation and footer links"
+        ],
+        "outputs": [
+          "Wireframes",
+          "Package card",
+          "Navigation"
+        ]
       },
       {
         "label": "Week 3",
         "title": "Visual design and pages",
-        "text": "Apply the photography-led style to the home, destination, visa and blog pages."
+        "text": "Apply the photography-led style to the home, destination, visa and blog pages.",
+        "points": [
+          "Applied photography-led styling",
+          "Designed destination, visa and blog pages",
+          "Set type, colour and spacing",
+          "Reviewed the pages together"
+        ],
+        "outputs": [
+          "Home page",
+          "Destination pages",
+          "Visa page"
+        ]
       },
       {
         "label": "Week 4",
         "title": "Build, responsive check and handover",
-        "text": "Build the pages, check them on desktop, tablet and phone, and hand over the live website."
+        "text": "Build the pages, check them on desktop, tablet and phone, and hand over the live website.",
+        "points": [
+          "Built pages and reusable components",
+          "Checked desktop, tablet and phone",
+          "Tested links and enquiry routes",
+          "Handed over the live website"
+        ],
+        "outputs": [
+          "Live website",
+          "Responsive check",
+          "Handover"
+        ]
       }
     ],
     details: {
@@ -146,24 +189,6 @@ export const caseStudies = [
           "text": "Contact details and the enquiry route stay one click away; visa applications have their own entry."
         }
       ],
-      "build": [
-        {
-          "title": "Structure and wireframes",
-          "text": "The destination, package and service categories were mapped into the navigation, then the home page was laid out as a sequence of browse sections."
-        },
-        {
-          "title": "Visual design",
-          "text": "Photography-led sections and one repeating package card keep a long catalogue easy to scan."
-        },
-        {
-          "title": "Pages and components",
-          "text": "Package cards, destination tiles, the visa section and the blog preview were built as reusable blocks."
-        },
-        {
-          "title": "Responsive build and check",
-          "text": "Layouts were arranged for desktop, tablet and phone, with the contact route reachable on every screen."
-        }
-      ]
     },
     related: ["bp-travel-planning", "sk-enquiry-summarizer"],
   },
@@ -193,22 +218,66 @@ export const caseStudies = [
       {
         "label": "Week 1",
         "title": "Discovery and message mapping",
-        "text": "Order the story from problem to solution to proof and decide what belongs on the Product, Innovation and Team pages."
+        "text": "Order the story from problem to solution to proof and decide what belongs on the Product, Innovation and Team pages.",
+        "points": [
+          "Defined the story from problem to proof",
+          "Listed the product capabilities to explain",
+          "Decided what belongs on each page",
+          "Agreed the demo request path"
+        ],
+        "outputs": [
+          "Message map",
+          "Page list",
+          "Demo path"
+        ]
       },
       {
         "label": "Week 2",
         "title": "Structure and wireframes",
-        "text": "Lay out the product, innovation and team pages and the Book a Demo path."
+        "text": "Lay out the product, innovation and team pages and the Book a Demo path.",
+        "points": [
+          "Sketched product, innovation and team pages",
+          "Ordered sections from problem to solution",
+          "Planned the Book a Demo button placement",
+          "Set the navigation"
+        ],
+        "outputs": [
+          "Wireframes",
+          "Page structure",
+          "Navigation"
+        ]
       },
       {
         "label": "Week 3",
         "title": "Visual design and sections",
-        "text": "Design the capability sections, partner logos, article cards and team profiles in one technology-focused style."
+        "text": "Design the capability sections, partner logos, article cards and team profiles in one technology-focused style.",
+        "points": [
+          "Designed capability and AI sections",
+          "Added partner logos and article cards",
+          "Designed team profiles",
+          "Kept one technology-focused style"
+        ],
+        "outputs": [
+          "Capability sections",
+          "Article cards",
+          "Team profiles"
+        ]
       },
       {
         "label": "Week 4",
         "title": "Build, responsive check and handover",
-        "text": "Build the pages, simplify dense sections for smaller screens and hand over the live website."
+        "text": "Build the pages, simplify dense sections for smaller screens and hand over the live website.",
+        "points": [
+          "Built the pages and sections",
+          "Simplified dense sections for small screens",
+          "Tested links and the demo button",
+          "Handed over the live website"
+        ],
+        "outputs": [
+          "Live website",
+          "Responsive check",
+          "Handover"
+        ]
       }
     ],
     details: {
@@ -265,24 +334,6 @@ export const caseStudies = [
           "text": "The Book a Demo button stays in the header, so the next step is always visible."
         }
       ],
-      "build": [
-        {
-          "title": "Message and structure",
-          "text": "Product, innovation and team content were separated into three main pages so each audience finds its part."
-        },
-        {
-          "title": "Visual design",
-          "text": "A technology look with clear typography and product visuals that explain each capability."
-        },
-        {
-          "title": "Pages and components",
-          "text": "Capability blocks, partner logos, article cards and team profiles were built as reusable sections."
-        },
-        {
-          "title": "Responsive build and check",
-          "text": "Dense product sections were simplified for tablet and phone so the story reads in the same order."
-        }
-      ]
     },
   },
   {
@@ -311,22 +362,66 @@ export const caseStudies = [
       {
         "label": "Week 1",
         "title": "Discovery and portfolio planning",
-        "text": "Choose which projects lead the site and separate the Architecture and Interior services."
+        "text": "Choose which projects lead the site and separate the Architecture and Interior services.",
+        "points": [
+          "Chose the projects that lead the site",
+          "Separated Architecture and Interior services",
+          "Listed testimonials and credentials",
+          "Agreed the appointment call to action"
+        ],
+        "outputs": [
+          "Project list",
+          "Service split",
+          "Appointment path"
+        ]
       },
       {
         "label": "Week 2",
         "title": "Wireframes and page structure",
-        "text": "Lay out the home, services, Projects and contact pages with the appointment call to action."
+        "text": "Lay out the home, services, Projects and contact pages with the appointment call to action.",
+        "points": [
+          "Sketched the home and Projects pages",
+          "Planned the service pages",
+          "Placed the appointment buttons",
+          "Set the navigation and footer links"
+        ],
+        "outputs": [
+          "Wireframes",
+          "Page structure",
+          "Navigation"
+        ]
       },
       {
         "label": "Week 3",
         "title": "Visual design and pages",
-        "text": "Design large image-led project sections, service pages and client testimonials."
+        "text": "Design large image-led project sections, service pages and client testimonials.",
+        "points": [
+          "Designed large image-led project sections",
+          "Designed Architecture and Interior pages",
+          "Added client testimonials",
+          "Set type and spacing"
+        ],
+        "outputs": [
+          "Project pages",
+          "Service pages",
+          "Testimonials"
+        ]
       },
       {
         "label": "Week 4",
         "title": "Build, responsive check and handover",
-        "text": "Build the pages, adapt the image grids for smaller screens and hand over the live website."
+        "text": "Build the pages, adapt the image grids for smaller screens and hand over the live website.",
+        "points": [
+          "Built the pages and image grids",
+          "Adapted grids for smaller screens",
+          "Tested the contact and booking routes",
+          "Handed over the live website"
+        ],
+        "outputs": [
+          "Live website",
+          "Responsive check",
+          "Handover"
+        ]
       }
     ],
     details: {
@@ -384,24 +479,6 @@ export const caseStudies = [
           "text": "Appointment buttons and the contact page close the journey."
         }
       ],
-      "build": [
-        {
-          "title": "Structure and wireframes",
-          "text": "Architecture and Interior were given their own pages, with Projects as the shared portfolio."
-        },
-        {
-          "title": "Visual design",
-          "text": "Large photography and generous spacing keep the focus on the buildings and interiors."
-        },
-        {
-          "title": "Pages and components",
-          "text": "Project cards, service sections, testimonials and the appointment call to action were built as reusable blocks."
-        },
-        {
-          "title": "Responsive build and check",
-          "text": "Image grids were adapted for smaller screens so projects stay large and readable."
-        }
-      ]
     },
   },
   {
@@ -430,22 +507,66 @@ export const caseStudies = [
       {
         "label": "Week 1",
         "title": "Discovery and capability mapping",
-        "text": "List the capabilities, industries and credentials and decide the order a buyer needs them."
+        "text": "List the capabilities, industries and credentials and decide the order a buyer needs them.",
+        "points": [
+          "Listed capabilities and industries",
+          "Collected quality certifications",
+          "Ordered content by a buyer's questions",
+          "Agreed the quote request path"
+        ],
+        "outputs": [
+          "Capability list",
+          "Industry list",
+          "Quote path"
+        ]
       },
       {
         "label": "Week 2",
         "title": "Wireframes and page structure",
-        "text": "Lay out the home, capabilities, industries and quote request pages."
+        "text": "Lay out the home, capabilities, industries and quote request pages.",
+        "points": [
+          "Sketched home and capability pages",
+          "Planned industry navigation",
+          "Placed the Get a Quote button",
+          "Mapped the production process steps"
+        ],
+        "outputs": [
+          "Wireframes",
+          "Page structure",
+          "Navigation"
+        ]
       },
       {
         "label": "Week 3",
         "title": "Visual design and components",
-        "text": "Design the capability cards, process steps and certification section in a clean corporate style."
+        "text": "Design the capability cards, process steps and certification section in a clean corporate style.",
+        "points": [
+          "Designed capability cards and icons",
+          "Designed the process and certification sections",
+          "Set a clean corporate style",
+          "Reviewed the pages together"
+        ],
+        "outputs": [
+          "Capability cards",
+          "Process steps",
+          "Certifications"
+        ]
       },
       {
         "label": "Week 4",
         "title": "Build in Framer, check and handover",
-        "text": "Build the site in Framer, check it on desktop, tablet and phone and hand over the live website."
+        "text": "Build the site in Framer, check it on desktop, tablet and phone and hand over the live website.",
+        "points": [
+          "Built the site in Framer",
+          "Checked desktop, tablet and phone",
+          "Tested links and the quote form route",
+          "Handed over the live website"
+        ],
+        "outputs": [
+          "Live website",
+          "Responsive check",
+          "Handover"
+        ]
       }
     ],
     details: {
@@ -508,24 +629,6 @@ export const caseStudies = [
           "text": "Get a Quote stays in the header and closes the page, so enquiries start from anywhere."
         }
       ],
-      "build": [
-        {
-          "title": "Structure and wireframes",
-          "text": "Capabilities, industries and credentials were mapped to separate pages and a home page that previews each."
-        },
-        {
-          "title": "Visual design",
-          "text": "A clean corporate style with technical imagery and clear icons for each capability."
-        },
-        {
-          "title": "Build in Framer",
-          "text": "The site is published as a Framer site, with sections and cards built as reusable components."
-        },
-        {
-          "title": "Responsive build and check",
-          "text": "Capability grids and the process steps were arranged to stack cleanly on tablet and phone."
-        }
-      ]
     },
   },
 ];
