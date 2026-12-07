@@ -97,3 +97,20 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* Phones: the row of case studies is a swipeable carousel (data-carousel, app/globals.css) that runs to the
+   edge of the screen, so the next card shows. */
+@media (max-width: 809px) {
+  .list[data-carousel][data-carousel] {
+    --carousel-inset: var(--gutter);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 2px var(--gutter);
+  }
+}
+
+/* Phones (MOBILE-1): the smallest labels are 12px, the smallest comfortable size. */
+@media (max-width: 809px) {
+  .soon {
+    font-size: 12px;
+  }
+}

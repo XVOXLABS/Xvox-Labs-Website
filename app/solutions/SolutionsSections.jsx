@@ -80,9 +80,9 @@ function Closing({ blocks }) {
   );
 }
 
-function SolutionCard({ solution }) {
+function SolutionCard({ solution, className = styles.tile }) {
   return (
-    <Card href={solution.href} className={styles.tile}>
+    <Card href={solution.href} className={className}>
       <Category color={solution.category.color}>{solution.category.name}</Category>
       <h3>{solution.title}</h3>
       <p className={styles.muted}>{solution.description}</p>
@@ -93,7 +93,7 @@ function SolutionCard({ solution }) {
 
 function SolutionGrid({ solutions }) {
   return (
-    <Frame className={styles.grid}>
+    <Frame className={styles.grid} data-carousel>
       {solutions.map((solution) => <SolutionCard key={solution.slug} solution={solution} />)}
     </Frame>
   );
@@ -107,7 +107,7 @@ export function HubSections({ entry }) {
   const options = blocksByTag(filter, "button").map(({ text }, i) => ({ id: departments[i - 1]?.id ?? "all", label: text }));
   const cards = hubSolutions.map((solution) => ({
     department: solution.group?.id,
-    content: <SolutionCard key={solution.slug} solution={solution} />,
+    content: <SolutionCard key={solution.slug} solution={solution} className={`${styles.tile} ${styles.indexCard}`} />,
   }));
   const book = block(hero, "a.btn");
   const customLink = block(custom, "a.btn");
@@ -119,9 +119,9 @@ export function HubSections({ entry }) {
         <Button href={book.href} variant="secondary">{book.text}</Button>
       </Hero>
       <Section className={styles.following}>
-        <Frame className={styles.departmentGrid}>
+        <Frame className={styles.departmentGrid} data-carousel>
           {departments.map((department, i) => (
-            <Card key={department.id} href={tiles[i].href} className={`${styles.tile} ${styles.departmentCard}`}>
+            <Card key={department.id} href={tiles[i].href} className={`${styles.tile} ${styles.departmentCard} ${styles.indexCard}`}>
               <span className={styles.tileImage}>
                 <Image src={department.image} alt="" fill sizes="(max-width: 809px) 100vw, (max-width: 1023px) 50vw, (max-width: 1199px) 33vw, 336px" />
                 <span className={styles.imageArrow} aria-hidden="true"><Arrow /></span>
@@ -192,6 +192,7 @@ export function DepartmentSections({ entry }) {
         image={department.image}
         breadcrumbs={[block(hero, "a"), { text: department.name }]}
         solutions={solutions}
+        cardSheen={department.id !== "cx"}
       >
         <Button href={VOX_HREF}>{block(hero, "button.btn").text}</Button>
         <SolutionsBooking href={book.href} about={department.name} path={T.groupAbout} variant="secondary">{book.text}</SolutionsBooking>
@@ -288,7 +289,7 @@ function RelatedItems({ blocks, items }) {
     <Section className={styles.following}>
       <SectionHead layout="side" eyebrow={block(blocks, "span.eyebrow").text} title={block(blocks, "h2.big").text}
         action={<Button href={market.href} variant="secondary">{market.text}</Button>} />
-      <Frame className={styles.market}>
+      <Frame className={styles.market} data-carousel>
         {items.map((item) => <ItemCard key={item.id} item={item} compact />)}
       </Frame>
       {PURCHASE_ENABLED && samples.length ? (

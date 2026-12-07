@@ -157,9 +157,15 @@
   color: var(--color-ink-muted);
 }
 
-.subscribeMessage[data-state="invalid"] {
+.subscribeMessage[data-state="invalid"],
+.subscribeMessage[data-state="failed"] {
   color: var(--color-error);
   font-weight: 500;
+}
+
+.subscribeRow button[aria-disabled="true"] {
+  cursor: progress;
+  opacity: 0.6;
 }
 
 .subscribeMessage:empty {
@@ -303,5 +309,19 @@
   /* Room for the longest link and its arrow on one line at 320px */
   .grid {
     column-gap: 20px;
+  }
+}
+
+/* Phones (MOBILE-1): the smallest labels are 12px, the smallest comfortable size. */
+@media (max-width: 809px) {
+  .label {
+    font-size: 12px;
+  }
+}
+
+/* Phones (MOBILE-1): footer links are about 40px tall so they are comfortable to tap. */
+@media (max-width: 809px) {
+  .link {
+    padding: 8.5px 0;
   }
 }

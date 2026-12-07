@@ -17,7 +17,7 @@ const MARKETPLACE_HREF = "/marketplace";
 // the price rule allows it ("Free" while purchases are off), otherwise the card's own badge.
 export default function BuyingLadder({ about }) {
   return (
-    <ol className={styles.ladder}>
+    <ol className={styles.ladder} data-carousel>
       {ladder.map((step, i) => {
         const href = step.action === "ask" ? VOX_HREF : step.action === "market" ? MARKETPLACE_HREF : pricingDisplay.consultationCta.href;
         return (

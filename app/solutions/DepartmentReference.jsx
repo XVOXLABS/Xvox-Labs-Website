@@ -58,7 +58,9 @@ export function DepartmentClosing({ title, lead, children }) {
 
 // Department page top as in the Artifacts reference (PAGES.dept): single-column hero with the wide
 // image, then the solution cards.
-export default function DepartmentReference({ breadcrumbs, eyebrow, title, lead, image, solutions, children }) {
+export default function DepartmentReference({ breadcrumbs, eyebrow, title, lead, image, solutions, cardSheen, children }) {
+  const cardClassName = cardSheen ? `${styles.card} ${styles.sheen}` : styles.card;
+
   return (
     <>
       <section className={styles.hero}>
@@ -86,7 +88,7 @@ export default function DepartmentReference({ breadcrumbs, eyebrow, title, lead,
         <div className={styles.wrap}>
           <SolutionStagger className={styles.grid}>
             {solutions.map((solution, i) => (
-              <Link key={solution.slug} href={solution.href} className={styles.card} style={{ "--i": Math.min(i, 10) }}>
+              <Link key={solution.slug} href={solution.href} className={cardClassName} style={{ "--i": Math.min(i, 10) }}>
                 <span className={styles.category}>
                   <span className={styles.dot} style={{ background: solution.category.color }} aria-hidden="true" />
                   {solution.category.name}

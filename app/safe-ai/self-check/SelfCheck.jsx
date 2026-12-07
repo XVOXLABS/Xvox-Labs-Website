@@ -9,16 +9,22 @@ import { savePreference } from "@/lib/preference";
 import styles from "./selfcheck.module.css";
 import ArrowLabel from "@/components/ui/Arrow/Arrow";
 
+import { FORMS_ENDPOINT, postForm } from "@/lib/forms";
 import { isEmail } from "@/lib/formRules";
 
 // Safe AI self-check (prototype SCQ / drawSC): ten questions, Yes 2 / Not sure 1 / No 0 per question,
 // five areas of four points, a score out of 20, a verdict band and a recommended review package.
-// Demo mode: nothing is sent or stored; the optional "email me this result" form only shows the demo note.
+// The optional email form sends the visitor's address and result to the team through /api/forms (the contact form's
+// email service); the visitor is not emailed. While sending is switched off it shows the demo note instead.
 export default function SelfCheck({ checks, questions }) {
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState([]);
   const [error, setError] = useState("");
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState(""); // "" | "sent" | "demo"
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const sendingRef = useRef(false);
+  const startedAt = useRef(0);
   const headingRef = useRef(null);
   const emailRef = useRef(null);
   const moved = useRef(false);
@@ -29,6 +35,9 @@ export default function SelfCheck({ checks, questions }) {
     if (moved.current) headingRef.current?.focus();
     moved.current = true;
   }, [index]);
+  useEffect(() => {
+    startedAt.current = performance.now();
+  }, []);
   useEffect(() => {
     if (error) emailRef.current?.focus();
   }, [error]);
@@ -45,8 +54,32 @@ export default function SelfCheck({ checks, questions }) {
     setAnswers([]);
     setIndex(0);
     setError("");
-    setSent(false);
+    setSent("");
+    setFailed(false);
   };
+
+  async function sendResult(event, result) {
+    event.preventDefault();
+    if (sendingRef.current) return;
+    const form = event.currentTarget;
+    setFailed(false);
+    if (!isEmail(form.elements.namedItem("email").value)) { setError(T.invalidEmail); return; }
+    setError("");
+    sendingRef.current = true;
+    setSending(true);
+    const response = await postForm(FORMS_ENDPOINT, {
+      form: "selfcheck",
+      email: form.elements.namedItem("email").value,
+      ...result,
+      reference: form.elements.namedItem("reference").value,
+      elapsed: Math.round(event.timeStamp - startedAt.current),
+    });
+    sendingRef.current = false;
+    setSending(false);
+    if (response.status === "sent" || response.status === "demo") setSent(response.status);
+    else if (response.status === "invalid") setError(T.invalidEmail);
+    else setFailed(true);
+  }
 
   if (!done) {
     const q = questions[index];
@@ -98,22 +131,22 @@ export default function SelfCheck({ checks, questions }) {
           </Button>
         </div>
         {sent ? (
-          <p role="status" className={styles.done}>{leadForm.done.demoNote}</p>
+          <p role="status" className={styles.done}>{sent === "sent" ? T.sent : leadForm.done.demoNote}</p>
         ) : (
-          <form noValidate className={styles.email} onSubmit={(e) => {
-            e.preventDefault();
-            if (!isEmail(e.currentTarget.elements.namedItem("email").value)) { setError(T.invalidEmail); return; }
-            setError("");
-            setSent(true);
-          }}>
+          <form noValidate className={styles.email} aria-busy={sending || undefined}
+            onSubmit={(e) => sendResult(e, { score: String(total), verdict: verdict.label, package: verdict.package })}>
             <label htmlFor="selfcheck-email">{T.emailLabel}</label>
             <div className={styles.emailRow}>
               <input ref={emailRef} id="selfcheck-email" name="email" type="email" autoComplete="email" maxLength={254} placeholder={T.emailPlaceholder}
                 onChange={(e) => error && isEmail(e.target.value) && setError("")}
                 aria-invalid={error ? "true" : undefined} aria-describedby={error ? "selfcheck-error" : undefined} />
-              <Button type="submit" variant="small">{T.emailSubmit}</Button>
+              {/* Spam trap: people never see or reach this field. */}
+              <div className="sr-only" aria-hidden="true"><input name="reference" type="text" tabIndex={-1} autoComplete="off" /></div>
+              {/* aria-disabled while sending keeps keyboard focus on the button */}
+              <Button type="submit" variant="small" aria-disabled={sending || undefined}>{sending ? T.sending : T.emailSubmit}</Button>
             </div>
             {error ? <p id="selfcheck-error" role="alert" className={styles.error}>{error}</p> : null}
+            {failed ? <p role="alert" className={styles.error}>{T.failed}</p> : null}
           </form>
         )}
         <button type="button" className={styles.link} onClick={retake}>{T.retake}</button>

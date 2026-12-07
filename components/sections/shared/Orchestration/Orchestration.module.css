@@ -424,3 +424,14 @@
     margin-left: 0;
   }
 }
+
+/* Phones (MOBILE-1): the smallest labels are 12px, the smallest comfortable size. */
+@media (max-width: 809px) {
+  .olb {
+    font-size: 12px;
+  }
+
+  .tool {
+    font-size: 12px;
+  }
+}

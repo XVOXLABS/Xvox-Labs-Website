@@ -1,4 +1,5 @@
 import { Inter } from "next/font/google";
+import CarouselFocus from "@/components/layout/CarouselFocus/CarouselFocus";
 import CartDrawer from "@/components/layout/CartDrawer/CartDrawer";
 import Footer from "@/components/layout/Footer/Footer";
 import Header from "@/components/layout/Header/Header";
@@ -41,6 +42,7 @@ export default function RootLayout({ children }) {
         <VoxChat />
         <ContactModal {...bookForm(companyPages.book)} />
         <Toast />
+        <CarouselFocus />
       </body>
     </html>
   );

@@ -103,6 +103,14 @@
   gap: 10px;
 }
 
+.tile.indexCard {
+  transition: none;
+}
+
+.tile.indexCard:hover {
+  transform: none;
+}
+
 .tile.departmentCard {
   gap: 8px;
   padding: 16px;
@@ -308,7 +316,7 @@
 .departmentGrid .departmentCard {
   gap: 10px;
   padding: 0 0 8px;
-  background: transparent;
+  background: var(--color-frame);
 }
 
 .departmentCard .tileImage {

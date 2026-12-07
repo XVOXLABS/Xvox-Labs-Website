@@ -43,7 +43,7 @@ function Team({ directory, banner }) {
     <AgentQuickViews>
       <Section id="team" className={styles.following}>
         <Head blocks={directory} lead layout="side" action={<Button href={custom.href} variant="secondary">{custom.text}</Button>} />
-        <Frame className={styles.directory}>
+        <Frame className={styles.directory} data-carousel>
           {agentProfiles.map(({ href, record }) => (
             <Card key={href} href={href} tint={record.tint} className={styles.agentCard} data-agent-popup={record.id} aria-haspopup="dialog">
               <Category color={record.color}>{record.role}</Category>

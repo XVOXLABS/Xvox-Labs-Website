@@ -68,6 +68,35 @@ export function QuickReplies({ options, multi, onPick }) {
   );
 }
 
+// An answer from the site's own records: the text, links to the pages it came from, a Contact action when the
+// site does not hold the answer, and a way back to the guided plan.
+export function Answer({ answer, onBook, onNavigate, onPlan }) {
+  return (
+    <div className={styles.part}>
+      <p className={styles.message}>{answer.text}</p>
+      {answer.links.length || answer.contact || onPlan ? (
+        <div className={styles.actions}>
+          {answer.links.map((l) => (
+            <Link key={l.href} href={l.href} className={`${styles.btn} ${styles.ghost}`} onClick={onNavigate}>
+              {l.label}
+            </Link>
+          ))}
+          {answer.contact ? (
+            <button type="button" className={`${styles.btn} ${styles.accent}`} onClick={onBook}>
+              Contact the team
+            </button>
+          ) : null}
+          {onPlan ? (
+            <button type="button" className={`${styles.btn} ${styles.ghost}`} onClick={onPlan}>
+              Build my plan
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 // "Here is what I am seeing": the local first-look plan (prototype localReport + renderReport).
 // Marketplace prices follow the approved rule: only published prices are shown.
 export function Report({ report, onBook, onNavigate }) {

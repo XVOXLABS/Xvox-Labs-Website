@@ -170,3 +170,12 @@
   background: var(--color-accent);
   color: var(--color-ink);
 }
+
+/* Phones (MOBILE-1): the small "Contact Our Team" link has a larger tap area; its look does not change. */
+@media (max-width: 809px) {
+  .discuss::before {
+    content: "";
+    position: absolute;
+    inset: -13px -8px;
+  }
+}

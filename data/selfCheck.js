@@ -30,6 +30,11 @@ export const selfCheckText = {
   emailPlaceholder: "you@company.com",
   emailSubmit: "Send",
   invalidEmail: "Add a valid email.",
+  // Sending states (drafted for the form integration, Dec 2026; awaiting the owner's review). The result goes to
+  // the Xvox Labs team; the visitor is not emailed.
+  sending: "Sending…",
+  sent: "Thanks. We've received your result and email address.",
+  failed: "Your result couldn't be sent. Please try again, or email hello@xvoxlabs.com.",
   // Verdict bands (prototype: tot >= 16, tot >= 10, otherwise). `tint` is a design token name.
   verdicts: [
     { min: 16, label: "Close to ready", tint: "p3", package: "Quick Scan", text: "A Quick Scan confirms it and catches what a self-check can’t.", packageText: "Automated checks plus an expert pass." },

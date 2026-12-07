@@ -29,6 +29,10 @@ export const companyText = {
   pricingLadderAbout: "Pricing page", // prototype ladderHTML('Pricing page')
   trustTopic: ["Trust and data", "Not sure yet"], // prototype data-pref on "Ask for our DPA"
   invalidEmail: "Add a valid email.", // prototype waitlist validation
+  // Waitlist sending states (drafted for the form integration, Dec 2026; awaiting the owner's review).
+  waitlistSending: "Sending…",
+  waitlistSent: "Thanks. We've received your email address.",
+  waitlistFailed: "Your email couldn't be sent. Please try again, or email hello@xvoxlabs.com.",
   aboutLinks: ["/careers", "/blog", "https://xvoxstudio.com/"], // prototype #careers, #blog, #studio cards (Studio: official site, STUDIO-1)
   tableScroll: "Compare Download, Implement, Hire and Custom",
 };

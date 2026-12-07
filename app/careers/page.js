@@ -22,7 +22,7 @@ export default function Page() {
 
       <Section className={`${styles.following} ${styles.anchor}`} id="open-roles" tabIndex={-1}>
         <SectionHead eyebrow={T.rolesEyebrow} title={T.rolesTitle} />
-        <Frame className={styles.roles}>
+        <Frame className={styles.roles} data-carousel>
           {roles.map((role, i) => (
             <Appear key={role.id} delay={i * 60}>
               <Card as="article" padding="lg" className={styles.role} aria-labelledby={`role-${role.id}`}>

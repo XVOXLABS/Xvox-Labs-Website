@@ -12,7 +12,8 @@ import Dialog from "@/components/ui/Dialog/Dialog";
 import useReducedMotion from "@/hooks/useReducedMotion";
 import { OPEN_VOX_EVENT, openContact } from "@/lib/actions";
 import { focusIsLost, restoreFocusIfLost } from "@/lib/focus";
-import { QuickReplies, Report } from "./VoxParts";
+import { answer, knows, looksLikeQuestion } from "@/lib/voxKnowledge";
+import { Answer, QuickReplies, Report } from "./VoxParts";
 import styles from "./VoxChat.module.css";
 
 const t = (match) => voxChat.find((b) => b.text === match)?.text;
@@ -22,11 +23,19 @@ const bySlug = Object.fromEntries(solutions.map((s) => [s.slug, s]));
 // Prototype render(): the chat is closed on a route change at 560px and below; on wider screens it stays open.
 const NARROW = "(max-width: 560px)";
 
-const fresh = () => ({ phase: "chat", mode: "ai", step: 0, answers: {}, transcript: [] });
+const fresh = () => ({ phase: "chat", mode: "ai", step: 0, answers: {}, transcript: [], topic: null });
+
+// The solution or service page the visitor is on, so "how does it work?" can refer to it.
+function pageTopic(pathname) {
+  const solution = pathname.match(/^\/solutions\/([^/]+)$/)?.[1];
+  if (solution && bySlug[solution]) return { kind: "solution", id: solution };
+  const area = pathname.match(/^\/services\/([^/]+)$/)?.[1];
+  return area ? { kind: "area", id: area } : null;
+}
 
 // Prototype localReport: match everything the visitor said against the keymap, up to three solutions.
 function localReport(transcript) {
-  const all = transcript.filter((m) => m.role === "user").map((m) => m.content).join(" . ");
+  const all = transcript.filter((m) => m.role === "user" && !m.qa).map((m) => m.content).join(" . ");
   let slugs = [];
   KEYS.forEach(([re, slug]) => {
     if (re.test(all) && !slugs.includes(slug)) slugs.push(slug);
@@ -100,12 +109,13 @@ export default function VoxChat() {
     push({ kind: "quick", options: q.options, multi: q.multi || 0 });
   };
 
-  const switchToScript = () => {
+  // fromButton: the visitor chose "Build my plan" after asking questions, so earlier questions are not intake answers.
+  const switchToScript = (fromButton = false) => {
     const c = chat.current;
     c.mode = "script";
     setGuided(true);
-    push({ kind: "note", text: flow.switchNote });
-    const users = c.transcript.filter((m) => m.role === "user");
+    if (!fromButton) push({ kind: "note", text: flow.switchNote });
+    const users = fromButton ? [] : c.transcript.filter((m) => m.role === "user" && !m.qa);
     c.step = 0;
     c.answers = {};
     if (users.length) {
@@ -139,12 +149,33 @@ export default function VoxChat() {
     }
   };
 
-  const userSays = (text) => {
+  // Questions about our solutions and services are answered from the site's own records (lib/voxKnowledge.js).
+  const reply = (text, resume) => {
+    const c = chat.current;
+    const res = answer(text, c.topic, pageTopic(pathname));
+    c.topic = res.context ?? null;
+    const id = push({ kind: "typing", text: "" });
+    later(() => {
+      drop(id);
+      push({ kind: "answer", text: res.text, links: res.links ?? [], contact: Boolean(res.contact), plan: c.mode === "ai" });
+      if (resume) resume();
+    }, flow.delays.question);
+  };
+
+  const userSays = (text, quick = false) => {
     const c = chat.current;
     push({ kind: "me", text });
-    c.transcript.push({ role: "user", content: text.slice(0, 1500) });
+    const hint = pageTopic(pathname);
+    const asks = c.phase === "chat" && !quick && (c.mode === "ai"
+      ? looksLikeQuestion(text) || knows(text, c.topic, hint)
+      : looksLikeQuestion(text) && knows(text, c.topic, hint));
+    c.transcript.push({ role: "user", content: text.slice(0, 1500), qa: asks });
     if (c.phase !== "chat") {
       push({ kind: "vox", text: flow.afterChat });
+      return;
+    }
+    if (asks) {
+      reply(text, c.mode === "script" ? scriptAsk : null);
       return;
     }
     // Phase 8 adds real AI replies here; until then Vox runs the prototype's guided fallback.
@@ -329,12 +360,14 @@ export default function VoxChat() {
             multi={m.multi}
             onPick={(text) => {
               drop(m.id);
-              userSays(text);
+              userSays(text, true);
             }}
           />
         );
       case "report":
         return <Report report={m.report} onBook={bookCall} onNavigate={closeForLink} />;
+      case "answer":
+        return <Answer answer={m} onBook={bookCall} onNavigate={closeForLink} onPlan={m.plan ? () => { setMsgs((list) => list.map((x) => (x.id === m.id ? { ...x, plan: false } : x))); switchToScript(true); } : undefined} />;
       default:
         return <p className={styles.message}>{m.text}</p>;
     }

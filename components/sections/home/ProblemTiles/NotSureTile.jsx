@@ -13,7 +13,7 @@ export default function NotSureTile({ label, heading, text, sizes }) {
   return (
     <Card as="button" type="button" className={`${styles.tile} ${styles.button}`} onClick={openVox}>
       <span className={styles.media}>
-        <Image src="/images/x-9.webp" alt="" fill sizes={sizes} className={styles.img} />
+        <Image src="/images/home-solutions/not-sure.webp" alt="" fill sizes={sizes} className={styles.img} />
         <IconButton tone="light" className={styles.arrow}>
           <Arrow />
         </IconButton>

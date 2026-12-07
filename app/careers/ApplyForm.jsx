@@ -6,24 +6,35 @@ import Button from "@/components/ui/Button/Button";
 import Field from "@/components/ui/Field/Field";
 import { RESUME_TYPES, applicationRoles, applyForm as T } from "@/data/careers";
 import { fill } from "@/lib/content";
+import { CAREERS_ENDPOINT, postForm } from "@/lib/forms";
 import { buildApplication, fileSize, validateApplication } from "@/lib/careersForm";
 import { FORM_TEXT } from "@/lib/formRules";
 import styles from "./careers.module.css";
 
 const EMPTY = { name: "", email: "", phone: "", link: "", intro: "" };
 const SPACES = /\s+/;
+const UPLOAD_TIMEOUT_MS = 30000;
 
-// The application form. There is no application service yet, so a valid form shows a demo-mode message
-// and nothing is sent, stored or uploaded.
+// The application form. A valid application, with the resume, is sent to the team through /api/careers (the contact
+// form's email service). Success is shown only after the server confirms; while sending is switched off the form
+// says it is in demo mode and nothing is sent, stored or uploaded.
 export default function ApplyForm({ role, onClose }) {
   const [values, setValues] = useState({ ...EMPTY, role: role?.title ?? "" });
   const [application, setApplication] = useState(null);
   const [file, setFile] = useState(null);
   const [errors, setErrors] = useState({});
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(""); // "" | "sent" | "demo"
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const sendingRef = useRef(false);
+  const startedAt = useRef(0);
   const [dragging, setDragging] = useState(false);
   const fileRef = useRef(null);
   const formRef = useRef(null);
+
+  useEffect(() => {
+    startedAt.current = performance.now();
+  }, []);
 
   // After a valid submit the confirmation replaces the form: the focus moves to its button.
   useEffect(() => {
@@ -41,8 +52,10 @@ export default function ApplyForm({ role, onClose }) {
     if (errors.resume) setErrors((current) => ({ ...current, resume: undefined }));
   };
 
-  const submit = (event) => {
+  const submit = async (event) => {
     event.preventDefault();
+    if (sendingRef.current) return;
+    setFailed(false);
     const found = validateApplication({ ...values, file });
     setErrors(found);
     const first = ["role", "name", "email", "phone", "resume", "link", "intro"].find((key) => found[key]);
@@ -51,8 +64,32 @@ export default function ApplyForm({ role, onClose }) {
       target?.focus();
       return;
     }
-    setApplication(buildApplication({ ...values, file }));
-    setDone(true);
+    const built = buildApplication({ ...values, file });
+    const body = new FormData();
+    body.set("role", built.role);
+    body.set("name", built.name);
+    body.set("email", built.email);
+    body.set("phone", built.phone);
+    body.set("link", built.link ?? "");
+    body.set("introduction", built.introduction);
+    body.set("resume", file, file.name);
+    body.set("reference", formRef.current.elements.namedItem("reference").value);
+    body.set("elapsed", String(Math.round(event.timeStamp - startedAt.current)));
+
+    sendingRef.current = true;
+    setSending(true);
+    const result = await postForm(CAREERS_ENDPOINT, body, { json: false, timeout: UPLOAD_TIMEOUT_MS });
+    sendingRef.current = false;
+    setSending(false);
+    if (result.status === "sent" || result.status === "demo") {
+      setApplication(built);
+      setDone(result.status);
+    } else if (result.status === "invalid") {
+      const fromServer = Object.fromEntries(result.invalid.filter((key) => T.errors[key]).map((key) => [key, T.errors[key]]));
+      setErrors(fromServer);
+      const field = Object.keys(fromServer)[0];
+      (field === "resume" ? fileRef.current : formRef.current.elements.namedItem(field))?.focus();
+    } else setFailed(true);
   };
 
   const title = values.role || T.general;
@@ -66,7 +103,7 @@ export default function ApplyForm({ role, onClose }) {
         <div className={styles.done} role="status">
           <p className={styles.doneTitle}>{fill(T.doneTitle, { name: application.name.split(SPACES)[0] })}</p>
           <p className={styles.doneText}>{fill(T.doneRole, { role: application.role })}</p>
-          <p className={styles.doneText}>{T.doneText}</p>
+          <p className={styles.doneText}>{done === "sent" ? T.doneSent : T.doneText}</p>
           <Button variant="secondary" onClick={onClose} data-autofocus="">{T.doneClose}</Button>
         </div>
       </div>
@@ -76,7 +113,7 @@ export default function ApplyForm({ role, onClose }) {
   const invalid = Object.values(errors).some(Boolean);
 
   return (
-    <form ref={formRef} className={styles.panel} noValidate onSubmit={submit}>
+    <form ref={formRef} className={styles.panel} noValidate onSubmit={submit} aria-busy={sending || undefined}>
       <button type="button" className={styles.close} aria-label={T.close} onClick={onClose}><X size={16} strokeWidth={2} aria-hidden="true" focusable="false" /></button>
       <p className={styles.kicker}>{T.kicker}</p>
       <h2 id="apply-title" className={styles.dialogTitle}>{title}</h2>
@@ -131,9 +168,12 @@ export default function ApplyForm({ role, onClose }) {
         </Field>
       </div>
 
+      {/* Spam trap: people never see or reach this field. */}
+      <div className="sr-only" aria-hidden="true"><input name="reference" type="text" tabIndex={-1} autoComplete="off" /></div>
       <div className={styles.actions}>
-        <Button type="submit" arrow>{T.submit}</Button>
-        <p className={styles.summary} role="alert">{invalid ? T.summary : ""}</p>
+        {/* aria-disabled while sending keeps keyboard focus on the button */}
+        <Button type="submit" arrow aria-disabled={sending || undefined}>{sending ? T.sending : T.submit}</Button>
+        <p className={styles.summary} role="alert">{invalid ? T.summary : failed ? T.failed : ""}</p>
       </div>
       <p className={styles.requiredNote}>{FORM_TEXT.required} *</p>
     </form>

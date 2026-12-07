@@ -25,12 +25,12 @@ export default function ProblemTiles() {
   return (
     <Section>
       <SectionHead layout="row" eyebrow={block(s, "span.eb2").text} title={block(s, "h2.big").text} lead={block(s, "p.lead").text} />
-      <Frame className={styles.grid}>
+      <Frame className={styles.grid} data-carousel>
         {departments.map((d, i) => (
           <Appear key={d.id} delay={Math.min(i, 10) * 70} className={styles.cell}>
             <Card href={links[i].href} className={styles.tile}>
               <span className={styles.media}>
-                <Image src={d.image} alt="" fill sizes={SIZES} className={styles.img} />
+                <Image src={d.homeImage} alt="" fill sizes={SIZES} className={styles.img} />
                 <IconButton tone="light" className={styles.arrow}>
                   <Arrow />
                 </IconButton>

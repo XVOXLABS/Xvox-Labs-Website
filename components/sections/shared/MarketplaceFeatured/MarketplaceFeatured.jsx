@@ -30,7 +30,7 @@ export default function MarketplaceFeatured({ featuredIds, labels, label }) {
         label: t.label,
         content: (
           <Frame>
-            <ul role="list" className={styles.grid}>
+            <ul role="list" className={styles.grid} data-carousel>
               {t.list.map((item, i) => (
                 <Appear as="li" key={item.id} delay={i * 70} className={styles.cell}>
                   <ItemCard item={item} />

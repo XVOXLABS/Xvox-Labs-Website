@@ -115,7 +115,7 @@ export default function ItemPage({ entry }) {
       <Section className={styles.following}>
         <SectionHead layout="side" eyebrow={block(more, "span.eyebrow").text} title={block(more, "h2.big").text}
           action={<Button href={all.href} variant="secondary" className={styles.tall}>{all.text}</Button>} />
-        <Frame className={styles.related}>
+        <Frame className={styles.related} data-carousel>
           {related.map((other) => <ItemCard key={other.id} item={other} />)}
         </Frame>
       </Section>

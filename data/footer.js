@@ -5,7 +5,11 @@ export const subscribe = {
   "placeholder": "Enter your email",
   "button": "Subscribe",
   "invalid": "Add a valid email.",
-  "demoNote": "Demo mode: this form doesn't send or store anything yet."
+  "demoNote": "Demo mode: this form doesn't send or store anything yet.",
+  // Wording for the sending states (drafted for the form integration, Dec 2026; awaiting the owner's review).
+  "sending": "Sending…",
+  "sent": "Thanks. We've received your email address.",
+  "failed": "Your email couldn't be sent. Please try again, or email hello@xvoxlabs.com."
 };
 
 export const socialLinks = [

@@ -6,7 +6,7 @@ import styles from "./projectPreviews.module.css";
 // Static case study previews: nothing here links, opens or reacts to the pointer.
 export default function ProjectPreviews({ projects }) {
   return (
-    <ul className={styles.list} role="list">
+    <ul className={styles.list} role="list" data-carousel data-carousel-label={T.title}>
       {projects.map((project) => {
         const Scene = projectScenes[project.id];
         return (

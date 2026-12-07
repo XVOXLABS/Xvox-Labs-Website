@@ -81,7 +81,7 @@ export const applyForm = {
   phone: "Phone number",
   resume: "Resume",
   resumeTitle: "Upload your resume",
-  resumeHint: "PDF, DOC or DOCX, up to 5 MB",
+  resumeHint: "PDF, DOC or DOCX, up to 4 MB",
   resumeChange: "Replace",
   resumeRemove: "Remove file",
   link: "Portfolio, GitHub or LinkedIn URL",
@@ -96,7 +96,7 @@ export const applyForm = {
     email: "Enter a valid email address.",
     phone: "Enter a valid phone number.",
     resume: "Upload your resume as a PDF, DOC or DOCX file.",
-    resumeSize: "The file is larger than 5 MB.",
+    resumeSize: "The file is larger than 4 MB.",
     link: "Enter a full web address, for example https://github.com/name.",
     intro: "Write a short introduction.",
   },
@@ -105,7 +105,13 @@ export const applyForm = {
   doneRole: "Role: {role}",
   doneText: "Demo mode: this form doesn't send or store anything yet. Your application was not submitted.",
   doneClose: "Close",
+  // Wording for the sending states (drafted for the form integration, Dec 2026; awaiting the owner's review).
+  // doneText above is shown only while sending is switched off (demo mode).
+  sending: "Submitting…",
+  doneSent: "We've received your application.",
+  failed: "Your application couldn't be sent. Please try again, or email hello@xvoxlabs.com.",
 };
 
 export const RESUME_TYPES = [".pdf", ".doc", ".docx"];
-export const RESUME_MAX_BYTES = 5 * 1024 * 1024;
+// 4 MB: the hosting limit on a request body is about 4.5 MB, and the form fields travel with the file.
+export const RESUME_MAX_BYTES = 4 * 1024 * 1024;

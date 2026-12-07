@@ -3,6 +3,8 @@
 // otherCategories are solution categories that have no department page in the prototype (design, rai).
 // Approved change (owner, Nov 26, 2026; CLAUDE.md REF-9): unverified delivery durations, speed claims, result
 // figures and agent quotes are removed or reworded. Records that held only such text are empty strings.
+// Approved change (owner, Dec 7, 2026): homeImage is the picture on the homepage "Our solutions" cards only;
+// image stays the picture used on the Solutions pages.
 
 export const departments = [
   {
@@ -12,7 +14,8 @@ export const departments = [
     "tint": "p2",
     "pain": "Win more leads with less manual work.",
     "line": "Social content, search visibility, lead follow-up and proposals.",
-    "image": "/images/x-6.webp"
+    "image": "/images/x-6.webp",
+    "homeImage": "/images/home-solutions/growth.webp"
   },
   {
     "id": "cx",
@@ -21,7 +24,8 @@ export const departments = [
     "tint": "p3",
     "pain": "Answer clients and keep them informed.",
     "line": "Customer support, onboarding and progress updates.",
-    "image": "/images/x-7.webp"
+    "image": "/images/x-7.webp",
+    "homeImage": "/images/home-solutions/cx.webp"
   },
   {
     "id": "bizops",
@@ -30,7 +34,8 @@ export const departments = [
     "tint": "p2",
     "pain": "Know your numbers and get paid on time.",
     "line": "Weekly reporting and invoice follow-up.",
-    "image": "/images/x-8.webp"
+    "image": "/images/x-8.webp",
+    "homeImage": "/images/home-solutions/bizops.webp"
   },
   {
     "id": "admin",
@@ -39,7 +44,8 @@ export const departments = [
     "tint": "p1",
     "pain": "Take routine admin off your team’s plate.",
     "line": "Data entry, tool integrations, phone calls and meeting notes.",
-    "image": "/images/x-10.webp"
+    "image": "/images/x-10.webp",
+    "homeImage": "/images/home-solutions/admin.webp"
   },
   {
     "id": "designops",
@@ -48,7 +54,8 @@ export const departments = [
     "tint": "p4",
     "pain": "Keep design work moving without the chaos.",
     "line": "Request intake, asset resizing and design QA.",
-    "image": "/images/x-11.webp"
+    "image": "/images/x-11.webp",
+    "homeImage": "/images/home-solutions/designops.webp"
   }
 ];
 

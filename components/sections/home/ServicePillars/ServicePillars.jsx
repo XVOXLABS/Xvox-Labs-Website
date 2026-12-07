@@ -33,7 +33,7 @@ export default function ServicePillars() {
         </div>
         <p className={styles.lead}>{block(s, "p.lead").text}</p>
       </header>
-      <Frame className={styles.grid}>
+      <Frame className={styles.grid} data-carousel>
         {servicePillars.map((p, i) => {
           const rows = servicesForArea(p.id);
           const headingId = `home-area-${p.id}`;

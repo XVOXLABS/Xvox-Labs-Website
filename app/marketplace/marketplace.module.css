@@ -506,3 +506,14 @@
   text-transform: uppercase;
   color: var(--color-ink);
 }
+
+/* Phones (MOBILE-1): the smallest labels are 12px, the smallest comfortable size. */
+@media (max-width: 809px) {
+  .filterHeading {
+    font-size: 12px;
+  }
+
+  .label {
+    font-size: 12px;
+  }
+}

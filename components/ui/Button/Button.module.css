@@ -97,3 +97,10 @@
   opacity: 0.5;
   pointer-events: none;
 }
+
+/* Phones (MOBILE-1): compact buttons are 40px tall so they are comfortable to tap. */
+@media (max-width: 809px) {
+  .small {
+    min-height: 40px;
+  }
+}

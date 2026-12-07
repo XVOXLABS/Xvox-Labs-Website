@@ -135,7 +135,7 @@
 }
 
 /* Light sweep on hover (.sheen) */
-.card::after {
+.sheen::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -206,7 +206,7 @@
     box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.35);
   }
 
-  .card:hover::after {
+  .sheen:hover::after {
     transform: translateX(110%);
   }
 
@@ -320,4 +320,11 @@
 .buy li[data-state]:focus-within {
   transform: none;
   transition: none;
+}
+
+/* Phones (MOBILE-1): the smallest labels are 12px, the smallest comfortable size. */
+@media (max-width: 809px) {
+  .category {
+    font-size: 12px;
+  }
 }

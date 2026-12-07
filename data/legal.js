@@ -45,19 +45,22 @@ export const privacyPolicy = {
     {
       heading: "Newsletter",
       body: [
-        "The newsletter form in the footer asks for an email address only. It is in demo mode: the address is not sent or stored.",
+        "The newsletter form in the footer asks for an email address only. When sending is switched on, the website’s server emails the address to our team through the Resend email service. The website does not save it to a database.",
+        "When sending is switched off, the form is in demo mode and says so. Nothing is sent or stored.",
       ],
     },
     {
       heading: "Other Forms",
       body: [
-        "The careers application, talent waitlist and Safe AI self-check email forms are also in demo mode. What you enter in them is not sent or stored.",
+        "The careers application asks for the role, your full name, email address, phone number, a resume file (PDF, DOC or DOCX), an optional portfolio or profile link and a short introduction. The Talent waitlist asks for an email address and an optional interest. The Safe AI self-check email form asks for an email address and sends it with your score, result and recommended review. The self-check does not email you the result.",
+        "When sending is switched on, the website’s server emails what you submit in these forms to our team through the Resend email service. A resume is attached to that email. The website does not save any of it to a database.",
+        "When sending is switched off, these forms are in demo mode and say so. Nothing is sent or stored.",
       ],
     },
     {
       heading: "Technical Information",
       body: [
-        "When the contact form is sent, the server uses your IP address to limit repeated submissions. It is held temporarily in the server’s memory.",
+        "When a form is sent, the server uses your IP address to limit repeated submissions. It is held temporarily in the server’s memory.",
         "If you choose a topic on the website, your browser keeps it in session storage so the contact form can show it.",
       ],
     },

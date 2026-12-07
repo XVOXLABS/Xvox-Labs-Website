@@ -74,7 +74,7 @@ export function Hub({ entry }) {
         </header>
       </Section>
       <Section className={styles.following}>
-        <Frame className={styles.areas}>
+        <Frame className={styles.areas} data-carousel>
           {areasInOrder.map(({ href, record }, index) => {
             const rows = servicesForArea(record.id);
             const headingId = `area-${record.id}`;
@@ -191,7 +191,7 @@ export function Area({ entry }) {
       <Section className={styles.following} containerClassName={styles.otherServices}>
         <Category dot={false}>{T.otherServices}</Category>
         <nav aria-label={T.otherServices}>
-          <Frame className={styles.otherCards}>
+          <Frame className={styles.otherCards} data-carousel>
             {areasInOrder.filter(({ href }) => href !== entry.href).map(({ href, record }) => (
               <Card key={href} href={href} className={styles.otherCard}>
                 <span className={styles.otherCount}>{fill(T.serviceCount, { count: servicesForArea(record.id).length })}</span>

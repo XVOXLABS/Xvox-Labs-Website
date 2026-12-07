@@ -31,7 +31,7 @@ Read this file before any task. Then read [`CLAUDE.md`](CLAUDE.md) (project know
 - Never log form message contents, personal details, request bodies or any other submitted data. A log line may hold only a status code, a fixed description or an error name, never a provider or exception message.
 - When changing the contact API, preserve its validation and security protections: server validation and sanitising, HTML escaping, hidden trap field, minimum fill time, same-origin and content-type checks, size limit, rate limit, duplicate-send protection and generic error responses.
 - Never change environment variables, DNS or email configuration (provider, sender, recipient, sending switch) without explicit approval.
-- Keep the contact form in demo mode unless both `RESEND_API_KEY` and `CONTACT_FORM_ENABLED=true` are configured.
+- Keep the contact form in demo mode unless both `RESEND_API_KEY` and `CONTACT_FORM_ENABLED=true` are configured. The footer newsletter, Talent waitlist, Safe AI self-check email and careers application use the same switch and sender through `/api/forms` and `/api/careers` (FORMS-1, `CLAUDE.md` §8); add no other sending path.
 - Never enable live email sending (Preview or Production) before the domain is verified in Resend and the privacy notice is approved. A delivery test on a local machine that the owner asks for (for example with the temporary test sender) is not live sending.
 - The final sender and recipient are `hello@xvoxlabs.com` (`data/contact.js`). `CONTACT_FORM_FROM` and `CONTACT_FORM_TO` are temporary test overrides: set them only on a local machine, never in Vercel and never in a committed file.
 - Never commit `.env.local` or any other env file (`.gitignore` excludes `.env*`).

@@ -49,3 +49,10 @@
     opacity: 1;
   }
 }
+
+/* Phones (MOBILE-1): tabs are 40px tall so they are comfortable to tap. */
+@media (max-width: 809px) {
+  .tab {
+    min-height: 40px;
+  }
+}

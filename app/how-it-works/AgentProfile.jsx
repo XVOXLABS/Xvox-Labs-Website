@@ -56,7 +56,7 @@ function ProfileMarket({ blocks, catalogue, href, title, all }) {
   return (
     <Section className={styles.following}>
       <SectionHead layout="side" eyebrow={block(blocks, "span.eyebrow").text} title={title} action={<Button href={href} variant="secondary">{all}</Button>} />
-      <Frame className={styles.four}>
+      <Frame className={styles.four} data-carousel>
         {visible.map((item) => <ItemCard key={item.id} item={item} />)}
       </Frame>
       {PURCHASE_ENABLED && samples.length ? <details className={styles.sourceNote}>
@@ -158,7 +158,7 @@ export default function AgentProfile({ entry }) {
       <Section className={styles.following}>
         <SectionHead layout="side" eyebrow={block(uses, "span.eyebrow").text} title={copy(`${agent.name} solves`)}
           action={<Button href={allUses.href} variant="secondary">{allUses.text}</Button>} />
-        <Frame className={styles.three}>
+        <Frame className={styles.three} data-carousel>
           {related.map((solution) => <Card key={solution.href} href={solution.href} className={styles.relatedCard}>
             <Category color={solution.category.color}>{solution.category.name}</Category><h3>{solution.title}</h3>
             <p className={styles.muted}>{solution.description}</p>
