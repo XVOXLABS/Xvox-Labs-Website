@@ -9,6 +9,7 @@
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-inline-size: 0;
@@ -112,5 +113,45 @@
 @media (max-width: 809px) {
   .soon {
     font-size: 12px;
+  }
+}
+
+/* A card with a written case study: the whole card is the link to its page. */
+.stretch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-block-start: auto;
+  padding-block-start: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.card[data-linked] .more svg {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .card[data-linked]:hover .more svg {
+    transform: translateX(3px);
+  }
+}
+
+.card:has(.stretch:focus-visible) {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* A row of exactly three (the case study pages) fills the width on desktop. */
+@media (min-width: 1200px) {
+  .list.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
