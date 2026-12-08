@@ -23,7 +23,7 @@ export function BlueprintButton({ id, children, ...props }) {
   );
 }
 
-export function DepartmentFilter({ options, label, cards }) {
+export function DepartmentFilter({ options, label, cards, gridClassName }) {
   const [active, setActive] = useState(options[0].id);
   return (
     <>
@@ -34,9 +34,9 @@ export function DepartmentFilter({ options, label, cards }) {
           </button>
         ))}
       </div>
-      <Frame className={styles.grid}>
+      <div className={gridClassName}>
         {cards.filter(({ department }) => active === options[0].id || department === active).map(({ content }) => content)}
-      </Frame>
+      </div>
     </>
   );
 }

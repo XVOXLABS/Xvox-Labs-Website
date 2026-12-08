@@ -1,28 +1,15 @@
-/* Related case studies on the solution pages: white cards, words above a large picture. */
-.track {
-  --card-gap: 20px;
-  display: flex;
-  gap: var(--card-gap);
-  /* Room for the hover lift and shadow inside the scrolling row */
-  margin: -8px -6px;
-  padding: 8px 6px 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 6px;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
+/* Related case studies on the solution pages: soft grey cards, centred words and a picture. */
+.grid {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
-.track::-webkit-scrollbar {
-  display: none;
-}
-
-.track > li {
+.grid > li {
   display: flex;
-  flex: 0 0 100%;
   min-inline-size: 0;
-  scroll-snap-align: start;
 }
 
 .card {
@@ -31,10 +18,11 @@
   flex-direction: column;
   min-inline-size: 0;
   overflow: hidden;
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: 0 2px 12px rgba(15, 15, 15, 0.05);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-control) 70%, var(--color-surface)), var(--color-surface));
   color: var(--color-ink);
+  text-align: center;
   transition:
     transform var(--dur) var(--ease-out),
     box-shadow var(--dur) var(--ease-out);
@@ -42,40 +30,44 @@
 
 .body {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 28px 24px 24px;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 24px;
 }
 
 .body h3 {
   font-size: var(--fs-h4);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  overflow-wrap: anywhere;
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-title);
+  text-wrap: balance;
 }
 
 .body p {
-  max-inline-size: 42ch;
+  max-inline-size: 40ch;
   color: var(--color-ink-muted);
-  line-height: 1.5;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
 }
 
 .more {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-block-start: auto;
-  padding-block-start: 8px;
-  font-weight: 500;
+  margin-block-start: 6px;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
 }
 
+/* The picture sits at the foot of the card unless the card turns it to the top */
 .visual {
   position: relative;
-  aspect-ratio: 16 / 9;
+  align-self: center;
   overflow: hidden;
+  margin-block-start: auto;
+  transition: translate var(--dur) var(--ease-out);
 }
 
 .visual img,
@@ -87,7 +79,22 @@
 
 .visual img {
   object-fit: cover;
-  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+/* A photograph rises out of the bottom edge like a screen */
+.photo {
+  inline-size: calc(100% - 48px);
+  aspect-ratio: 16 / 9;
+  border: 6px solid var(--color-surface);
+  border-block-end: 0;
+  border-radius: var(--radius-inner) var(--radius-inner) 0 0;
+  box-shadow: 0 -2px 28px rgba(15, 15, 15, 0.1);
+}
+
+.drawing {
+  inline-size: min(100% - 32px, 460px);
+  aspect-ratio: 400 / 220;
+  margin-block-end: 16px;
 }
 
 .card:focus-visible {
@@ -102,94 +109,114 @@
 @media (hover: hover) {
   .card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 24px rgba(15, 15, 15, 0.09);
+    box-shadow: 0 14px 30px rgba(15, 15, 15, 0.08);
   }
 
   .card:hover .more {
     color: var(--color-accent);
   }
 
-  .card:hover .visual img {
-    transform: scale(1.03);
-  }
-}
-
-.controls {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-}
-
-.controls button {
-  display: inline-grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--color-control);
-  color: var(--color-ink);
-  cursor: pointer;
-  transition:
-    background-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
-}
-
-.controls button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-@media (hover: hover) {
-  .controls button:hover:not(:disabled) {
-    background: var(--color-control-active);
-    color: var(--color-surface);
+  .card:hover .visual {
+    translate: 0 -4px;
   }
 }
 
 @media (min-width: 810px) {
-  .two > li,
-  .many > li {
-    flex-basis: calc((100% - var(--card-gap)) / 2);
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
-  /* One card: words beside the picture, across the full width */
-  .one .card {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  .grid > li {
+    grid-column: span 6;
+  }
+
+  .one > li {
+    grid-column: 1 / -1;
+  }
+
+  .three > li {
+    grid-column: span 4;
+  }
+
+  /* Four: a wide and a narrow card, then the other way round */
+  .four > li:nth-child(1),
+  .four > li:nth-child(4) {
+    grid-column: span 7;
+  }
+
+  .four > li:nth-child(2),
+  .four > li:nth-child(3) {
+    grid-column: span 5;
+  }
+
+  /* Picture above the words, in turn: the second card, and in a set of four the third instead of the fourth */
+  .grid:not(.four) > li:nth-child(even) .visual,
+  .four > li:nth-child(2) .visual,
+  .four > li:nth-child(3) .visual {
+    order: -1;
+    margin-block: 0;
+  }
+
+  .grid:not(.four) > li:nth-child(even) .photo,
+  .four > li:nth-child(2) .photo,
+  .four > li:nth-child(3) .photo {
+    border-block: 0 6px solid var(--color-surface);
+    border-radius: 0 0 var(--radius-inner) var(--radius-inner);
+    box-shadow: 0 6px 28px rgba(15, 15, 15, 0.1);
+  }
+
+  .grid:not(.four) > li:nth-child(even) .drawing,
+  .four > li:nth-child(2) .drawing,
+  .four > li:nth-child(3) .drawing {
+    margin-block-start: 24px;
+  }
+
+  .grid:not(.four) > li:nth-child(even) .body,
+  .four > li:nth-child(2) .body,
+  .four > li:nth-child(3) .body {
+    margin-block-start: auto;
+  }
+
+  /* Wide and narrow neighbours get pictures of about the same height */
+  .four > li:nth-child(1) .photo,
+  .four > li:nth-child(4) .photo {
+    aspect-ratio: 2 / 1;
+  }
+
+  .four > li:nth-child(2) .photo,
+  .four > li:nth-child(3) .photo {
+    aspect-ratio: 4 / 3;
   }
 
   .one .body {
-    justify-content: center;
-    gap: 16px;
-    padding: 40px;
+    padding-block: 44px 32px;
   }
 
   .one .body h3 {
     font-size: var(--fs-h3);
   }
 
-  .one .more {
-    margin-block-start: 0;
+  .one .photo {
+    inline-size: min(100% - 64px, 760px);
   }
-}
 
-@media (min-width: 1100px) {
-  .many > li {
-    flex-basis: calc((100% - var(--card-gap) * 2) / 3);
+  .one .drawing {
+    inline-size: min(100% - 64px, 640px);
+    margin-block-end: 28px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .visual img,
-  .controls button {
+  .visual {
     transition: none;
   }
 
-  .card:hover,
-  .card:hover .visual img {
+  .card:hover {
     transform: none;
+  }
+
+  .card:hover .visual {
+    translate: none;
   }
 }

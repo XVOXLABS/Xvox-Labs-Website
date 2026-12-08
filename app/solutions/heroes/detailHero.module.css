@@ -1,0 +1,190 @@
+/* The same frame on every detail page: a window rising from the bottom edge, a phone beside it */
+.stage {
+  --tone: var(--color-accent);
+  position: relative;
+  isolation: isolate;
+  height: 440px;
+  margin-block-start: clamp(36px, 5vw, 60px);
+  overflow: hidden;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-ui);
+  text-align: start;
+  mask-image: linear-gradient(to bottom, #000 84%, transparent);
+}
+
+.stage p,
+.stage ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.orb {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: -1;
+  width: 78%;
+  aspect-ratio: 2.4;
+  translate: -50% -8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-ink) 6%, transparent), transparent);
+}
+
+.window {
+  position: absolute;
+  inset: 36px 232px -20px 32px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+}
+
+.screen {
+  container-type: inline-size;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.phone {
+  position: absolute;
+  right: 20px;
+  bottom: -30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 224px;
+  height: 340px;
+  padding: 28px 18px 18px;
+  border: 6px solid var(--color-ink);
+  border-radius: var(--radius-frame);
+  background: var(--color-surface);
+}
+
+.notch {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 60px;
+  height: 6px;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: var(--color-ink);
+}
+
+.phone p {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+}
+
+.phone ul {
+  display: grid;
+  gap: 10px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--color-line);
+}
+
+.phone li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 1023px) {
+  .window {
+    inset-inline: 0 184px;
+  }
+
+  .phone {
+    right: 0;
+    width: 196px;
+  }
+}
+
+/* Phones: the window takes the width and the phone becomes a card across the bottom */
+@media (max-width: 599px) {
+  .stage {
+    height: 430px;
+    mask-image: none;
+  }
+
+  .window {
+    inset: 12px 0 112px;
+    mask-image: linear-gradient(to bottom, #000 82%, transparent);
+  }
+
+  .phone {
+    right: 14px;
+    bottom: 0;
+    left: 14px;
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    height: auto;
+    min-height: 96px;
+    padding: 14px;
+    border-width: 4px;
+    border-radius: var(--radius-card);
+  }
+
+  .notch,
+  .phone ul {
+    display: none;
+  }
+}
+
+/* Motion: the window settles, the phone arrives and ticks off its list */
+.window {
+  animation: arrive 0.7s var(--ease-out) 0.1s both;
+}
+
+.phone {
+  animation:
+    arrive 0.7s var(--ease-out) 0.35s both,
+    drift 5s ease-in-out 1.2s infinite;
+}
+
+.phone li {
+  animation: arrive 0.5s var(--ease-out) 0.8s both;
+}
+
+.phone li:nth-child(2) { animation-delay: 1.15s; }
+.phone li:nth-child(3) { animation-delay: 1.5s; }
+
+.screen > * > * {
+  animation: arrive 0.6s var(--ease-out) 0.45s both;
+}
+
+.screen > * > *:nth-child(2) { animation-delay: 0.65s; }
+.screen > * > *:nth-child(3) { animation-delay: 0.85s; }
+.screen > * > *:nth-child(n + 4) { animation-delay: 1.05s; }
+
+.orb {
+  animation: breathe 5s ease-in-out infinite;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@keyframes drift {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    transform: scale(1.12);
+    opacity: 0.65;
+  }
+}

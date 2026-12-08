@@ -102,18 +102,18 @@
   padding: 5px 8px;
   border-radius: var(--radius-tag);
   background: var(--color-control);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
   line-height: 1;
   text-transform: uppercase;
 }
 
 .cardTitle {
-  font-size: 1.25rem;
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-title);
 }
 
 .stretch {
@@ -133,8 +133,8 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: var(--color-ink-muted);
 }
 
@@ -152,7 +152,7 @@
   gap: 12px;
   margin-block-start: auto;
   padding-block-start: 4px;
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   color: var(--color-ink-muted);
 }
 
@@ -160,8 +160,8 @@
   display: inline-flex;
   flex: none;
   color: var(--color-ink);
-  font-size: 0.8125rem;
-  font-weight: 500;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
   transition: color var(--dur) var(--ease-out);
 }
 
@@ -238,7 +238,7 @@
   align-items: center;
   gap: 8px 14px;
   margin-block-start: 32px;
-  font-size: 0.8125rem;
+  font-size: var(--fs-caption);
   color: var(--color-ink-muted);
 }
 
@@ -248,10 +248,10 @@
 
 .articleTitle {
   margin-block-start: 18px;
-  font-size: clamp(32px, 4.4vw, 52px);
-  font-weight: 400;
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
   text-wrap: balance;
 }
 
@@ -272,8 +272,8 @@
 }
 
 .reading > p {
-  font-size: 1.0625rem;
-  line-height: 1.8;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
 }
 
 .back {
@@ -281,8 +281,8 @@
   align-items: center;
   min-height: 44px;
   margin-block-start: 32px;
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -300,6 +300,6 @@
 /* Phones (MOBILE-1): the smallest labels are 12px, the smallest comfortable size. */
 @media (max-width: 809px) {
   .tag {
-    font-size: 12px;
+    font-size: var(--fs-label);
   }
 }

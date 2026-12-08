@@ -14,16 +14,16 @@
 
 .words h2 {
   max-width: none;
-  font-size: clamp(30px, 3.5vw, 42px);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
   text-wrap: balance;
 }
 
 .words h2 + p {
   max-width: 44ch;
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 
 .whole {

@@ -13,7 +13,7 @@ import RevealWords from "../../shared/RevealWords/RevealWords";
 import styles from "./ServicePillars.module.css";
 import ArrowLabel, { Arrow } from "@/components/ui/Arrow/Arrow";
 
-// Section 8: heading and supporting text side by side, then four service-area cards in a grey frame
+// Section 8: heading with the supporting text under it, left aligned (owner, Dec 8, 2026), then four service-area cards in a grey frame
 // (owner's design, Dec 1, 2026) and the Xvox Studio note (opens the official Studio site).
 export default function ServicePillars() {
   const s = homeSection(8);
@@ -28,7 +28,6 @@ export default function ServicePillars() {
     <Section>
       <header className={styles.head}>
         <div>
-          <p className={styles.label}>{block(s, "span.eb2").text}</p>
           <h2><RevealWords text={block(s, "h2.big").text} /></h2>
         </div>
         <p className={styles.lead}>{block(s, "p.lead").text}</p>

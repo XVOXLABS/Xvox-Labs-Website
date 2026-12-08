@@ -1,0 +1,131 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid > li {
+  display: flex;
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 2px 12px rgba(15, 15, 15, 0.05);
+  color: var(--color-ink);
+  transition:
+    transform var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.visual {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.visual img,
+.visual svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.visual img {
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 20px 20px 24px;
+}
+
+.body h3 {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-title);
+}
+
+.category {
+  display: block;
+  margin-block-start: 4px;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+}
+
+.arrow {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-control);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.card:focus-visible .arrow {
+  background: var(--color-control-active);
+  color: var(--color-surface);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(15, 15, 15, 0.09);
+  }
+
+  .card:hover .arrow {
+    background: var(--color-control-active);
+    color: var(--color-surface);
+  }
+
+  .card:hover .visual img {
+    transform: scale(1.03);
+  }
+}
+
+@media (min-width: 810px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .visual img,
+  .arrow {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:hover .visual img {
+    transform: none;
+  }
+}

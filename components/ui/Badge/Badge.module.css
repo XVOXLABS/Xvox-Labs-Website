@@ -6,9 +6,9 @@
   border-radius: var(--radius-tag);
   background: var(--color-badge);
   color: var(--color-ink);
-  font-size: 13px;
-  line-height: 19.5px;
-  letter-spacing: -0.02em;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-body);
+  letter-spacing: 0;
   white-space: nowrap;
 }
 
@@ -18,7 +18,7 @@
 
 @media (max-width: 809px) {
   .badge {
-    font-size: 12px;
-    line-height: 18px;
+    font-size: var(--fs-label);
+    line-height: var(--lh-body);
   }
 }

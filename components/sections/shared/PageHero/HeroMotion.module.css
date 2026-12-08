@@ -1,0 +1,27 @@
+.motion {
+  min-width: 0;
+  /* The hero ends clearly before the next section starts */
+  margin-block-end: clamp(40px, 6vw, 80px);
+  animation: rise 0.8s var(--ease-out) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+.motion[data-paused],
+.motion[data-paused] *,
+.motion[data-paused] *::before {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion,
+  .motion *,
+  .motion *::before {
+    animation: none !important;
+  }
+}

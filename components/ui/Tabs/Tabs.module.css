@@ -18,9 +18,9 @@
   border-radius: var(--radius-control);
   background: var(--color-control);
   color: var(--color-ink);
-  font-size: 13px;
-  line-height: 15.6px;
-  font-weight: 400;
+  font-size: var(--fs-small);
+  line-height: var(--lh-title);
+  font-weight: var(--fw-medium);
   transition:
     background-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out);
@@ -29,7 +29,7 @@
 .tab[aria-selected="true"] {
   background: var(--color-control-active);
   color: #ffffff;
-  font-weight: 700;
+  font-weight: var(--fw-medium);
 }
 
 .panel {

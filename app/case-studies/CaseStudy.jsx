@@ -1,15 +1,15 @@
 import { Check } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
 import BuyingLadder from "@/components/sections/shared/BuyingLadder/BuyingLadder";
+import HeroVisual from "@/components/sections/shared/HeroVisual/HeroVisual";
+import PageHero from "@/components/sections/shared/PageHero/PageHero";
 import ItemCard from "@/components/sections/shared/ItemCard/ItemCard";
 import ClosingCta from "@/components/sections/shared/ClosingCta/ClosingCta";
 import Button from "@/components/ui/Button/Button";
-import Category from "@/components/ui/Category/Category";
 import Frame from "@/components/ui/Frame/Frame";
 import Section from "@/components/ui/Section/Section";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
 import { caseStudies, caseStudyText as T } from "@/data/caseStudies";
+import { websiteVisual } from "@/data/heroVisuals";
 import { items } from "@/data/marketplace";
 import { projects } from "@/data/projects";
 import Timeline from "./Timeline";
@@ -48,32 +48,23 @@ export default function CaseStudy({ study }) {
   return (
     <>
       <Section>
-        <nav aria-label="Breadcrumb" className={styles.crumbs}>
-          <ol>
-            <li><Link href={T.breadcrumbRoot.href}>{T.breadcrumbRoot.text}</Link></li>
-            <li><span>{T.breadcrumbList}</span></li>
-            <li><span aria-current="page">{study.name}</span></li>
-          </ol>
-        </nav>
-        <SectionHeader
-          level={1}
+        <PageHero
+          breadcrumbs={[T.breadcrumbRoot, { text: T.breadcrumbList }, { text: study.name }]}
+          eyebrow={study.industry}
           title={study.name}
-          eyebrow={<Category>{study.industry}</Category>}
-          lead={study.tagline}
-          action={
-            <div className={styles.actions}>
+          description={study.tagline}
+          actions={
+            <>
               <Button href={study.website}>{T.visit}</Button>
               <Button href="/book" variant="secondary">{T.contact}</Button>
-            </div>
+            </>
+          }
+          visual={
+            <HeroVisual spec={websiteVisual(study, project)}>
+              {Scene ? <svg viewBox="0 0 400 220" focusable="false" preserveAspectRatio="xMidYMid slice"><Scene /></svg> : null}
+            </HeroVisual>
           }
         />
-        <div className={styles.visual} aria-hidden="true">
-          {project?.image ? (
-            <Image src={project.image} alt="" fill priority sizes="(max-width: 1199px) 100vw, 1100px" />
-          ) : Scene ? (
-            <svg viewBox="0 0 400 220" focusable="false" preserveAspectRatio="xMidYMid slice"><Scene /></svg>
-          ) : null}
-        </div>
         <Frame className={styles.factsFrame}>
           <dl className={styles.facts}>
             <div><dt>{T.facts.industry}</dt><dd>{study.industry}</dd></div>

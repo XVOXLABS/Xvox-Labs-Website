@@ -8,7 +8,7 @@
 }
 
 .header {
-  gap: 18px;
+  gap: 12px;
 }
 
 .main {
@@ -26,9 +26,9 @@
 /* The label: text only, in a 28px row */
 .eyebrow > span {
   min-height: 28px;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
   color: var(--color-ink);
 }
 
@@ -43,40 +43,40 @@
 
 .display {
   font-size: var(--fs-display);
-  line-height: 1;
+  line-height: var(--lh-display);
   letter-spacing: var(--ls-display);
 }
 
 /* Page headings */
 .h1 {
-  max-width: 17ch;
+  max-width: 20ch;
   font-size: var(--fs-h1);
   line-height: var(--lh-h1);
   letter-spacing: var(--ls-h1);
 }
 
 .wide {
-  max-width: 15ch;
-  font-size: clamp(40px, 7vw, 92px);
+  max-width: 20ch;
+  font-size: var(--fs-h1);
   line-height: var(--lh-h1);
   letter-spacing: var(--ls-h1);
 }
 
 .stub {
-  font-size: clamp(36px, 6vw, 76px);
+  font-size: var(--fs-h1);
   line-height: var(--lh-h1);
   letter-spacing: var(--ls-h1);
 }
 
 .agent {
-  font-size: clamp(48px, 6vw, 80px);
+  font-size: var(--fs-h1);
   line-height: var(--lh-h1);
-  letter-spacing: -0.04em;
+  letter-spacing: var(--ls-h1);
 }
 
 /* Section headings */
 .h2 {
-  max-width: 20ch;
+  max-width: 26ch;
   font-size: var(--fs-h2);
   line-height: var(--lh-h2);
   letter-spacing: var(--ls-h2);
@@ -84,7 +84,7 @@
 
 .lead {
   max-width: 48ch;
-  margin-top: 16px;
+  margin-top: 12px;
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
   color: var(--color-ink-muted);
@@ -115,27 +115,17 @@
   margin-inline: auto;
 }
 
-/* Two-column section heading: the label starts at the container's left edge and the heading block ends at its
-   right edge, as wide as its text up to 640px */
-.split {
-  display: grid;
-  grid-template-columns: minmax(180px, 1fr) fit-content(640px);
-  align-items: start;
-  column-gap: 32px;
+/* A section heading with an action: words on the left, the action at the right edge */
+.withAction .main {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
 }
 
-.split .eyebrow {
-  padding-top: 14px;
-}
-
-.split .eyebrow > span {
-  min-height: 0;
-}
-
-.split .title {
-  max-width: none;
-  /* Even lines, so the block can end at the right edge without a single word on the last line */
-  text-wrap: balance;
+.withAction .text {
+  flex: 1 1 340px;
 }
 
 .side .main {
@@ -148,7 +138,7 @@
 
 .closing {
   gap: 0;
-  padding: clamp(56px, 9vw, 120px) 16px;
+  padding: clamp(48px, 7vw, 88px) 16px;
   border-top: 1px solid var(--color-line);
 }
 
@@ -158,19 +148,7 @@
 
 .closing .title {
   max-width: none;
-  font-size: clamp(38px, 6vw, 76px);
-  line-height: var(--lh-h1);
-  letter-spacing: -0.045em;
-}
-
-@media (max-width: 699px) {
-  .split {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 12px;
-  }
-
-  .split .eyebrow {
-    padding-top: 0;
-  }
-
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
 }

@@ -30,6 +30,8 @@ export const caseStudyText = {
   flowLabel: "User flow",
   flowTitle: "From first visit to enquiry.",
   draftNote: "Planning, structure and flow are drafted from the live website and await the owner's review.",
+  selectedTitle: "Selected work",
+  selectedLead: "Explore our website design and digital experiences.",
   relatedEyebrow: "Related",
   relatedTitle: "Pieces of this, ready to download.",
 };

@@ -2,17 +2,24 @@ import Link from "next/link";
 import { Arrow } from "@/components/ui/Arrow/Arrow";
 import { caseStudyText } from "@/data/caseStudies";
 import { projectsText as T } from "@/data/projects";
-import CardCarousel from "./CardCarousel";
 import { ProjectVisual, projectHref } from "./ProjectPreviews";
 import styles from "./relatedCaseStudies.module.css";
 
-// The related case studies of one solution: one card fills the width, two share it, three or more scroll in a
-// carousel. Below 810px more than one card is always a one-card carousel.
+// The related case studies of one solution, as a grid of soft cards after the owner's reference
+// (Dec 8, 2026): one card fills the width; two, three or four share it, with the picture below or above the
+// words in turn. Below 810px more than one card is a one-card carousel.
+const LAYOUTS = { 1: "one", 3: "three", 4: "four" };
+
 export default function RelatedCaseStudies({ projects }) {
-  const count = projects.length === 1 ? "one" : projects.length === 2 ? "two" : "many";
-  const sizes = count === "one" ? "(min-width: 810px) 640px, 100vw" : count === "two" ? "(min-width: 810px) 560px, 100vw" : "(min-width: 1100px) 370px, (min-width: 810px) 50vw, 100vw";
+  const many = projects.length > 1;
+  const sizes = many ? "(min-width: 810px) 560px, 100vw" : "(min-width: 810px) 760px, 100vw";
   return (
-    <CardCarousel label={T.title} count={count}>
+    <ul
+      className={`${styles.grid} ${styles[LAYOUTS[projects.length]] ?? ""}`.trim()}
+      role="list"
+      data-carousel={many ? "" : undefined}
+      data-carousel-label={many ? T.title : undefined}
+    >
       {projects.map((project) => (
         <li key={project.id} data-project={project.id}>
           <Link href={projectHref(project.id)} className={styles.card} aria-labelledby={`study-${project.id}`} aria-describedby={`study-${project.id}-text`}>
@@ -21,10 +28,10 @@ export default function RelatedCaseStudies({ projects }) {
               <p id={`study-${project.id}-text`}>{project.description}</p>
               <span className={styles.more}>{caseStudyText.view} <Arrow /></span>
             </div>
-            <ProjectVisual project={project} className={styles.visual} sizes={sizes} />
+            <ProjectVisual project={project} className={`${styles.visual} ${project.image ? styles.photo : styles.drawing}`} sizes={sizes} />
           </Link>
         </li>
       ))}
-    </CardCarousel>
+    </ul>
   );
 }

@@ -12,9 +12,9 @@
 
 .crumbs {
   margin-bottom: 22px;
-  font-size: 13px;
+  font-size: var(--fs-caption);
   /* 24px keeps the link at the minimum target height (the reference uses 19.5px) */
-  line-height: 24px;
+  line-height: var(--lh-body);
   color: var(--color-ink-muted);
 }
 
@@ -44,7 +44,7 @@
 }
 
 .crumbs [aria-current="page"] {
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   color: var(--color-ink);
 }
 
@@ -53,26 +53,26 @@
   display: flex;
   align-items: center;
   min-height: 28px;
-  font-size: 13px;
-  line-height: 13px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
+  font-size: var(--fs-caption);
+  line-height: 1;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
 
 .title {
   max-width: 17ch;
   margin-top: 18px;
-  font-size: clamp(38px, 6.4vw, 80px);
-  line-height: 1.04;
-  letter-spacing: -0.035em;
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
 }
 
 .lead {
   max-width: 48ch;
   margin-top: 16px;
-  font-size: clamp(16px, 1.4vw, 18px);
-  line-height: 1.5;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
   color: var(--color-ink-muted);
 }
 
@@ -134,26 +134,14 @@
   transition: none;
 }
 
-/* Light sweep on hover (.sheen) */
-.sheen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.6) 50%, transparent 62%);
-  transform: translateX(-110%);
-  transition: transform 0.9s;
-  pointer-events: none;
-}
-
 .category {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
-  line-height: 14px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-size: var(--fs-micro);
+  line-height: var(--lh-title);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
 
@@ -165,14 +153,14 @@
 }
 
 .card h3 {
-  font-size: 24px;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
 }
 
 .card p {
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
   color: var(--color-ink-muted);
 }
 
@@ -182,9 +170,9 @@
   justify-content: flex-end;
   gap: 8px;
   margin-top: auto;
-  font-size: 14px;
-  line-height: 21px;
-  font-weight: 500;
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-medium);
 }
 
 .arrow {
@@ -195,7 +183,7 @@
   height: 34px;
   border-radius: var(--radius-control);
   background: var(--color-control);
-  font-weight: 400;
+  font-weight: var(--fw-regular);
   transition:
     background-color 0.2s,
     color 0.2s;
@@ -204,10 +192,6 @@
 @media (hover: hover) {
   .card:hover {
     box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.35);
-  }
-
-  .sheen:hover::after {
-    transform: translateX(110%);
   }
 
   .card:hover .arrow {
@@ -243,6 +227,10 @@
   gap: 36px;
 }
 
+.work .stack {
+  gap: 36px;
+}
+
 /* Label to heading */
 .head {
   gap: 23px;
@@ -250,11 +238,10 @@
 
 /* Section headings (h2.big) */
 .head h2 {
-  max-width: 20ch;
-  margin-inline: auto;
-  font-size: clamp(32px, 4.2vw, 46px);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  max-width: 26ch;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
 }
 
 .chips {
@@ -274,28 +261,28 @@
   /* The reference's line colour */
   box-shadow: inset 0 0 0 1px #e7e7e7;
   color: var(--color-ink);
-  font-size: 14px;
-  line-height: 14px;
-  font-weight: 500;
+  font-size: var(--fs-small);
+  line-height: 1;
+  font-weight: var(--fw-medium);
 }
 
 .closingBox {
-  padding: clamp(56px, 9vw, 120px) 16px;
+  padding: clamp(48px, 7vw, 88px) 16px;
   border-top: 1px solid #e7e7e7;
   text-align: center;
 }
 
 .closingBox h2 {
-  font-size: clamp(38px, 6vw, 76px);
-  line-height: 1.04;
-  letter-spacing: -0.045em;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
 }
 
 .closingBox p {
   max-width: 48ch;
   margin: 16px auto 0;
-  font-size: clamp(16px, 1.4vw, 18px);
-  line-height: 1.5;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
   color: var(--color-ink-muted);
 }
 
@@ -325,6 +312,6 @@
 /* Phones (MOBILE-1): the smallest labels are 12px, the smallest comfortable size. */
 @media (max-width: 809px) {
   .category {
-    font-size: 12px;
+    font-size: var(--fs-label);
   }
 }

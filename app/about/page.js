@@ -3,7 +3,7 @@ import Section from "@/components/ui/Section/Section";
 import { about } from "@/data/about";
 import AboutHero from "./AboutHero";
 import TeamBanner from "./TeamBanner";
-import TeamShowcase from "./TeamShowcase";
+import TeamGrid from "./TeamGrid";
 import styles from "./about.module.css";
 
 export const metadata = { title: "About" };
@@ -29,7 +29,7 @@ function Purpose() {
 function Team() {
   return (
     <Section className={styles.following}>
-      <TeamShowcase team={about.team} />
+      <TeamGrid team={about.team} />
     </Section>
   );
 }

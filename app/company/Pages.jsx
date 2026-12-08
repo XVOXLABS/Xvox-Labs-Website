@@ -79,23 +79,20 @@ export function PricingPage({ entry }) {
         <CompareTable blocks={compare} />
       </Section>
       <Section className={styles.following}>
-        <SectionHead eyebrow={block(review, "span.eyebrow").text} title={block(review, "h2.big").text}
+        <SectionHead keepLabel eyebrow={block(review, "span.eyebrow").text} title={block(review, "h2.big").text}
           action={<div className={styles.actions}>
             <Button href={reviewPackages.href}>{reviewPackages.text}</Button>
             <Button href={selfCheck.href} variant="secondary">{selfCheck.text}</Button>
           </div>} />
       </Section>
       <Section className={styles.following}>
-        <SectionHead eyebrow={block(market, "span.eyebrow").text} title={block(market, "h2.big").text}
+        <SectionHead keepLabel eyebrow={block(market, "span.eyebrow").text} title={block(market, "h2.big").text}
           action={<Button href={block(market, "a.btn").href} className={styles.tall}>{block(market, "a.btn").text}</Button>} />
       </Section>
       <Section className={styles.following}>
         <div className={styles.faqLayout}>
-          <div className={styles.faqHead}>
-            <SectionHead split={false} eyebrow={block(faq, "span.eyebrow").text} title={block(faq, "h2.big").text} />
-            <p>{block(faq, "p.lead").text}</p>
-            <Button href={VOX_HREF} variant="secondary" className={styles.tall}>{block(faq, "button.btn").text}</Button>
-          </div>
+          <SectionHead layout="center" eyebrow={block(faq, "span.eyebrow").text} title={block(faq, "h2.big").text}
+            lead={block(faq, "p.lead").text} />
           <Accordion numbered={false} defaultOpen={-1}
             items={blocksByTag(faq, "button").map((q, i) => ({ question: q.text, answer: blocksByTag(faq, "p")[i].text }))} />
         </div>

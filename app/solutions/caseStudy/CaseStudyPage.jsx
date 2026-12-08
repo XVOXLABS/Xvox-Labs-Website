@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import PageHero from "@/components/sections/shared/PageHero/PageHero";
 import ItemCard from "@/components/sections/shared/ItemCard/ItemCard";
 import Accordion from "@/components/ui/Accordion/Accordion";
 import Button from "@/components/ui/Button/Button";
@@ -12,6 +12,7 @@ import { VOX_HREF } from "@/lib/actions";
 import Carousel from "./Carousel";
 import Newsletter from "./Newsletter";
 import Progress from "./Progress";
+import DetailHero from "../heroes/DetailHero";
 import Share from "./Share";
 import Timeline from "./Timeline";
 import styles from "./caseStudyPage.module.css";
@@ -19,7 +20,7 @@ import styles from "./caseStudyPage.module.css";
 
 // One heading style for every section of the template: label above, large heading, as in the reference.
 function Head({ eyebrow, title, lead }) {
-  return <SectionHeader level={2} size="h2" split={false} eyebrow={eyebrow} title={title} lead={lead} reveal />;
+  return <SectionHeader level={2} size="h2" keepLabel eyebrow={eyebrow} title={title} lead={lead} reveal />;
 }
 
 function Checks({ list }) {
@@ -46,26 +47,18 @@ export default function CaseStudyPage({ page }) {
       <Progress />
 
       <Section>
-        <nav aria-label="Breadcrumb">
-          <ol className={styles.crumbs}>
-            <li><Link href={T.breadcrumbRoot.href}>{T.breadcrumbRoot.text}</Link></li>
-            <li><Link href={department.href}>{department.text}</Link></li>
-            <li><span aria-current="page">{T.breadcrumbLast}</span></li>
-          </ol>
-        </nav>
-        <SectionHeader
-          level={1}
-          size={page.heading.length > 60 ? "h2" : undefined}
+        <PageHero
+          breadcrumbs={[T.breadcrumbRoot, department, { text: T.breadcrumbLast }]}
           eyebrow={page.eyebrow}
           title={page.heading}
-          lead={page.lead}
-          action={
-            <div className={styles.actions}>
+          description={page.lead}
+          actions={
+            <>
               <Button href="/book">{T.contact}</Button>
               {page.blueprintId ? <Button href={`/marketplace/${page.blueprintId}`} variant="secondary">{`${T.blueprint} ↗`}</Button> : null}
-              <Button href={VOX_HREF} variant="secondary">{`${T.askVox} →`}</Button>
-            </div>
+            </>
           }
+          visual={<DetailHero page={page} />}
         />
         {page.note ? <p className={styles.note}><span className={styles.ph}>Note</span>{page.note}</p> : null}
 

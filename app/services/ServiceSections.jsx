@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SectionHead from "@/components/sections/shared/SectionHead/SectionHead";
+import PageHero from "@/components/sections/shared/PageHero/PageHero";
 import ServiceCta from "@/components/sections/shared/ServiceCta/ServiceCta";
 import Button from "@/components/ui/Button/Button";
 import Card from "@/components/ui/Card/Card";
@@ -8,33 +9,20 @@ import Frame from "@/components/ui/Frame/Frame";
 import Price from "@/components/ui/Price/Price";
 import Section from "@/components/ui/Section/Section";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
-import { areaDetails, serviceDetails } from "@/data/serviceDetails";
 import { pricingDisplay } from "@/data/pricing";
-import { askVox } from "@/data/site";
 import { areasInOrder, safeReview as safe, servicesForArea, servicesText as T } from "@/data/servicesPages";
 import { VOX_HREF, externalProps } from "@/lib/actions";
 import { block, blocksByTag, fill } from "@/lib/content";
 import ServiceFragments from "./ServiceFragments";
 import ServiceBooking from "./ServiceBooking";
 import ServiceArt from "./ServiceArt";
+import ServiceHero from "./heroes/ServiceHero";
 import styles from "./services.module.css";
 import { PURCHASE_ENABLED } from "@/lib/commerce";
 import ArrowLabel, { Arrow } from "@/components/ui/Arrow/Arrow";
 
 function section(entry, index) {
   return entry.sections.find((part) => part.index === index).blocks;
-}
-
-function Breadcrumbs({ items }) {
-  return (
-    <nav aria-label="Breadcrumb" className={styles.crumbs}>
-      <ol>
-        {items.map(({ href, text }) => (
-          <li key={text}>{href ? <Link href={href}>{text}</Link> : <span aria-current="page">{text}</span>}</li>
-        ))}
-      </ol>
-    </nav>
-  );
 }
 
 function Closing({ blocks, className }) {
@@ -52,26 +40,18 @@ function Closing({ blocks, className }) {
 
 export function Hub({ entry }) {
   const hero = section(entry, 0);
-  const book = block(hero, "a.btn");
   const studio = section(entry, 2);
   const ready = section(entry, 3);
   const browse = block(ready, "a.btn");
   return (
     <>
       <Section>
-        <header className={styles.hubHead} data-page-head="">
-          <div className={styles.hubTitle}>
-            <p className={styles.hubLabel}>{block(hero, "span.eyebrow").text}</p>
-            <h1>{entry.title}</h1>
-          </div>
-          <div className={styles.hubIntro}>
-            <p>{T.hubLead}</p>
-            <div className={styles.actions}>
-              <ServiceBooking href={book.href} about={block(hero, "span.eyebrow").text} path={T.bookPath}>{book.text}</ServiceBooking>
-              <Button href={VOX_HREF} variant="secondary">{block(hero, "button.btn").text}</Button>
-            </div>
-          </div>
-        </header>
+        <PageHero
+          eyebrow={block(hero, "span.eyebrow").text}
+          title={entry.title}
+          description={T.hubLead}
+          visual={<ServiceHero id="hub" />}
+        />
       </Section>
       <Section className={styles.following}>
         <Frame className={styles.areas} data-carousel>
@@ -137,17 +117,17 @@ export function Area({ entry }) {
     <>
       <ServiceFragments key={area.id} />
       <Section className={styles.areaHero}>
-        <div>
-          <Breadcrumbs items={[categoryLabel, { text: area.name }]} />
-          <SectionHeader level={1} title={area.name} lead={<>{area.line} {areaDetails[area.id]} {lead}</>}
-            action={isAI ? null : (
-              <div className={styles.actions}>
-                <ServiceBooking href={book.href} about={area.name} path={T.bookPath}>{book.text}</ServiceBooking>
-                <Button href={isSafe ? safe.selfCheckHref : VOX_HREF} variant="secondary">{secondary}</Button>
-                {isSafe ? <Button href={VOX_HREF} variant="secondary" className={styles.mobileVox} arrow>{askVox.label}</Button> : null}
-              </div>
-            )} />
-        </div>
+        <PageHero
+          breadcrumbs={[categoryLabel, { text: area.name }]}
+          title={area.name}
+          description={area.line}
+          visual={<ServiceHero id={area.id} />}
+          actions={isSafe ? (
+            <div className={styles.actions}>
+              <Button href={safe.selfCheckHref} variant="secondary">{secondary}</Button>
+            </div>
+          ) : null}
+        />
       </Section>
       <Section className={styles.areaServices} containerClassName={styles.areaServiceContainer}>
         {isAI ? null : <SectionHead eyebrow={categoryLabel.text} title={T.indexTitle} />}
@@ -255,7 +235,7 @@ function ServiceSection({ entry, category, level }) {
           <p className={styles.serviceCategory}>{category}</p>
           <Title id={headingId} className={styles.serviceTitle}>{service.title}</Title>
           <p className={styles.serviceSummary}>{service.summary}</p>
-          <p className={styles.muted}>{service.description} {serviceDetails[service.id]}</p>
+          <p className={styles.muted}>{service.description}</p>
           <div className={styles.deliverables}>
             <Label className={styles.panelLabel}>{T.deliverables}</Label>
             <ul className={styles.activities} role="list">

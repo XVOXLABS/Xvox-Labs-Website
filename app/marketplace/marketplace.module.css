@@ -77,7 +77,7 @@
   background: none;
   color: var(--color-ink);
   font: inherit;
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
 }
 
 .searchBox input:focus-visible {
@@ -87,10 +87,10 @@
 .filterHeading {
   margin: 0 0 8px;
   color: var(--color-ink-muted);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 15px;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-ui);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
 
@@ -110,9 +110,10 @@
   border-radius: var(--radius-control);
   background: none;
   color: var(--color-ink);
-  font-size: 15px;
+  font-size: var(--fs-small);
   text-align: start;
   overflow-wrap: anywhere;
+  font-weight: var(--fw-medium);
 }
 
 @media (hover: hover) {
@@ -129,7 +130,7 @@
 .optionCount {
   flex: none;
   color: var(--color-ink-muted);
-  font-size: 13px;
+  font-size: var(--fs-caption);
 }
 
 .options button[aria-pressed="true"] .optionCount {
@@ -166,7 +167,7 @@
   align-items: center;
   gap: 8px;
   color: var(--color-ink-muted);
-  font-size: 13px;
+  font-size: var(--fs-caption);
 }
 
 .sort select {
@@ -177,7 +178,7 @@
   background: var(--field-bg);
   color: var(--color-ink);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--fs-small);
   outline: 0;
   transition:
     border-color var(--dur-fast) var(--ease-out),
@@ -258,14 +259,16 @@
 
 .installCta h2 {
   font-size: var(--fs-h4);
-  font-weight: 500;
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-title);
 }
 
 .installCta p {
   margin-block-start: 4px;
   color: var(--color-on-dark);
   opacity: 0.75;
-  font-size: 14px;
+  font-size: var(--fs-body);
 }
 
 .installCta :is(a, button) {
@@ -308,7 +311,7 @@
   padding: 6px 12px;
   border-radius: var(--radius-tag);
   background: var(--color-frame);
-  font-size: 13px;
+  font-size: var(--fs-caption);
 }
 
 .itemPage {
@@ -345,11 +348,12 @@
 
 .eyebrow {
   color: var(--color-ink-muted);
-  font-size: 14px;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
 }
 
 .title {
-  font-size: clamp(34px, 4vw, 52px);
+  font-size: var(--fs-h2);
   line-height: var(--lh-h2);
   letter-spacing: var(--ls-h2);
 }
@@ -361,7 +365,7 @@
 }
 
 .price {
-  font-size: 28px;
+  font-size: var(--fs-h3);
 }
 
 .price a {
@@ -375,10 +379,10 @@
 .label {
   margin: 6px 0 10px;
   color: var(--color-ink-muted);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 15px;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-ui);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
 
@@ -394,7 +398,7 @@
 .ticks li {
   display: flex;
   gap: 10px;
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
 }
 
 .ticks li::before {
@@ -406,7 +410,7 @@
   height: 20px;
   border-radius: var(--radius-tag);
   background: var(--color-frame);
-  font-size: 11px;
+  font-size: var(--fs-micro);
 }
 
 .tools {
@@ -455,8 +459,8 @@
 .links small {
   display: block;
   color: var(--color-ink-muted);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--fs-label);
+  line-height: var(--lh-body);
 }
 
 .related {
@@ -500,9 +504,9 @@
   align-items: center;
   min-height: 28px;
   padding-inline-end: 38px;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--color-ink);
 }
@@ -510,10 +514,10 @@
 /* Phones (MOBILE-1): the smallest labels are 12px, the smallest comfortable size. */
 @media (max-width: 809px) {
   .filterHeading {
-    font-size: 12px;
+    font-size: var(--fs-label);
   }
 
   .label {
-    font-size: 12px;
+    font-size: var(--fs-label);
   }
 }

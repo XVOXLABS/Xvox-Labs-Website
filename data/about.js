@@ -1,6 +1,6 @@
 // Owner-approved About copy and stock team placeholders (Dec 2, 2026).
-// Dec 3, 2026 (owner): the team is a one-at-a-time showcase; the filters are gone.
-// Dec 3, 2026: added the illustration note and team banner text from the owner's reference.
+// Dec 8, 2026 (owner): the team is a two-row grid of round portraits that pages with arrows when needed.
+// Dec 3, 2026: added the team banner text from the owner's reference.
 // Dec 3, 2026 (owner): the "Our Values" block and, later, the whole "Five ways we help" section are removed,
 // as are the Careers, Blog & Guides and XvoxStudio cards.
 export const about = {
@@ -10,8 +10,13 @@ export const about = {
     description: "Xvox Labs is an AI-driven technology and creative solutions company helping businesses simplify operations, build digital products and create meaningful digital experiences.",
     book: { label: "Book a call", href: "/book" },
     how: { label: "How we work", href: "/how-it-works" },
-    // Mascot illustration: Vox above the five core agents, in the order of the owner's reference.
-    note: "Pieces first. Then the full picture.",
+    // The three hero columns: titles taken from the description above, each with that service area’s own line.
+    pillars: [
+      { id: "operations", area: "ai", label: "Simplify operations" },
+      { id: "products", area: "design", label: "Build digital products" },
+      { id: "experiences", area: "brand", label: "Create meaningful digital experiences" },
+    ],
+    // The five core agents shown in the team banner.
     team: ["scout", "sage", "relay", "quill", "beacon"],
   },
   purpose: {
@@ -30,15 +35,16 @@ export const about = {
     portraitLabel: "Stock portrait",
     stockNote: "Stock portraits and sample profiles illustrate these roles.",
     text: {
-      role: "carousel", label: "Team members", previous: "Previous team member", next: "Next team member",
+      role: "carousel", label: "Team members",
+      previousGroup: "Previous team members", nextGroup: "Next team members", page: "Page {n} of {total}", previous: "Previous team member", next: "Next team member",
       dot: "Show {name}, {role}", status: "{name}, {role}. {n} of {total}",
       x: "{name} on X", linkedin: "{name} on LinkedIn", email: "Email {name}",
     },
     // One record per person, in showing order. Replace the samples with real details when the owner supplies them.
-    // Optional: bio: "…", location: "…", links: { x: "https://…", linkedin: "https://…", email: "name@…" }.
+    // Optional: focus, the part of the photo kept inside the round frame (CSS object-position).
     // Set stock: false (or remove it) once the name and portrait are real.
     members: [
-      { name: "Founder profile", role: "Founder & CEO", image: "/images/about/founder.webp", stock: true },
+      { name: "Founder profile", role: "Founder & CEO", image: "/images/about/founder.webp", focus: "50% 90%", stock: true },
       { name: "Team Member 01", role: "Creative Lead", image: "/images/about/team-01.webp", stock: true },
       { name: "Team Member 02", role: "UI/UX Designer", image: "/images/about/team-02.webp", stock: true },
       { name: "Team Member 03", role: "Video Producer", image: "/images/about/team-03.webp", stock: true },

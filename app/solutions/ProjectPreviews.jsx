@@ -26,11 +26,11 @@ export function ProjectVisual({ project, sizes, className }) {
   );
 }
 
-export default function ProjectPreviews({ projects: all, threeAcross = false }) {
+export default function ProjectPreviews({ projects: all, threeAcross = false, carousel = true }) {
   const projects = all.filter(({ id }) => projectHref(id));
   if (!projects.length) return null;
   return (
-    <ul className={`${styles.list} ${threeAcross ? styles.three : ""}`.trim()} role="list" data-carousel data-carousel-label={T.title}>
+    <ul className={`${styles.list} ${threeAcross ? styles.three : ""}`.trim()} role="list" data-carousel={carousel ? "" : undefined} data-carousel-label={carousel ? T.title : undefined}>
       {projects.map((project) => {
         const href = projectHref(project.id);
         return (

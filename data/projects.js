@@ -2,6 +2,8 @@
 // Speak with Krishna is the Bhagavad Gita AI experience listed in the brief.
 export const projectsText = {
   title: "Case Studies",
+  // Drafted for the list page (Dec 8, 2026); awaiting the owner's review.
+  listLead: "Websites, platforms and AI systems we have designed and built.",
   comingSoon: "Coming Soon",
 };
 

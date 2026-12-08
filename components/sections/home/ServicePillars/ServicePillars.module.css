@@ -1,24 +1,19 @@
 .head {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
-}
-
-.label {
-  margin-block-end: 14px;
-  font-size: 0.875rem;
-  font-weight: 500;
+  gap: 16px;
+  justify-items: start;
 }
 
 .head h2 {
-  font-size: clamp(34px, 3.7vw, 52px);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
   text-wrap: balance;
 }
 
 .lead {
-  max-width: 40ch;
+  max-width: 58ch;
   color: var(--color-ink-muted);
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
@@ -44,11 +39,11 @@ div.grid {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.8125rem;
+  font-size: var(--fs-caption);
 }
 
 .meta b {
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 
 .meta span:last-child {
@@ -64,14 +59,14 @@ div.grid {
 
 .title {
   margin-block-start: 6px;
-  font-size: clamp(28px, 2.9vw, 36px);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
 }
 
 .text {
-  font-size: 0.9375rem;
-  line-height: 1.55;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: var(--color-ink-muted);
 }
 
@@ -96,8 +91,8 @@ div.grid {
   justify-content: space-between;
   gap: 8px;
   padding-block: 6px;
-  font-size: 0.875rem;
-  line-height: 1.35;
+  font-size: var(--fs-small);
+  line-height: var(--lh-ui);
 }
 
 .rows a svg {
@@ -123,13 +118,13 @@ div.grid {
   max-width: 100%;
   min-height: 44px;
   margin-block-start: auto;
-  line-height: 1.25;
+  line-height: var(--lh-title);
   white-space: normal;
 }
 
 .note {
-  font-size: 13px;
-  line-height: 19.5px;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-body);
   color: var(--color-ink-muted);
 }
 
@@ -140,16 +135,6 @@ div.grid {
 }
 
 @media (min-width: 810px) {
-  .head {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    align-items: end;
-    gap: 40px;
-  }
-
-  .lead {
-    justify-self: end;
-  }
-
   div.grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -162,17 +147,8 @@ div.grid {
   }
 }
 
-/* Wide screens: the heading on one line; the supporting text starts at about two thirds. */
 @media (min-width: 1200px) {
-  .head {
-    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
-  }
-
-  .lead {
-    justify-self: start;
-  }
-
   .rows a {
-    font-size: 0.8125rem;
+    font-size: var(--fs-caption);
   }
 }

@@ -18,8 +18,8 @@
 
 .cardTitle {
   margin-block-end: 16px;
-  font-size: 22px;
-  font-weight: 500;
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
 }
 
 .form {
@@ -40,7 +40,7 @@
 }
 
 .field label {
-  font-size: 14px;
+  font-size: var(--fs-small);
 }
 
 .field input {
@@ -92,7 +92,7 @@
 .payment h3 {
   margin-block-end: 4px;
   font-size: var(--fs-h4);
-  font-weight: 500;
+  font-weight: var(--fw-semibold);
 }
 
 .check {
@@ -110,7 +110,7 @@
 
 .error {
   color: var(--color-error);
-  font-size: 14px;
+  font-size: var(--fs-small);
 }
 
 .tall {
@@ -146,7 +146,7 @@
   width: 48px;
   height: 48px;
   border-radius: var(--radius-control);
-  font-size: 22px;
+  font-size: var(--fs-h4);
 }
 
 .lineText {
@@ -158,14 +158,14 @@
 
 .lineText small {
   color: var(--color-ink-muted);
-  font-size: 13px;
+  font-size: var(--fs-caption);
 }
 
 .price {
   flex: none;
   max-width: 9em;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
   text-align: end;
 }
 
@@ -207,7 +207,7 @@
 .confirmTitle {
   font-size: var(--fs-h2);
   line-height: var(--lh-h2);
-  font-weight: 400;
+  font-weight: var(--fw-semibold);
   letter-spacing: var(--ls-h2);
 }
 
@@ -233,7 +233,7 @@
 
 .panel h2 {
   font-size: var(--fs-h4);
-  font-weight: 500;
+  font-weight: var(--fw-semibold);
 }
 
 .panel ul {

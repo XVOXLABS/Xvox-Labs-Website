@@ -23,6 +23,13 @@ export function serviceRelated(entry) {
 
 // SERVICES-3 (Dec 1, 2026): labels and navigation copy for the owner's category page reference.
 export const servicesText = {
+  // Hero artwork of the four category pages (owner-approved AI renders, Dec 8, 2026).
+  heroImages: {
+    design: "/images/services/design.webp",
+    ai: "/images/services/ai.webp",
+    brand: "/images/services/brand.webp",
+    safe: "/images/services/safe.webp",
+  },
   // Overview page (owner's design, Dec 1, 2026): supporting text beside the heading, and the one dot colour that
   // differs from the area's own (Safe AI is purple there, Relay's agent colour).
   hubLead: "Human-led projects in design, AI automation, brand and Safe AI.",

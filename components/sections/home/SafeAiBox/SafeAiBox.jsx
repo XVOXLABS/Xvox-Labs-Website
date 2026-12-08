@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Appear from "@/components/motion/Appear/Appear";
 import Button from "@/components/ui/Button/Button";
-import Category from "@/components/ui/Category/Category";
 import Section from "@/components/ui/Section/Section";
 import { agents } from "@/data/agents";
 import { block, blocksByTag, homeSection } from "@/lib/content";
@@ -19,9 +18,6 @@ export default function SafeAiBox({ className }) {
     <Section className={className}>
       <Appear className={styles.box} data-surface="dark">
         <div className={styles.copy}>
-          <Category dot={false} className={styles.eyebrow}>
-            {block(s, "span.eyebrow").text}
-          </Category>
           <h2 className={styles.title}>
             <RevealWords text={block(s, "h2").text} tone="dark" />
           </h2>

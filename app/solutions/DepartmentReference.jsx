@@ -1,7 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
+import PageHero from "@/components/sections/shared/PageHero/PageHero";
 import RevealWords from "@/components/sections/shared/RevealWords/RevealWords";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
+import PictureCard, { solutionImage } from "./PictureCard";
+import cards from "./pictureCard.module.css";
 import SolutionStagger from "./SolutionStagger";
 import styles from "./departmentReference.module.css";
 import { Arrow } from "@/components/ui/Arrow/Arrow";
@@ -15,15 +17,13 @@ export function DepartmentSection({ variant, children }) {
   );
 }
 
-// Centred section heading with the reference's label tile and word reveal.
-export function DepartmentHead({ eyebrow, title }) {
+// Section heading with the word reveal.
+export function DepartmentHead({ title }) {
   return (
     <SectionHeader
-      layout="center"
       level={2}
       size="h2"
       className={styles.head}
-      eyebrow={<span className={styles.eyebrow}>{eyebrow}</span>}
       title={<RevealWords text={title} />}
     />
   );
@@ -56,51 +56,21 @@ export function DepartmentClosing({ title, lead, children }) {
   );
 }
 
-// Department page top as in the Artifacts reference (PAGES.dept): single-column hero with the wide
-// image, then the solution cards.
-export default function DepartmentReference({ breadcrumbs, eyebrow, title, lead, image, solutions, cardSheen, children }) {
-  const cardClassName = cardSheen ? `${styles.card} ${styles.sheen}` : styles.card;
-
+// Department page top: the shared centred hero (Dec 8, 2026), then the solution picture cards.
+export default function DepartmentReference({ breadcrumbs, title, lead, visual, solutions, children }) {
   return (
     <>
       <section className={styles.hero}>
         <div className={styles.wrap}>
-          <nav aria-label="Breadcrumb" className={styles.crumbs}>
-            <ol>
-              {breadcrumbs.map(({ href, text }) => (
-                <li key={text}>{href ? <Link href={href}>{text}</Link> : <span aria-current="page">{text}</span>}</li>
-              ))}
-            </ol>
-          </nav>
-          <p className={styles.eyebrow}>{eyebrow}</p>
-          <h1 className={styles.title}>
-            <RevealWords text={title} />
-          </h1>
-          <p className={styles.lead}>{lead}</p>
-          <div className={styles.actions}>{children}</div>
-          <div className={styles.image}>
-            <Image src={image} alt="" fill sizes="(max-width: 1131px) 100vw, 1100px" />
-          </div>
+          <PageHero breadcrumbs={breadcrumbs} title={title} description={lead} actions={children} visual={visual} />
         </div>
       </section>
 
       <section className={styles.solutions}>
         <div className={styles.wrap}>
-          <SolutionStagger className={styles.grid}>
+          <SolutionStagger className={cards.grid} data-carousel>
             {solutions.map((solution, i) => (
-              <Link key={solution.slug} href={solution.href} className={cardClassName} style={{ "--i": Math.min(i, 10) }}>
-                <span className={styles.category}>
-                  <span className={styles.dot} style={{ background: solution.category.color }} aria-hidden="true" />
-                  {solution.category.name}
-                </span>
-                <h3>{solution.title}</h3>
-                <p>{solution.description}</p>
-                <span className={styles.more}>
-                  <span className={styles.arrow} aria-hidden="true">
-                    <Arrow />
-                  </span>
-                </span>
-              </Link>
+              <PictureCard key={solution.slug} href={solution.href} image={solutionImage(solution.slug)} title={solution.title} text={solution.description} style={{ "--i": Math.min(i, 10) }} />
             ))}
           </SolutionStagger>
         </div>

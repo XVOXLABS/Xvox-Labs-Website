@@ -40,8 +40,11 @@ Read this file before any task. Then read [`CLAUDE.md`](CLAUDE.md) (project know
 - Never invent business information, pricing, claims or functionality. If something is missing, ask.
 - Do not change approved designs, content, wording, prices or behaviour without approval.
 - Content lives in `data/` (copied verbatim from the prototype); never type content inside components. Approved removals and rewordings are noted at the top of the changed files.
-- Section headings: use `SectionHeader`/`SectionHead` so labelled headings get the shared two-column layout; do not build separate heading layouts.
-- Exception (owner, Dec 1, 2026): the services headings on the homepage and `/services` follow the owner's reference with their own layout (SERVICES-4, SERVICES-5).
+- Section headings: use `SectionHeader`/`SectionHead`: left-aligned heading, no label above it unless `keepLabel` is needed for meaning, action at the right (DESIGN-1, Dec 8, 2026). Do not build separate heading layouts.
+- Exception (FAQ-1, Dec 8, 2026): FAQ sections use the centred `SectionHeader` layout above a full-width accordion.
+- Typography: Inter only, set with the font tokens in `app/globals.css` (weight, size, line height, letter spacing). No other family, monospace or raw type values (TYPE-1).
+- The homepage services heading is left-aligned with its text under it, like other section headings (DESIGN-2, Dec 8, 2026).
+- Hero pictures stay light: no orange background washes or large solid orange blocks (DESIGN-2).
 - Corner radius: use only `--radius-frame`, `--radius-card`, `--radius-inner`, `--radius-control` (all buttons and fields) and `--radius-tag`, plus 50% and 999px for existing circles and pills (`CLAUDE.md`, "Corner radius scale").
 - Design values live as tokens in `app/globals.css`; components use tokens, not new raw values, unless the value is documented.
 - Demo mode: where there is no approved backend, forms, the quiz, the cart and the checkout never claim that something was sent, saved, emailed, ordered or paid. Use the demo wording (“Demo mode: nothing was stored in this view.”). The contact form (approved backend) may say a message was sent only after the server confirms that the email provider accepted it; while sending is switched off it stays in demo mode. API keys are read only on the server from environment variables; never hardcode them. Never store visitor submissions without approval, and never log them. See `CLAUDE.md` §8.
@@ -62,6 +65,7 @@ Read this file before any task. Then read [`CLAUDE.md`](CLAUDE.md) (project know
 
 - Keep exact titles, concise descriptions grounded in existing capabilities, supported deliverables, and applicable existing CTAs in the service sections. The full title mapping is in `CLAUDE.md` §8. Preserve the mega menu, mobile category links, self-check, booking context and sticky-header clearance on service jumps.
 - The owner's category references govern the four layouts. SERVICES-8 approved the full-width hero and removed the "On this page" panel. SERVICES-11 (replacing the alternating rows of SERVICES-9) sets one unnumbered horizontal card per service, words left and its service-specific illustration right, stacked below 810px. Keep the separate build process, per-service descriptions and deliverables, existing CTAs, reduced-motion support, focus and sticky-header clearance for direct service links, and `#packaged-automation`. Exception (SERVICES-10): `/services/ai` has no hero buttons, services introduction or build process. See `CLAUDE.md` §8.
+- Every Solutions and Services page hero uses the shared centred `PageHero` with a picture drawn from the page's own content; add no wording, features or buttons for a picture (HERO-2). Those heroes have no "Book a call" or "Ask Vox" button, and their motion goes through `HeroMotion` and respects reduced motion (HERO-5). Services use `app/services/heroes/` (HERO-4); `/solutions` routes use `app/solutions/heroes/`: one composition each for the hub and departments, one shared frame with a per-solution screen for detail pages (HERO-3).
 
 **Core behaviour**
 1. Don't assume. Don't hide confusion. Surface trade-offs.
@@ -105,7 +109,7 @@ Framer is **not** a design reference: do not use it unless the owner asks for it
 
 **Approved exceptions to the reference** (keep them; details in `CLAUDE.md` §8, REF-2):
 
-1. Font: Inter (the reference uses Geist).
+1. Font and type scale: Inter (the reference uses Geist) with the shared type tokens (DESIGN-1, TYPE-1).
 2. Colour tokens: accent `#FF6038` and black `#000`.
 3. Brand: the supplied Xvox Labs logo in the header and the footer brand area; the large footer wordmark is soft grey (FOOTER-2).
 4. Prices and cart stay hidden; purchase actions are “Contact Our Team”.

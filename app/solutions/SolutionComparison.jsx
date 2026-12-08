@@ -32,7 +32,7 @@ export default function SolutionComparison({ solution, headings, dataLine, trust
   const [today, withIt] = headings;
   return (
     <Section className={styles.section}>
-      <SectionHead eyebrow={T.eyebrow} title={intro.title} lead={intro.lead} />
+      <SectionHead eyebrow={T.eyebrow} title={intro.title} />
       <div>
         <div className={styles.compare}>
           <Side label={T.before} title={today} points={solution.without} icon={Minus} />

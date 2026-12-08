@@ -40,15 +40,15 @@
 .ticks li {
   display: flex;
   gap: 10px;
-  font-size: 15.5px;
-  line-height: 23px;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
   color: #dddddd;
 }
 
 .ticks li::before {
   content: "✓";
   color: var(--color-accent);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 
 .actions {
@@ -107,13 +107,13 @@
   border-radius: var(--radius-inner);
   background: var(--color-surface);
   color: var(--color-ink);
-  font-size: 13px;
-  line-height: 19.5px;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-body);
 }
 
 .card b {
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
 }
 
 .card span:not(.dot) {

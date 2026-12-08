@@ -10,9 +10,9 @@
   border-radius: var(--radius-inner);
   background: var(--color-black);
   color: var(--color-on-dark);
-  font-size: 15px;
-  line-height: 15px;
-  font-weight: 500;
+  font-size: var(--fs-body-sm);
+  line-height: 1;
+  font-weight: var(--fw-medium);
   box-shadow: var(--shadow-panel);
   transform: translate(-50%, 16px);
   opacity: 0;
@@ -34,6 +34,6 @@
   border-radius: var(--radius-control);
   background: var(--color-on-dark);
   color: var(--color-ink);
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
 }

@@ -37,18 +37,18 @@
 }
 
 .eyebrow {
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
+  font-size: var(--fs-small);
+  line-height: var(--lh-ui);
+  font-weight: var(--fw-medium);
 }
 
 .title {
   max-width: 10em;
   margin-top: 26px;
-  font-size: 34px;
-  line-height: 1.1;
-  font-weight: 400;
-  letter-spacing: -0.025em;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-h2);
 }
 
 .lead,
@@ -68,8 +68,8 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 
 .steps span {
@@ -82,8 +82,8 @@
   background: var(--tint-p2);
   /* The accent darkened to stay readable on the tint */
   color: color-mix(in srgb, var(--color-accent) 70%, var(--color-ink));
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
 }
 
 .vox {
@@ -100,8 +100,8 @@
   padding-top: 24px;
   border-top: 1px solid var(--color-line);
   color: var(--color-ink-muted);
-  font-size: 15px;
-  line-height: 23px;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
 }
 
 .vox .voxButton {
@@ -146,15 +146,15 @@
 
   .title {
     margin-top: 0;
-    font-size: clamp(22px, 6.8vw, 26px);
+    font-size: var(--fs-h2);
   }
 
   .lead {
     display: block;
     margin-top: 14px;
     color: var(--color-ink-muted);
-    font-size: 14.5px;
-    line-height: 23px;
+    font-size: var(--fs-lead);
+    line-height: var(--lh-body);
   }
 
   .phone {

@@ -1,5 +1,5 @@
 import Button from "@/components/ui/Button/Button";
-import Category from "@/components/ui/Category/Category";
+import PageHero from "@/components/sections/shared/PageHero/PageHero";
 import Section from "@/components/ui/Section/Section";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
 import { marketFilters, marketHub, marketIndex, marketSort, marketplaceText, sampleNote, sectionBlocks } from "@/data/marketplacePages";
@@ -7,6 +7,7 @@ import { VOX_HREF } from "@/lib/actions";
 import { block, blocksByTag } from "@/lib/content";
 import { TopicLink } from "./ItemActions";
 import MarketplaceBrowser from "./MarketplaceBrowser";
+import MarketplaceHeroArt from "./MarketplaceHeroArt";
 import styles from "./marketplace.module.css";
 
 function Closing({ blocks }) {
@@ -39,8 +40,8 @@ export default function MarketplaceHub() {
   return (
     <>
       <Section>
-        <SectionHeader level={1} size="wide" eyebrow={<Category>{block(head, "span.eyebrow").text}</Category>}
-          title={block(head, "h1").text} lead={block(head, "p.lead").text} />
+        <PageHero eyebrow={block(head, "span.eyebrow").text} title={block(head, "h1").text}
+          description={block(head, "p.lead").text} visual={<MarketplaceHeroArt />} />
       </Section>
       <Section className={styles.following}>
         <MarketplaceBrowser

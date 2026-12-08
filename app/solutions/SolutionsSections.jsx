@@ -1,15 +1,14 @@
-import Image from "next/image";
 import { Check } from "lucide-react";
 import Link from "next/link";
 import BuyingLadder from "@/components/sections/shared/BuyingLadder/BuyingLadder";
 import ToolsStrip from "@/components/sections/home/ToolsStrip/ToolsStrip";
+import PageHero from "@/components/sections/shared/PageHero/PageHero";
 import ItemCard from "@/components/sections/shared/ItemCard/ItemCard";
 import Orchestration from "@/components/sections/shared/Orchestration/Orchestration";
 import SectionHead from "@/components/sections/shared/SectionHead/SectionHead";
 import Accordion from "@/components/ui/Accordion/Accordion";
 import Button from "@/components/ui/Button/Button";
 import Card from "@/components/ui/Card/Card";
-import Category from "@/components/ui/Category/Category";
 import Frame from "@/components/ui/Frame/Frame";
 import Price from "@/components/ui/Price/Price";
 import Section from "@/components/ui/Section/Section";
@@ -18,7 +17,7 @@ import { agents } from "@/data/agents";
 import { departments } from "@/data/departments";
 import { enquiry } from "@/data/enquiry";
 import { faq } from "@/data/faq";
-import { departmentDetails, solutionDetails, solutionHeroCta } from "@/data/solutionDetails";
+import { solutionHeroCta } from "@/data/solutionDetails";
 import { orchestrationText } from "@/data/orchestration";
 import { ladder, pricingDisplay, waysToBuy } from "@/data/pricing";
 import { departmentSolutions, hubSolutions, solutionInfo, solutionMarketplace, solutionOrchestration, solutionsText as T } from "@/data/solutionsPages";
@@ -27,41 +26,33 @@ import { VOX_HREF } from "@/lib/actions";
 import { block, blocksByTag, fill } from "@/lib/content";
 import DepartmentReference, { DepartmentChips, DepartmentClosing, DepartmentHead, DepartmentSection } from "./DepartmentReference";
 import { BlueprintButton, DepartmentFilter, DepartmentWork, SolutionsBooking } from "./SolutionsInteractions";
+import DetailHero from "./heroes/DetailHero";
+import MainHero from "./heroes/MainHero";
+import PictureCard, { solutionImage } from "./PictureCard";
+import cards from "./pictureCard.module.css";
 import RelatedCaseStudies from "./RelatedCaseStudies";
+import SelectedWork from "./SelectedWork";
 import SolutionComparison from "./SolutionComparison";
 import styles from "./solutions.module.css";
 import EnquiryButton from "@/components/ui/EnquiryButton/EnquiryButton";
 import { PURCHASE_ENABLED } from "@/lib/commerce";
-import ArrowLabel, { Arrow } from "@/components/ui/Arrow/Arrow";
+import ArrowLabel from "@/components/ui/Arrow/Arrow";
 
 function section(entry, index) {
   return entry.sections.find((part) => part.index === index).blocks;
 }
 
-function Hero({ title, lead, eyebrow, breadcrumbs, image, children }) {
+function Hero({ title, lead, eyebrow, breadcrumbs, visual, children }) {
   return (
     <Section>
-      {breadcrumbs ? (
-        <nav aria-label="Breadcrumb" className={styles.crumbs}>
-          <ol>
-            {breadcrumbs.map(({ href, text }) => (
-              <li key={text}>{href ? <Link href={href}>{text}</Link> : <span aria-current="page">{text}</span>}</li>
-            ))}
-          </ol>
-        </nav>
-      ) : null}
-      <SectionHeader
-        level={1}
+      <PageHero
+        breadcrumbs={breadcrumbs}
+        eyebrow={breadcrumbs ? null : eyebrow}
         title={title}
-        eyebrow={<Category>{eyebrow}</Category>}
-        lead={lead}
-        action={<div className={styles.actions}>{children}</div>}
+        description={lead}
+        actions={children}
+        visual={visual}
       />
-      {image ? (
-        <div className={styles.heroImage}>
-          <Image src={image} alt="" fill sizes="(max-width: 1199px) 100vw, 1136px" />
-        </div>
-      ) : null}
     </Section>
   );
 }
@@ -80,22 +71,15 @@ function Closing({ blocks }) {
   );
 }
 
-function SolutionCard({ solution, className = styles.tile }) {
-  return (
-    <Card href={solution.href} className={className}>
-      <Category color={solution.category.color}>{solution.category.name}</Category>
-      <h3>{solution.title}</h3>
-      <p className={styles.muted}>{solution.description}</p>
-      <span className={styles.cardEnd} aria-hidden="true"><Arrow /></span>
-    </Card>
-  );
+function SolutionCard({ solution }) {
+  return <PictureCard href={solution.href} image={solutionImage(solution.slug)} title={solution.title} text={solution.description} />;
 }
 
 function SolutionGrid({ solutions }) {
   return (
-    <Frame className={styles.grid} data-carousel>
+    <div className={cards.grid} data-carousel>
       {solutions.map((solution) => <SolutionCard key={solution.slug} solution={solution} />)}
-    </Frame>
+    </div>
   );
 }
 
@@ -105,37 +89,25 @@ export function HubSections({ entry }) {
   const filter = section(entry, 2);
   const custom = section(entry, 3);
   const options = blocksByTag(filter, "button").map(({ text }, i) => ({ id: departments[i - 1]?.id ?? "all", label: text }));
-  const cards = hubSolutions.map((solution) => ({
+  const solutionCards = hubSolutions.map((solution) => ({
     department: solution.group?.id,
-    content: <SolutionCard key={solution.slug} solution={solution} className={`${styles.tile} ${styles.indexCard}`} />,
+    content: <SolutionCard key={solution.slug} solution={solution} />,
   }));
-  const book = block(hero, "a.btn");
   const customLink = block(custom, "a.btn");
 
   return (
     <>
-      <Hero title={entry.title} eyebrow={block(hero, "span.eyebrow").text} lead={block(hero, "p.lead").text}>
-        <Button href={VOX_HREF}>{block(hero, "button.btn").text}</Button>
-        <Button href={book.href} variant="secondary">{book.text}</Button>
-      </Hero>
+      <Hero title={entry.title} eyebrow={block(hero, "span.eyebrow").text} lead={block(hero, "p.lead").text} visual={<MainHero id="hub" />} />
       <Section className={styles.following}>
-        <Frame className={styles.departmentGrid} data-carousel>
+        <div className={cards.grid} data-carousel>
           {departments.map((department, i) => (
-            <Card key={department.id} href={tiles[i].href} className={`${styles.tile} ${styles.departmentCard} ${styles.indexCard}`}>
-              <span className={styles.tileImage}>
-                <Image src={department.image} alt="" fill sizes="(max-width: 809px) 100vw, (max-width: 1023px) 50vw, (max-width: 1199px) 33vw, 336px" />
-                <span className={styles.imageArrow} aria-hidden="true"><Arrow /></span>
-              </span>
-              <Category color={department.color}>{`0${i + 1} / ${department.name}`}</Category>
-              <h3>{department.pain}</h3>
-              <p className={styles.muted}>{department.line}</p>
-            </Card>
+            <PictureCard key={department.id} href={tiles[i].href} image={department.homeImage} title={department.name} text={department.pain} />
           ))}
-        </Frame>
+        </div>
       </Section>
       <Section>
         <SectionHead eyebrow={block(filter, "span.eyebrow").text} title={block(filter, "h2.big").text} />
-        <DepartmentFilter options={options} label={block(filter, "span.eyebrow").text} cards={cards} />
+        <DepartmentFilter options={options} label={block(filter, "span.eyebrow").text} cards={solutionCards} gridClassName={cards.grid} />
       </Section>
       <Section className={styles.following}>
         <Card className={styles.callout} data-surface="dark">
@@ -171,7 +143,6 @@ export function DepartmentSections({ entry }) {
   const hero = section(entry, 0);
   const work = section(entry, 2);
   const buy = section(entry, 3);
-  const book = block(hero, "a.btn");
   const draftUnit = block(buy, "small").text;
   const closing = section(entry, 5);
   const closingBook = block(closing, "a.btn");
@@ -186,23 +157,18 @@ export function DepartmentSections({ entry }) {
   return (
     <>
       <DepartmentReference
-        eyebrow={department.name}
         title={department.pain}
-        lead={entry.computedText[0].replace(/(?= Pick a solution)/, ` ${departmentDetails[department.id]}`)}
-        image={department.image}
+        lead={entry.computedText[0]}
+        visual={<MainHero id={department.id} />}
         breadcrumbs={[block(hero, "a"), { text: department.name }]}
         solutions={solutions}
-        cardSheen={department.id !== "cx"}
-      >
-        <Button href={VOX_HREF}>{block(hero, "button.btn").text}</Button>
-        <SolutionsBooking href={book.href} about={department.name} path={T.groupAbout} variant="secondary">{book.text}</SolutionsBooking>
-      </DepartmentReference>
+      />
       <DepartmentSection variant="team">
-        <DepartmentHead eyebrow={block(work, "span.eyebrow").text} title={fill(T.departmentWorkflow, department)} />
+        <DepartmentHead title={fill(T.departmentWorkflow, department)} />
         <DepartmentWork flows={flows} label={block(work, "span.eyebrow").text} seeSolution={block(work, "a.btn").text} />
       </DepartmentSection>
       <DepartmentSection variant="buy">
-        <DepartmentHead eyebrow={block(buy, "span.eyebrow").text} title={block(buy, "h2.big").text} />
+        <DepartmentHead title={block(buy, "h2.big").text} />
         <div>
           <BuyingLadder about={department.name} />
           <DraftPrices steps={ladder.filter(({ priceStatus }) => priceStatus === "to-set").map(({ title }) => ({
@@ -210,6 +176,11 @@ export function DepartmentSections({ entry }) {
           }))} />
         </div>
       </DepartmentSection>
+      {department.id === "designops" ? (
+        <DepartmentSection variant="work">
+          <SelectedWork />
+        </DepartmentSection>
+      ) : null}
       <DepartmentSection>
         <DepartmentChips links={departments.filter(({ id }) => id !== department.id).map(({ id, name }) => ({ href: `/solutions/${id}`, name }))} />
       </DepartmentSection>
@@ -250,7 +221,7 @@ function CaseStudies({ slug }) {
 function BuyingPaths({ blocks, solution, blueprint }) {
   return (
     <Section className={styles.following}>
-      <SectionHead layout="center" eyebrow={block(blocks, "span.eyebrow").text} title={block(blocks, "h2.big").text} />
+      <SectionHead eyebrow={block(blocks, "span.eyebrow").text} title={block(blocks, "h2.big").text} />
       <div className={styles.buying}>
         {waysToBuy.map((path) => (
           <article key={path.name} className={styles.way}>
@@ -320,7 +291,8 @@ export function DetailSections({ entry }) {
 
   return (
     <>
-      <Hero title={solution.title} lead={`${solution.description ?? solution.summary} ${solutionDetails[solution.slug]}`}
+      <Hero visual={<DetailHero solution={solution} tone={solution.category.color} />}
+        title={solution.title} lead={solution.description ?? solution.summary}
         eyebrow={solution.category.name} breadcrumbs={[root, parent, { text: solution.title }]}>
         {blueprint && PURCHASE_ENABLED ? <BlueprintButton id={blueprint.id}>{block(hero, "button.btn").text}</BlueprintButton> : null}
         <SolutionsBooking href={enquiry.href} about={solution.pain} path={T.bookAbout}>{solutionHeroCta}</SolutionsBooking>
@@ -342,8 +314,8 @@ export function DetailSections({ entry }) {
       ) : null}
       <Section className={styles.following}>
         <div className={styles.faq}>
-          <SectionHead split={false} eyebrow={block(questions, "span.eyebrow").text} title={block(questions, "h2.big").text}
-            lead={block(questions, "p.lead").text} action={<Button href={VOX_HREF} variant="secondary">{block(questions, "button.btn").text}</Button>} />
+          <SectionHead layout="center" eyebrow={block(questions, "span.eyebrow").text} title={block(questions, "h2.big").text}
+            lead={block(questions, "p.lead").text} />
           <Accordion items={faq} numbered={false} defaultOpen={-1} />
         </div>
       </Section>

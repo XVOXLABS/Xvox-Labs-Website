@@ -51,7 +51,7 @@
   display: grid;
   gap: 8px;
   color: var(--color-ink-muted);
-  font-size: 14px;
+  font-size: var(--fs-small);
 }
 
 .track {
@@ -114,7 +114,7 @@
   padding: 6px 12px;
   border-radius: var(--radius-tag);
   background: var(--color-frame);
-  font-size: 13px;
+  font-size: var(--fs-caption);
 }
 
 .result .title {
@@ -145,7 +145,7 @@
   grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
+  font-size: var(--fs-small);
 }
 
 .next {
@@ -157,7 +157,7 @@
 
 .next h3 {
   font-size: var(--fs-h4);
-  font-weight: 500;
+  font-weight: var(--fw-semibold);
 }
 
 .package {
@@ -170,7 +170,7 @@
 
 .package h4 {
   font-size: var(--fs-h4);
-  font-weight: 500;
+  font-weight: var(--fw-semibold);
 }
 
 .package :is(a, button) {
@@ -182,7 +182,7 @@
 .email {
   display: grid;
   gap: 8px;
-  font-size: 14px;
+  font-size: var(--fs-small);
 }
 
 .emailRow {
@@ -240,7 +240,7 @@
 
 .error {
   color: var(--color-error);
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 
 .done {
@@ -262,7 +262,7 @@
 }
 
 .question .title {
-  font-size: clamp(24px, 3vw, 34px);
+  font-size: var(--fs-h3);
 }
 
 .question .answers :is(a, button) {

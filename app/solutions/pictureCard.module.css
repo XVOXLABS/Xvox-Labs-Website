@@ -1,0 +1,94 @@
+/* The home page's solution cards: pictures and words on the page, without a frame. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-inline-size: 0;
+  color: var(--color-ink);
+}
+
+.media {
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-frame);
+}
+
+.media img {
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.arrow {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.4);
+}
+
+.card h3 {
+  margin-block-start: 6px;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.card p {
+  max-width: 40ch;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+/* Department pages: the cards rise into place as the grid arrives */
+.grid[data-state] > .card {
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.grid[data-state="out"] > .card {
+  transform: translateY(26px);
+}
+
+@media (hover: hover) {
+  .card:hover .media img {
+    transform: scale(1.05);
+  }
+}
+
+@media (min-width: 561px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 901px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media img {
+    transition: none;
+  }
+
+  .card:hover .media img {
+    transform: none;
+  }
+}

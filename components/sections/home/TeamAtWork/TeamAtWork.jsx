@@ -44,7 +44,9 @@ export default function TeamAtWork() {
 
   return (
     <Section>
-      <SectionHead layout="row" eyebrow={block(s, "span.eb2").text} title={block(s, "h2.big").text} lead={block(s, "p.lead").text} />
+      <SectionHead layout="row" eyebrow={block(s, "span.eb2").text} title={block(s, "h2.big").text}
+        // Only the closing instruction of the source lead: the rest repeats the workflow shown below.
+        lead={block(s, "p.lead").text.split(". ").pop()} />
       <Frame>
         <Tabs
           label={block(s, "span.eb2").text}

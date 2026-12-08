@@ -48,10 +48,10 @@
 
 .groupLabel {
   margin-bottom: 10px;
-  font-size: 11px;
-  line-height: 16px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-label);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--color-ink-muted);
 }
@@ -65,9 +65,9 @@
   border: 0;
   background: none;
   color: var(--color-ink);
-  font-size: 18px;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+  font-size: var(--fs-h5);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-title);
   text-align: left;
 }
 

@@ -11,9 +11,9 @@
   border-radius: var(--radius-control);
   background: var(--color-control-active);
   color: var(--color-on-dark);
-  font-size: 15px;
-  line-height: 15px;
-  font-weight: 500;
+  font-size: var(--fs-body-sm);
+  line-height: 1;
+  font-weight: var(--fw-medium);
   box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.6);
   transition: transform var(--dur) var(--ease-out);
 }
@@ -57,9 +57,9 @@
   border-radius: var(--radius-inner) var(--radius-inner) 4px var(--radius-inner);
   background: var(--color-surface);
   color: var(--color-ink);
-  font-size: 14px;
-  line-height: 21px;
-  font-weight: 400;
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-regular);
   text-align: left;
   box-shadow:
     0 10px 30px -12px rgba(0, 0, 0, 0.35),
@@ -133,17 +133,17 @@ dialog.dialog {
 }
 
 .who b {
-  font-size: 16px;
-  line-height: 18px;
-  font-weight: 500;
+  font-size: var(--fs-body);
+  line-height: var(--lh-title);
+  font-weight: var(--fw-medium);
 }
 
 .who small {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--fs-label);
+  line-height: var(--lh-body);
   color: #aaaaaa;
 }
 
@@ -156,11 +156,11 @@ dialog.dialog {
   border-radius: var(--radius-control);
   background: #222222;
   color: #ffffff;
-  font-size: 14px;
+  font-size: var(--fs-small);
 }
 
 /* Stage indicator (prototype): 3px bars, past and current stages in the accent,
-   monospace uppercase labels underneath (system monospace, no extra font). */
+   small uppercase labels underneath (same Inter family). */
 .stages {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -168,9 +168,9 @@ dialog.dialog {
   margin: 0;
   padding: 12px var(--vox-pad) 0;
   list-style: none;
-  font-family: ui-monospace, Menlo, monospace;
-  font-size: 10px;
-  line-height: 13px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  line-height: var(--lh-title);
   text-transform: uppercase;
   color: #6e6e6e;
 }
@@ -237,8 +237,8 @@ dialog.dialog {
   border-radius: var(--radius-inner) var(--radius-inner) var(--radius-inner) 4px;
   background: var(--color-surface);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-  font-size: 15px;
-  line-height: 24px;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
@@ -251,8 +251,8 @@ dialog.dialog {
 
 .note {
   max-width: 100%;
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--fs-label);
+  line-height: var(--lh-body);
   text-align: center;
   color: var(--color-ink-muted);
 }
@@ -291,8 +291,8 @@ dialog.dialog {
   gap: 12px;
   width: 100%;
   margin: 0;
-  font-size: 14px;
-  line-height: 21px;
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
 }
 
 .line {
@@ -310,9 +310,9 @@ dialog.dialog {
   padding: 10px 16px;
   border: 0;
   border-radius: var(--radius-control);
-  font-size: 14px;
-  line-height: 18px;
-  font-weight: 500;
+  font-size: var(--fs-small);
+  line-height: var(--lh-title);
+  font-weight: var(--fw-medium);
   transition:
     background-color var(--dur-fast) var(--ease-out),
     box-shadow var(--dur-fast) var(--ease-out),
@@ -354,9 +354,9 @@ dialog.dialog {
   padding: 9px 14px;
   border: 0;
   border-radius: var(--radius-control);
-  font-size: 14px;
-  line-height: 16px;
-  font-weight: 500;
+  font-size: var(--fs-small);
+  line-height: var(--lh-title);
+  font-weight: var(--fw-medium);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -417,9 +417,9 @@ dialog.dialog {
 
 .cardTitle {
   margin: 0;
-  font-size: 20px;
-  line-height: 26px;
-  font-weight: 500;
+  font-size: var(--fs-h4);
+  line-height: var(--lh-title);
+  font-weight: var(--fw-semibold);
 }
 
 .rep {
@@ -435,10 +435,10 @@ dialog.dialog {
 
 .rep h3 {
   margin: 0 0 6px;
-  font-size: 11px;
-  line-height: 15.4px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-label);
+  line-height: var(--lh-ui);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--color-ink-muted);
 }
@@ -456,7 +456,7 @@ dialog.dialog {
 
 .part a:not(.btn) {
   color: var(--color-ink);
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -466,7 +466,7 @@ dialog.dialog {
 }
 
 .small {
-  font-size: 13px;
+  font-size: var(--fs-caption);
   color: var(--color-ink-muted);
 }
 
@@ -480,13 +480,13 @@ dialog.dialog {
 }
 
 .field label {
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
 }
 
 .field label i {
   font-style: normal;
-  font-weight: 400;
+  font-weight: var(--fw-regular);
   color: var(--color-ink-muted);
 }
 
@@ -499,7 +499,7 @@ dialog.dialog {
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-ink);
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
 }
 
 .field input:focus-visible,
@@ -512,8 +512,8 @@ dialog.dialog {
 .error {
   min-height: 16px;
   margin: 0;
-  font-size: 13px;
-  line-height: 16px;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-title);
   color: #d93a1e;
 }
 
@@ -527,7 +527,7 @@ dialog.dialog {
 
 .day {
   margin: 0;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 
 .times {
@@ -564,8 +564,8 @@ dialog.dialog {
   border-radius: var(--radius-control);
   background: var(--field-bg);
   resize: none;
-  font-size: 15px;
-  line-height: 20px;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-ui);
   outline: 0;
   transition:
     border-color var(--dur-fast) var(--ease-out),
@@ -601,8 +601,8 @@ dialog.dialog {
   border-radius: var(--radius-control);
   background: var(--color-ink);
   color: var(--color-on-dark);
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
 }
 
 .input:disabled {

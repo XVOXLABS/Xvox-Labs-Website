@@ -63,7 +63,7 @@
 .cell h3,
 .cell h2 {
   font-size: var(--fs-h4);
-  font-weight: 500;
+  font-weight: var(--fw-semibold);
 }
 
 .cell p {
@@ -89,7 +89,7 @@ a.cell {
   padding: 2px 8px;
   border-radius: var(--radius-tag);
   background: var(--color-frame);
-  font-size: 13px;
+  font-size: var(--fs-caption);
 }
 
 .avatar {
@@ -118,7 +118,7 @@ a.cell {
   padding: 4px 10px;
   border-radius: var(--radius-tag);
   background: var(--color-frame);
-  font-size: 13px;
+  font-size: var(--fs-caption);
 }
 
 .read {
@@ -128,28 +128,11 @@ a.cell {
   color: var(--color-ink-muted);
 }
 
-/* FAQ with a head column (prototype faqBlock). */
+/* Centred heading above a full-width question list. */
 .faqLayout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: clamp(20px, 4vw, 56px);
-  align-items: start;
-}
-
-.faqHead {
-  display: grid;
-  gap: 14px;
-  justify-items: start;
-}
-
-.faqHead h2 {
-  font-size: var(--fs-h2);
-  line-height: var(--lh-h2);
-  letter-spacing: var(--ls-h2);
-}
-
-.faqHead p {
-  color: var(--color-ink-muted);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
 }
 
 /* Comparison table (prototype .cmpt). */
@@ -169,7 +152,7 @@ a.cell {
   width: 100%;
   min-width: 680px;
   border-collapse: collapse;
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   text-align: start;
 }
 
@@ -182,11 +165,11 @@ a.cell {
 }
 
 .table thead th {
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 
 .table tbody th {
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   color: var(--color-ink-muted);
 }
 
@@ -216,7 +199,7 @@ a.cell {
 .aside h2,
 .aside h3 {
   font-size: var(--fs-h4);
-  font-weight: 500;
+  font-weight: var(--fw-semibold);
 }
 
 .callout h2 {
@@ -247,8 +230,8 @@ a.cell {
 
 .cardTitle {
   margin-block-end: 16px;
-  font-size: 22px;
-  font-weight: 500;
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
 }
 
 .stack {
@@ -264,7 +247,7 @@ a.cell {
 
 .error {
   color: #b42318;
-  font-size: 14px;
+  font-size: var(--fs-small);
 }
 
 .done {
@@ -280,7 +263,7 @@ a.cell {
 
 .note {
   color: var(--color-ink-muted);
-  font-size: 14px;
+  font-size: var(--fs-small);
 }
 
 @media (max-width: 1199px) {
@@ -290,9 +273,12 @@ a.cell {
 }
 
 @media (max-width: 809px) {
-  .layout.layout,
-  .faqLayout {
+  .layout.layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .faqLayout {
+    gap: 24px;
   }
 }
 
@@ -316,22 +302,22 @@ a.cell {
 
 div.cell h3,
 a.cell h3 {
-  font-size: 17px;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--color-ink-muted);
 }
 
 .cell p {
-  font-size: 14.5px;
+  font-size: var(--fs-body);
 }
 
 article.cell h3,
 div.cell h2 {
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
 }
 
 @media (max-width: 809px) {
@@ -363,17 +349,17 @@ div.plainCell {
 }
 
 div.plainCell h3 {
-  font-size: clamp(20px, 2vw, 24px);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
   text-transform: none;
   color: var(--color-ink);
 }
 
 div.plainCell p {
-  font-size: 1rem;
-  line-height: 24px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: var(--color-ink-muted);
   opacity: 1;
 }

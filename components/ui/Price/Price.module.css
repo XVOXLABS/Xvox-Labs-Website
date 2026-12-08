@@ -5,14 +5,14 @@
 }
 
 .amount {
-  font-size: 32px;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
 }
 
 .unit {
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--fs-label);
+  line-height: var(--lh-body);
   color: var(--color-ink-muted);
 }
 
@@ -24,7 +24,7 @@
 }
 
 .label {
-  font-size: 15px;
-  line-height: 21px;
-  font-weight: 500;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-ui);
+  font-weight: var(--fw-medium);
 }

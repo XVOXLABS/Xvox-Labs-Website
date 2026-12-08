@@ -121,7 +121,7 @@ export default function HowItWorksSections({ entry }) {
           </div>} />
       </Section>
       <Section className={styles.following}>
-        <Head blocks={work} layout="center" />
+        <Head blocks={work} />
         <DepartmentWork flows={agentWorkflows} label={block(work, "span.eyebrow").text} seeSolution={block(work, "a.btn").text} />
       </Section>
       <Team directory={section(3)} banner={section(4)} />
@@ -133,8 +133,8 @@ export default function HowItWorksSections({ entry }) {
           note={block(compatibility, "p.note").text} agents={agentProfiles.filter(({ record }) => record.id !== "sage").map(({ record }) => record).concat(agentProfiles.find(({ record }) => record.id === "sage").record)} /></Frame>
       </Section>
       <MissionBoardSection blocks={section(8)} id="build-sec" fullScreen />
-      <Section className={styles.following} containerClassName={styles.two}>
-        <Head split={false} blocks={questions} lead action={<Button href={VOX_HREF} variant="secondary">{block(questions, "button.btn").text}</Button>} />
+      <Section className={styles.following} containerClassName={styles.questions}>
+        <Head blocks={questions} lead layout="center" />
         <Accordion items={faq} numbered={false} defaultOpen={-1} />
       </Section>
       <AgentClosing blocks={section(10)} compact />

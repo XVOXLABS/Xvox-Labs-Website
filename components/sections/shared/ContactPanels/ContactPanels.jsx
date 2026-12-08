@@ -16,7 +16,6 @@ export default function ContactPanels({ title, titleId, level = 2, onAskVox, clo
       {close}
       <div className={`${styles.columns} ${scrollClassName}`.trim()}>
         <div className={styles.intro}>
-          <p className={styles.eyebrow}>{text.eyebrow}</p>
           <Title id={titleId} className={styles.title}>{title}</Title>
           <p className={styles.lead}>{text.lead}</p>
           <ol className={styles.steps}>

@@ -5,7 +5,7 @@ import { block, blocksByTag, homeSection } from "@/lib/content";
 import MarketplaceFeatured from "../../shared/MarketplaceFeatured/MarketplaceFeatured";
 import SectionHead from "../../shared/SectionHead/SectionHead";
 
-// Section 13: "Or take the ready-made version." Heading, lead, the Featured and type tabs with their
+// Section 13: "Or take the ready-made version." Heading, the Featured and type tabs with their
 // item cards, and the link to the marketplace. The "Sample catalogue" placeholder note stays hidden.
 export default function MarketplacePreview() {
   const s = homeSection(13);
@@ -15,7 +15,7 @@ export default function MarketplacePreview() {
 
   return (
     <Section>
-      <SectionHead layout="row" eyebrow={eyebrow} title={block(s, "h2.big").text} lead={block(s, "p.lead").text} />
+      <SectionHead layout="row" eyebrow={eyebrow} title={block(s, "h2.big").text} />
       <MarketplaceFeatured featuredIds={interactive.featuredItems} labels={labels} label={eyebrow} />
       <div>
         <Button href={open.href}>{open.text}</Button>

@@ -671,6 +671,12 @@ export const footer = [
     "href": "/blog",
     "prototypeHref": "#blog"
   },
+  // Footer only, not in the navbar (owner, Dec 8, 2026).
+  {
+    "tag": "a",
+    "text": "Case Studies",
+    "href": "/case-studies"
+  },
   {
     "tag": "a",
     "text": "Trust and data",

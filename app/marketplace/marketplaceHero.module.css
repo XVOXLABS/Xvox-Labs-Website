@@ -1,0 +1,70 @@
+.shelf {
+  display: grid;
+  gap: 4px;
+  margin-block-start: clamp(28px, 4vw, 40px);
+}
+
+/* Room for the hover lift and its shadow, which the moving row would otherwise cut off */
+.row {
+  padding-block: 8px;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px 14px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  white-space: nowrap;
+  transition:
+    translate var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.glyph {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-inner);
+  background: var(--tint);
+  font-size: 20px;
+}
+
+.words {
+  display: grid;
+  gap: 2px;
+}
+
+.words b {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-title);
+}
+
+.words small {
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+}
+
+@media (hover: hover) {
+  .product:hover {
+    translate: 0 -3px;
+    box-shadow: 0 12px 24px rgba(15, 15, 15, 0.08);
+  }
+}
+
+/* Still rows with reduced motion: a few products each, not the whole catalogue twice over */
+@media (prefers-reduced-motion: reduce) {
+  .row > div,
+  .row > div > div {
+    justify-content: center;
+  }
+
+  .product:nth-child(n + 4) {
+    display: none;
+  }
+}

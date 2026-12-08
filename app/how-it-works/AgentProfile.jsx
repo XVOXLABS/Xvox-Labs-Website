@@ -76,7 +76,7 @@ function BuyingPaths({ blocks, agent, blueprint, title }) {
   const about = `${agent.name} (${agent.role})`;
   return (
     <Section id={agentHireSection} className={styles.following}>
-      <SectionHead layout="center" eyebrow={block(blocks, "span.eyebrow").text} title={title} />
+      <SectionHead eyebrow={block(blocks, "span.eyebrow").text} title={title} />
       <Frame className={styles.four}>
         {waysToBuy.map((path) => (
           <Card key={path.name} tint={path.highlight ? "p2" : undefined}>

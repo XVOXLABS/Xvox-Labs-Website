@@ -22,8 +22,8 @@
 .pending {
   display: inline-flex;
   align-items: center;
-  font-size: 15px;
-  line-height: 15px;
-  font-weight: 500;
+  font-size: var(--fs-body-sm);
+  line-height: 1;
+  font-weight: var(--fw-medium);
   color: var(--color-ink);
 }

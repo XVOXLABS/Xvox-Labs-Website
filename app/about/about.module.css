@@ -24,10 +24,10 @@
 /* Small label at the top of each card, the statement itself in large text (owner's reference) */
 .purposeStatement h2 {
   color: var(--color-ink-muted);
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-label);
+  line-height: var(--lh-ui);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
 
@@ -35,8 +35,8 @@
   max-width: 30ch;
   margin-block-start: clamp(20px, 3vw, 36px);
   font-size: var(--fs-h4);
-  line-height: 1.4;
-  letter-spacing: -0.015em;
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-title);
   text-wrap: pretty;
 }
 
