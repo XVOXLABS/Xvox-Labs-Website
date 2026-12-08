@@ -93,60 +93,13 @@
   transition: transform 200ms ease;
 }
 
-.tools {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  margin-block-start: 16px;
-  padding-block: 24px;
-  border-block-end: 1px solid var(--color-line);
-}
-
-.tools h3 {
-  flex: none;
-}
-
-.tools ul {
-  display: flex;
-  flex: 1;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tools li {
-  display: flex;
-  flex: 1 1 auto;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-inline-size: 0;
-  padding-inline: 16px;
-  font-weight: 500;
-  line-height: 1.35;
-}
-
-.tools li + li {
-  border-inline-start: 1px solid var(--color-line);
-}
-
-.logo {
-  flex: none;
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-}
-
-.logo.wide {
-  width: 56px;
-}
-
 .data {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
+  margin-block-start: 16px;
   padding-block-start: 24px;
 }
 
@@ -185,30 +138,6 @@
   }
 }
 
-/* Label above the tools, two to a line, once four no longer fit beside it */
-@media (max-width: 1023px) {
-  .tools {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-  }
-
-  .tools ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 16px;
-  }
-
-  .tools li {
-    justify-content: flex-start;
-    padding: 0;
-  }
-
-  .tools li + li {
-    border: 0;
-  }
-}
-
 @media (max-width: 809px) {
   .compare {
     display: flex;
@@ -228,13 +157,6 @@
 
   .points li:first-child {
     margin-block-start: 0;
-  }
-}
-
-/* One tool to a line on the narrowest phones, so no name is cut */
-@media (max-width: 359px) {
-  .tools ul {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 

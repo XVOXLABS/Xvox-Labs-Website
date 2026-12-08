@@ -2,6 +2,7 @@
 // Lead Management System: /solutions/lead-management-system
 // AI Blog Automation System: /solutions/ai-blog-automation-system
 // Agency Operations Platform: /solutions/agency-operations-platform (source: xvoxlabs-agency-operations-platform-case-study.html)
+// Gita Voice Companion: /solutions/gita-voice-companion (source: xvoxlabs-gita-voice-companion-case-study.html, Dec 8, 2026)
 // The text comes from the owner's two source documents (XVOXLABS_Lead_Management_System_Case_Study.html and
 // xvoxlabs-ai-blog-automation-system-case-study.html) and is shown as written. Nothing marked INTERNAL ONLY in
 // the sources is published. No client name, team, timeline, testimonial, screenshot or measured result was
@@ -764,6 +765,215 @@ export const caseStudyPages = [
       text: "Talk to XVOXLABS about a role-aware platform that connects your clients, delivery, billing, people and AI.",
     },
   },
+  {
+    slug: "gita-voice-companion",
+    projectId: "speak-with-krishna",
+    title: "Gita Voice Companion case study",
+    name: "Gita Voice Companion",
+    eyebrow: "Case study · Spiritual wellbeing · Conversational AI",
+    heading: "A voice companion that answers with the Bhagavad Gita, without ever inventing scripture",
+    lead: "A printed Gita cannot hear a person's situation, and a general chatbot can misquote it. XVOXLABS built a web companion where people share what is on their mind by voice or text and receive warm guidance from Krishna, backed by a real verse whose text always comes from trusted files.",
+    department: { text: "Customer Experience", href: "/solutions/cx" },
+    blueprintId: null,
+    note: null,
+    board: null,
+    stats: [
+      { n: "701", text: "Sanskrit verses across all 18 chapters, with translations and meanings" },
+      { n: "10", text: "reply languages, including English, Hindi, Tamil and Bengali" },
+      { n: "3", text: "companion styles: Sakha the friend, Guru the teacher, Margadarshi the action guide" },
+    ],
+    meta: [
+      { dt: "Product type", dd: "AI companion and Gita reader for mobile and desktop web" },
+      { dt: "Built by", dd: "XVOXLABS" },
+      { dt: "Designed for", dd: "People who open their phone in the morning, or when troubled, looking for guidance from the Gita" },
+      { dt: "Content", dd: "18 chapters and 701 Sanskrit verses with translations and meanings" },
+      { dt: "Reply languages", dd: "English, Hindi, Tamil, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi" },
+      { dt: "Companion styles", dd: "Sakha (friend), Guru (teacher), Margadarshi (action guide)" },
+    ],
+    works: { label: "Core tools", tags: ["Next.js", "React", "TypeScript", "Groq", "Jina embeddings", "ElevenLabs", "Supabase", "Anam (optional live face)"] },
+    challenge: {
+      eyebrow: "The challenge",
+      title: "Let AI speak warmly, without letting it invent scripture",
+      paragraphs: [
+        "The Gita speaks to many life situations, but a book cannot listen to yours or point to the verse that fits it. A general chatbot can listen, but it may invent or misquote scripture, which breaks trust at once.",
+      ],
+      painTitle: "What had to be solved",
+      pains: [
+        "Invented or misquoted verses: a language model left to itself can produce Sanskrit or verse numbers that do not exist.",
+        "Too much text for one request: all 701 verses are far too large to send to the model every time someone speaks.",
+        "Scripture slipping into speech: verse numbers or Sanskrit could leak into the spoken reply, where they cannot be checked.",
+        "Waiting feels slow: in a spoken conversation, every pause before Krishna answers feels longer than it is.",
+        "People pause mid-thought: when speaking about something hard, people stop and start, and a naive app cuts them off.",
+        "Services can be unavailable: paid voice services may not always be reachable, and the conversation should not stop when they are not.",
+      ],
+    },
+    research: null,
+    solution: {
+      eyebrow: "Our solution",
+      title: "A full-screen conversation with Krishna, grounded in verified verses",
+      lead: "The app opens straight into one full-screen conversation with Krishna. Reading the Gita and saved verses sit one tap away.",
+      flowTitle: "From a message to a verified verse",
+      flow: [],
+      flowNote: "Every message is understood first. Only a real life problem triggers a verse search, and verse text always comes from stored files, never from the model.",
+      capabilities: [
+        { title: "Voice conversation", text: "Hands-free listening and replies. The app joins paused thoughts together, and the person can interrupt Krishna simply by speaking." },
+        { title: "Verse-backed guidance", text: "Each reply acknowledges the feeling, links it to a verse and suggests one small step." },
+        { title: "Live captions", text: "Replies appear as captions while Krishna speaks, so they can be read and heard at once." },
+        { title: "Companion styles", text: "People choose Sakha, Guru or Margadarshi, and the greeting uses their name and chosen style." },
+        { title: "Companion memory", text: "The app keeps short facts about the person to make later replies more personal." },
+        { title: "Today's Verse", text: "One verse a day, changing at midnight India time." },
+        { title: "Read Gita and My Gita", text: "All 18 chapters to read, plus saved verses that can be shared as images." },
+        { title: "Dialogue history", text: "Up to 30 past conversations kept on the device to return to later." },
+        { title: "Guest use and optional sign-in", text: "Anyone can start as a guest. Optional Google or email-link sign-in is designed to sync profile, memories and saved verses." },
+        { title: "Atmosphere", text: "Krishna artwork, flute and tanpura music, and an optional live video face." },
+      ],
+      steps: [
+        { title: "Person speaks or types", text: "The person shares what is on their mind, by voice or text." },
+        { title: "Understand the message", text: "The app reads intent, language and feelings. Small talk gets a short companion reply with no verse attached." },
+        { title: "Search the verses", text: "For a life problem, meaning-based search narrows 701 verses to 18 candidates." },
+        { title: "Choose and verify", text: "The model picks from the candidates only. The server rejects any choice outside the shortlist." },
+        { title: "Write the guidance", text: "The reply is written and each sentence is checked for stray verse numbers or Sanskrit before it streams to the screen." },
+        { title: "Captions, voice and verse", text: "The person reads and hears the reply, with the verse card underneath. Its text is copied from local files." },
+      ],
+      ai: {
+        eyebrow: "AI capabilities",
+        title: "Where AI is used, and where it is kept out",
+        labels: ["Handled by", "Guardrail"],
+        tasks: [
+          { title: "Understanding the message", values: ["Language model on Groq", "Small talk is answered without a verse"] },
+          { title: "Finding relevant verses", values: ["Jina embeddings (meaning-based search)", "Narrows 701 verses to 18 candidates"] },
+          { title: "Choosing a verse", values: ["Language model", "May choose only from the server's shortlist; the server checks every choice"] },
+          { title: "Writing the guidance", values: ["Language model, shaped by prompt tuning", "Each sentence is checked before it is shown"] },
+          { title: "Verse text", values: ["Local JSON and CSV files", "Never generated by the model"] },
+          { title: "Voice", values: ["ElevenLabs speech-to-text and text-to-speech", "Falls back to the browser's voice and microphone"] },
+        ],
+        notes: [
+          "Krishna's speaking style comes from careful prompt tuning. No model was trained or fine-tuned for this product.",
+        ],
+      },
+      compare: {
+        before: "Before",
+        after: "After",
+        rows: [
+          ["A printed Gita cannot hear the person's situation", "Krishna listens by voice or text and replies to that situation"],
+          ["Finding the right verse means searching 701 of them", "Meaning-based search brings the closest verses forward"],
+          ["A general chatbot may invent or misquote scripture", "Verse text is copied from trusted files, and choices are checked by the server"],
+          ["Guidance in one language", "Replies in ten languages, following the person's own"],
+          ["A one-size voice", "Three companion styles, a personal greeting and memory of earlier conversations"],
+        ],
+      },
+    },
+    run: {
+      eyebrow: "Inside the app",
+      title: "A look at the main screens",
+      note: "Illustrative previews — not live data.",
+      appHead: "Gita Voice Companion · illustrative preview",
+      slides: [
+        { title: "The conversation", text: "The home screen is one full-screen conversation with Krishna.", rows: ["Tap to start the conversation", "Greeting using your name and chosen style", "Speak or type what is on your mind", "Reply shown as live captions, with voice"] },
+        { title: "The verse card", text: "When a verse fits, it appears beneath the reply.", rows: ["Verse text from the stored Gita files", "Translation and meaning", "Hear · Save · Share as image"] },
+        { title: "Personalisation", text: "A short setup makes the companion feel personal.", rows: ["Your name", "Companion style: Sakha · Guru · Margadarshi", "What is on your heart"] },
+        { title: "Daily practice", text: "Reading and saved verses sit one tap from the conversation.", rows: ["Today's Verse, changing at midnight India time", "Read Gita: all 18 chapters", "My Gita: saved verses", "Past conversations on this device"] },
+      ],
+      after: [],
+    },
+    impact: {
+      eyebrow: "Project impact",
+      title: "What the build delivers",
+      tag: "User numbers are not yet available",
+      note: "The result is a working product build with conversation, daily verse, full reader, saved verses and optional sign-in. User numbers and feedback are not yet available, so the points below describe what the design is meant to change.",
+      cards: [
+        { title: "Guidance people can trust", text: "Verse text is always the text in the source files, so a citation can be checked." },
+        { title: "A conversation, not a search box", text: "People can talk naturally, pause, and interrupt, and hear Krishna answer." },
+        { title: "Their own language", text: "Replies follow the person's language across ten Indian and international options." },
+        { title: "A daily habit", text: "A verse each morning, a reader for all 18 chapters and a personal collection of saved verses." },
+      ],
+    },
+    learnings: {
+      eyebrow: "Key learnings",
+      title: "Design lessons from building the companion",
+      items: [
+        { title: "Keep scripture out of the model's hands", text: "Letting the model choose only from a server shortlist, and copying verse text from files, removed the biggest risk to trust." },
+        { title: "Not every message needs a verse", text: "Understanding the message first means small talk gets a short reply, and verses are kept for real life problems." },
+        { title: "Speed is felt, not measured", text: "Streaming sentences as they are written, starting the voice early and skipping a step for greetings make the conversation feel responsive." },
+        { title: "Lead with the conversation", text: "One version opened on the daily verse. Opening straight into the conversation put the core experience first." },
+        { title: "Prompt tuning can be enough", text: "Krishna's warm speaking style came from prompt tuning alone, with no model training." },
+      ],
+    },
+    process: {
+      eyebrow: "Implementation process",
+      title: "From text chat to voice-first companion",
+      steps: [
+        { label: "Stage 1", title: "Grounded chat core", text: "Verse search, citation checking, voice and streamed replies." },
+        { label: "Stage 2", title: "Interface and live face", text: "Interface improvements and the optional live video avatar." },
+        { label: "Stage 3", title: "Full-screen conversation", text: "The first full-screen conversation experience." },
+        { label: "Stage 4", title: "Personalisation", text: "Sign-in, companion styles and personalisation, prompt tuning and interface changes." },
+        { label: "Stage 5", title: "Atmosphere and speed", text: "Music, companion tone, mobile layout, lighter audio and faster replies." },
+        { label: "Stage 6", title: "Voice polish", text: "Better handling of pauses, speaking style, the voice interface and conversation transcripts." },
+      ],
+      note: null,
+    },
+    handoff: {
+      eyebrow: "Technology and integrations",
+      title: "One Next.js app with focused outside services",
+      lead: null,
+      cards: [
+        {
+          title: "App and AI",
+          bullets: [
+            "Web app: Next.js 15, React 19 and TypeScript for screens and server routes.",
+            "Language model: Groq, running gpt-oss-120b, understands messages, chooses verses and writes replies.",
+            "Verse search: Jina embeddings v4 finds verses close in meaning.",
+          ],
+        },
+        {
+          title: "Voice and live face",
+          bullets: [
+            "Voice: ElevenLabs text-to-speech and speech-to-text for Krishna's voice and dictation, with browser fallback.",
+            "Live face: Anam, an optional talking video avatar.",
+          ],
+        },
+        {
+          title: "Data and testing",
+          bullets: [
+            "Accounts and data: Supabase (Postgres, Google and email sign-in) syncs signed-in users, with row-level access rules.",
+            "Scripture data: local JSON and CSV files are the source of truth for all verse text.",
+            "Testing: the Node test runner, with automated tests and a 58-case verse-choice test set.",
+          ],
+        },
+      ],
+      architectureTitle: null,
+      architecture: null,
+      deliverablesTitle: "Data, speed and accuracy",
+      deliverables: [
+        "Guests keep their profile, memories, saved verses and history in their own browser.",
+        "Background music was cut from 24 MB to 9 MB for faster loading.",
+        "For four source verses with mismatched transliteration, those fields are hidden rather than shown wrongly.",
+      ],
+    },
+    relatedTitle: null,
+    related: [],
+    faq: {
+      eyebrow: "Frequently asked questions",
+      title: "Questions people ask",
+      items: [
+        { question: "Can the AI invent a verse?", answer: "No. The model may only choose from a shortlist the server has already found, the server checks every choice, and the verse text shown is copied from stored files." },
+        { question: "Does every reply include a verse?", answer: "No. Small talk gets a short companion reply. A verse is searched for only when the person shares a real life problem." },
+        { question: "Which languages does it reply in?", answer: "English, Hindi, Tamil, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati and Punjabi, following the language the person uses." },
+        { question: "Do I need an account?", answer: "No. Anyone can use it as a guest, with data kept in their browser. Optional sign-in with Google or an email link is designed to sync across devices." },
+        { question: "Can I interrupt Krishna or pause while speaking?", answer: "Yes. The app detects silence, joins follow-on thoughts together, and stops to listen when you start speaking." },
+        { question: "Is there always a video face?", answer: "No. The live video face is optional. The main experience is Krishna artwork with voice, captions and music." },
+        { question: "Was a custom AI model trained?", answer: "No. Krishna's speaking style comes from prompt tuning on an existing language model." },
+      ],
+    },
+    share: {
+      title: "Share this case study",
+      text: "Useful for someone on your team? Send it on.",
+    },
+    cta: {
+      title: "Build an AI experience people can trust",
+      text: "Talk to XVOXLABS about a voice-first product that feels personal and never invents its source.",
+    },
+  },
 ];
 
 // Logo file in public/brand/tools/ for each "works with" tag. Next.js, React, TypeScript, PostgreSQL, Supabase, Prisma,
@@ -779,6 +989,7 @@ export const caseStudyTagLogos = {
   "Model Context Protocol": "mcp",
   "Meta Lead Ads": "meta",
   ElevenLabs: "elevenlabs",
+  Supabase: "supabase",
   WhatsApp: "whatsapp",
   Claude: "claude",
   "Google Sheets": "google-sheets",

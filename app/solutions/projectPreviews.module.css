@@ -28,13 +28,13 @@
 }
 
 .preview svg,
-.image {
+.preview img {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.image {
+.preview img {
   object-fit: cover;
 }
 
@@ -58,27 +58,6 @@
   color: var(--color-ink-muted);
   font-size: 0.875rem;
   line-height: 1.45;
-}
-
-.soon {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-block-end: 3px;
-  padding: 2px 7px;
-  border-radius: var(--radius-tag);
-  background: var(--color-badge);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.soon::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-accent);
 }
 
 @media (min-width: 600px) {
@@ -106,13 +85,6 @@
     --carousel-inset: var(--gutter);
     margin-inline: calc(var(--gutter) * -1);
     padding: 2px var(--gutter);
-  }
-}
-
-/* Phones (MOBILE-1): the smallest labels are 12px, the smallest comfortable size. */
-@media (max-width: 809px) {
-  .soon {
-    font-size: 12px;
   }
 }
 

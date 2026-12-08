@@ -160,17 +160,17 @@ export default function CaseStudyPage({ page }) {
 
       <Section className={styles.following}>
         <Head eyebrow={page.solution.eyebrow} title={page.solution.title} lead={page.solution.lead} />
-        <div>
+        {page.solution.flow.length ? <div>
           <p className={styles.eyebrow}>{page.solution.flowTitle}</p>
-          {page.solution.flow.length ? <div className={styles.flow}>
+          <div className={styles.flow}>
             {page.solution.flow.map((node, i) => (
               <span key={i} className={`${node.group ? styles.flowGroup : ""} ${node.strong ? styles.strong : ""}`.trim()} style={node.group ? { border: 0, padding: 0, background: "none" } : undefined}>
                 {node.group ? node.group.map((g) => <span key={g}>{g}</span>) : node.text}
               </span>
             ))}
-          </div> : null}
+          </div>
           {page.solution.flowNote ? <p className={`${styles.note} ${styles.muted}`} style={{ marginBlockStart: 16 }}>{page.solution.flowNote}</p> : null}
-        </div>
+        </div> : null}
 
         <div className={`${styles.frame} ${styles.g4}`}>
           {page.solution.capabilities.map((cap, i) => (
@@ -186,6 +186,7 @@ export default function CaseStudyPage({ page }) {
           <div className={styles.frame}>
             <div className={styles.card}>
               <h3>{page.solution.flowTitle}</h3>
+              {!page.solution.flow.length && page.solution.flowNote ? <p className={styles.muted} style={{ marginBlockStart: 8 }}>{page.solution.flowNote}</p> : null}
               <ol className={styles.stepList} style={{ marginBlockStart: 12 }}>
                 {page.solution.steps.map((step) => (
                   <li key={step.title}><b>{step.title}</b><span>{step.text}</span></li>

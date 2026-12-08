@@ -22,12 +22,12 @@ import { departmentDetails, solutionDetails, solutionHeroCta } from "@/data/solu
 import { orchestrationText } from "@/data/orchestration";
 import { ladder, pricingDisplay, waysToBuy } from "@/data/pricing";
 import { departmentSolutions, hubSolutions, solutionInfo, solutionMarketplace, solutionOrchestration, solutionsText as T } from "@/data/solutionsPages";
-import { projectsFor, projectsText } from "@/data/projects";
+import { caseStudiesFor, projectsText } from "@/data/projects";
 import { VOX_HREF } from "@/lib/actions";
 import { block, blocksByTag, fill } from "@/lib/content";
 import DepartmentReference, { DepartmentChips, DepartmentClosing, DepartmentHead, DepartmentSection } from "./DepartmentReference";
 import { BlueprintButton, DepartmentFilter, DepartmentWork, SolutionsBooking } from "./SolutionsInteractions";
-import ProjectPreviews from "./ProjectPreviews";
+import RelatedCaseStudies from "./RelatedCaseStudies";
 import SolutionComparison from "./SolutionComparison";
 import styles from "./solutions.module.css";
 import EnquiryButton from "@/components/ui/EnquiryButton/EnquiryButton";
@@ -230,18 +230,19 @@ function Comparison({ blocks, solution }) {
     <SolutionComparison
       solution={solution}
       headings={blocksByTag(blocks, "h4").map(({ text }) => text)}
-      tools={agents.find(({ id }) => id === solution.agentIds[0]).tools}
       dataLine={data.text.slice(0, -trust.text.length).trim()}
       trust={trust}
     />
   );
 }
 
-function CaseStudies({ category }) {
+function CaseStudies({ slug }) {
+  const projects = caseStudiesFor(slug);
+  if (!projects.length) return null;
   return (
     <Section className={styles.following}>
       <SectionHead title={projectsText.title} />
-      <ProjectPreviews projects={projectsFor(category)} />
+      <RelatedCaseStudies projects={projects} />
     </Section>
   );
 }
@@ -330,7 +331,7 @@ export function DetailSections({ entry }) {
         <Frame><Orchestration slug={solution.slug} spec={solutionOrchestration(solution)} /></Frame>
       </Section>
       <Comparison blocks={section(entry, 2)} solution={solution} />
-      <CaseStudies category={solution.category.id} />
+      <CaseStudies slug={solution.slug} />
       <BuyingPaths blocks={section(entry, 3)} solution={solution} blueprint={blueprint} />
       {items.length ? <RelatedItems blocks={section(entry, 4)} items={items} /> : null}
       {siblings.length ? (

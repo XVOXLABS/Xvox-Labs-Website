@@ -1,4 +1,4 @@
-// PROJECTS-3 (owner, Dec 3, 2026): one shared showcase ordered by solution category.
+// RELATED-1 (owner, Dec 8, 2026): each solution detail page shows only its related case studies.
 // Speak with Krishna is the Bhagavad Gita AI experience listed in the brief.
 export const projectsText = {
   title: "Case Studies",
@@ -66,21 +66,24 @@ export const projects = [
   },
 ];
 
-const websitePriorities = ["vjuice", "varun-architects", "unthink", "texelq"];
-const operationsPriorities = ["xvox-crm", "lead-management", "texelq"];
-const categoryPriorities = {
-  growth: ["akshaya-leads", "xvox-crm", "lead-management", "ai-blog-automation"],
-  cx: ["speak-with-krishna", "xvox-crm"],
-  travel: ["akshaya-holidays", "ai-travel-planner"],
-  design: websitePriorities,
-  designops: websitePriorities,
-  bizops: operationsPriorities,
-  admin: operationsPriorities,
+// Case studies related to each solution, by solution slug, judged from what each case study actually describes.
+// A solution that is not listed has no related case study and shows no section. Only ids with a written case
+// study page belong here (data/caseStudies.js or data/caseStudyDetails.js).
+export const solutionCaseStudies = {
+  "consistent-posting": ["ai-blog-automation"], // social media pack and posting plan
+  "found-online": ["ai-blog-automation"], // SEO pack and AI-answer research
+  "leads-go-cold": ["lead-management"], // enquiry capture, reply drafts and follow-ups
+  "marketing-team": ["ai-blog-automation", "lead-management"], // content, search work and follow-up
+  "admin-overload": ["xvox-crm"], // one database, no re-keying between tools
+  "tools-dont-talk": ["xvox-crm", "lead-management"], // CRM, billing and projects; lead sources into one CRM
+  "slow-replies": ["speak-with-krishna"], // AI chat and voice (owner's mapping, PROJECTS-1)
+  "manual-onboarding": ["xvox-crm"], // contracts, e-signature and client portal
+  "confusing-site": ["akshaya-holidays", "varun-architects", "unthink", "texelq"], // website design
+  proposals: ["xvox-crm"], // quotes, proposal templates and contract drafting
+  "invoice-chase": ["xvox-crm"], // overdue invoices and follow-up reminders
+  reporting: ["lead-management"], // team analytics reports
 };
 
-export function projectsFor(category) {
-  const priorities = categoryPriorities[category] ?? [];
-  const rank = new Map(priorities.map((id, index) => [id, index]));
-  const rankOf = ({ id }) => rank.get(id) ?? priorities.length;
-  return [...projects].sort((first, second) => rankOf(first) - rankOf(second));
+export function caseStudiesFor(slug) {
+  return (solutionCaseStudies[slug] ?? []).map((id) => projects.find((project) => project.id === id));
 }
