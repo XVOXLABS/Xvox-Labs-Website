@@ -364,9 +364,6 @@
 /* "Choose how much you hand over": four equal white cards in one grey frame (owner's reference, Dec 2, 2026) */
 .buying.buying {
   gap: 10px;
-  padding: 10px;
-  border-radius: var(--radius-frame);
-  background: var(--color-frame);
 }
 
 .way {

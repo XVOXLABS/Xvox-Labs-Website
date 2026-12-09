@@ -5,21 +5,21 @@ import useReducedMotion from "@/hooks/useReducedMotion";
 import styles from "./HowSteps.module.css";
 
 // Line illustrations for the four steps (owner's design, Dec 1, 2026): ink outlines, grey lines and orange
-// highlights, drawn in one 344 x 307 frame so they share a scale. Colours come from the site tokens.
+// highlights, drawn on one grid so they share a scale. Colours come from the site tokens.
 // Each one plays a short looping sequence while it is on screen (Dec 2, 2026); the CSS holds the timing. Without
 // the loop (server render, reduced motion) the illustrations show the finished picture.
 const cx = (...names) => names.filter(Boolean).map((name) => styles[name]).join(" ");
 
 const ART = {
   audit: () => (
-    <>
+    <g transform="translate(36 0)">
       <rect className={cx("outline", "sq1")} x="39" y="89" width="35" height="35" rx="7" />
       <rect className={cx("grey", "bar1")} x="86" y="99" width="146" height="14" rx="7" />
       <rect className={cx("outline", "sq2")} x="65" y="139" width="35" height="35" rx="7" />
       <rect className={cx("grey", "bar2")} x="111" y="149" width="108" height="14" rx="7" />
       <circle className={cx("orange", "dot3")} cx="104" cy="204" r="15" />
       <rect className={cx("orange", "bar3")} x="131" y="197" width="86" height="14" rx="7" />
-    </>
+    </g>
   ),
   build: () => (
     <>
@@ -55,7 +55,7 @@ export default function StepArt({ kind, labels }) {
   // No attribute on the server and with reduced motion: the still picture.
   const play = reduced ? undefined : inView ? "run" : "pause";
   return (
-    <svg ref={ref} viewBox="0 0 344 307" aria-hidden="true" data-play={play}>
+    <svg ref={ref} viewBox="22 52 300 222" aria-hidden="true" data-play={play}>
       {ART[kind](labels)}
     </svg>
   );

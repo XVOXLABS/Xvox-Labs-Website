@@ -232,12 +232,10 @@
 
 .steps {
   display: grid;
-  gap: 8px;
+  gap: 12px;
   margin: 0;
-  padding: 8px;
+  padding: 0;
   list-style: none;
-  border-radius: var(--radius-frame);
-  background: var(--color-control);
 }
 
 .step {
@@ -461,13 +459,11 @@
 
 .outputs {
   display: grid;
-  gap: 8px;
+  gap: 12px;
   align-content: start;
   margin: 0;
-  padding: 8px;
+  padding: 0;
   list-style: none;
-  border-radius: var(--radius-frame);
-  background: var(--color-control);
 }
 
 .outputs li {

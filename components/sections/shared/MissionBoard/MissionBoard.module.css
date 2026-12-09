@@ -75,9 +75,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 8px;
-  padding: 8px;
-  border-radius: var(--radius-frame);
-  background: var(--color-frame);
 }
 
 .left,

@@ -1,18 +1,27 @@
+/* Four cards in an uneven grid: wide and narrow, then mirrored (owner's reference, Dec 9, 2026). */
 div.grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
 }
 
 .cell {
   display: flex;
+  grid-column: span 7;
   min-width: 0;
+}
+
+.cell:nth-child(2),
+.cell:nth-child(3) {
+  grid-column: span 5;
 }
 
 .step.step {
   width: 100%;
   min-width: 0;
+  align-items: center;
   gap: 0;
-  padding: 24px;
+  padding: 40px 32px 24px;
+  text-align: center;
 }
 
 /* The accent, darkened so the small figures stay readable on white */
@@ -24,28 +33,28 @@ div.grid {
 }
 
 .title {
-  margin-block-start: 12px;
-  font-size: var(--fs-h4);
+  margin-block-start: 8px;
+  font-size: var(--fs-h3);
   font-weight: var(--fw-semibold);
   line-height: var(--lh-title);
   letter-spacing: var(--ls-title);
 }
 
 .text {
-  margin-block: 14px 16px;
+  max-width: 38ch;
+  margin-block: 12px 24px;
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--color-ink-muted);
+  text-wrap: balance;
 }
 
+/* The drawing sits straight on the card, with no box of its own */
 .shot {
   display: block;
-  height: 192px;
+  width: 100%;
+  height: 224px;
   margin-block-start: auto;
-  overflow: hidden;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-inner);
-  background: var(--color-bg);
 }
 
 .shot svg {
@@ -90,15 +99,21 @@ div.grid {
   font-weight: var(--fw-semibold);
 }
 
-@media (max-width: 1199px) {
-  div.grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 809px) {
   div.grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cell.cell {
+    grid-column: auto;
+  }
+
+  .step.step {
+    padding: 32px 20px 16px;
+  }
+
+  .shot {
+    height: 200px;
   }
 }
 
@@ -134,89 +149,89 @@ div.grid {
 }
 
 @keyframes auditSq1 {
-  0%, 3% { opacity: 0; transform: translateX(-8px); fill: var(--color-surface); stroke: var(--color-ink); }
+  0%, 3% { opacity: 0.18; transform: translateX(-8px); fill: var(--color-surface); stroke: var(--color-ink); }
   9% { opacity: 1; transform: none; fill: var(--color-surface); stroke: var(--color-ink); }
   12% { opacity: 1; transform: none; fill: var(--color-surface); stroke: var(--color-ink); }
   16% { opacity: 1; transform: none; fill: var(--color-surface); stroke: var(--color-accent); }
   30% { opacity: 1; transform: none; fill: var(--color-surface); stroke: var(--color-accent); }
   34% { opacity: 1; transform: none; fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)); stroke: var(--color-accent); }
   92% { opacity: 1; transform: none; fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)); stroke: var(--color-accent); }
-  97% { opacity: 0; transform: translateX(0); fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)); stroke: var(--color-accent); }
-  100% { opacity: 0; transform: translateX(-8px); fill: var(--color-surface); stroke: var(--color-ink); }
+  97% { opacity: 0.18; transform: translateX(0); fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)); stroke: var(--color-accent); }
+  100% { opacity: 0.18; transform: translateX(-8px); fill: var(--color-surface); stroke: var(--color-ink); }
 }
 
 @keyframes auditSq2 {
-  0%, 15% { opacity: 0; transform: translateX(-8px); fill: var(--color-surface); stroke: var(--color-ink); }
+  0%, 15% { opacity: 0.18; transform: translateX(-8px); fill: var(--color-surface); stroke: var(--color-ink); }
   21% { opacity: 1; transform: none; fill: var(--color-surface); stroke: var(--color-ink); }
   32% { opacity: 1; transform: none; fill: var(--color-surface); stroke: var(--color-ink); }
   36% { opacity: 1; transform: none; fill: var(--color-surface); stroke: var(--color-accent); }
   52% { opacity: 1; transform: none; fill: var(--color-surface); stroke: var(--color-accent); }
   56% { opacity: 1; transform: none; fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)); stroke: var(--color-accent); }
   92% { opacity: 1; transform: none; fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)); stroke: var(--color-accent); }
-  97% { opacity: 0; transform: translateX(0); fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)); stroke: var(--color-accent); }
-  100% { opacity: 0; transform: translateX(-8px); fill: var(--color-surface); stroke: var(--color-ink); }
+  97% { opacity: 0.18; transform: translateX(0); fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)); stroke: var(--color-accent); }
+  100% { opacity: 0.18; transform: translateX(-8px); fill: var(--color-surface); stroke: var(--color-ink); }
 }
 
 @keyframes auditBar1 {
-  0%, 5% { opacity: 0; transform: scaleX(0); fill: var(--color-line); }
+  0%, 5% { opacity: 0.18; transform: scaleX(0.3); fill: var(--color-line); }
   13% { opacity: 1; transform: scaleX(1); fill: var(--color-line); }
   30% { opacity: 1; transform: scaleX(1); fill: var(--color-line); }
   34% { opacity: 1; transform: scaleX(1); fill: color-mix(in srgb, var(--color-accent) 38%, var(--color-line)); }
   92% { opacity: 1; transform: scaleX(1); fill: color-mix(in srgb, var(--color-accent) 38%, var(--color-line)); }
-  97% { opacity: 0; transform: scaleX(1); fill: color-mix(in srgb, var(--color-accent) 38%, var(--color-line)); }
-  100% { opacity: 0; transform: scaleX(0); fill: var(--color-line); }
+  97% { opacity: 0.18; transform: scaleX(1); fill: color-mix(in srgb, var(--color-accent) 38%, var(--color-line)); }
+  100% { opacity: 0.18; transform: scaleX(0.3); fill: var(--color-line); }
 }
 
 @keyframes auditBar2 {
-  0%, 17% { opacity: 0; transform: scaleX(0); fill: var(--color-line); }
+  0%, 17% { opacity: 0.18; transform: scaleX(0.3); fill: var(--color-line); }
   25% { opacity: 1; transform: scaleX(1); fill: var(--color-line); }
   52% { opacity: 1; transform: scaleX(1); fill: var(--color-line); }
   56% { opacity: 1; transform: scaleX(1); fill: color-mix(in srgb, var(--color-accent) 38%, var(--color-line)); }
   92% { opacity: 1; transform: scaleX(1); fill: color-mix(in srgb, var(--color-accent) 38%, var(--color-line)); }
-  97% { opacity: 0; transform: scaleX(1); fill: color-mix(in srgb, var(--color-accent) 38%, var(--color-line)); }
-  100% { opacity: 0; transform: scaleX(0); fill: var(--color-line); }
+  97% { opacity: 0.18; transform: scaleX(1); fill: color-mix(in srgb, var(--color-accent) 38%, var(--color-line)); }
+  100% { opacity: 0.18; transform: scaleX(0.3); fill: var(--color-line); }
 }
 
 @keyframes auditDot {
-  0%, 56% { opacity: 0; transform: scale(0.4); }
+  0%, 56% { opacity: 0.18; transform: scale(0.4); }
   64% { opacity: 1; transform: scale(1.12); }
   68% { opacity: 1; transform: scale(1); }
   92% { opacity: 1; transform: scale(1); }
-  97% { opacity: 0; transform: scale(1); }
-  100% { opacity: 0; transform: scale(0.4); }
+  97% { opacity: 0.18; transform: scale(1); }
+  100% { opacity: 0.18; transform: scale(0.4); }
 }
 
 @keyframes auditBar3 {
-  0%, 58% { opacity: 0; transform: scaleX(0); }
+  0%, 58% { opacity: 0.18; transform: scaleX(0.3); }
   70% { opacity: 1; transform: scaleX(1); }
   92% { opacity: 1; transform: scaleX(1); }
-  97% { opacity: 0; transform: scaleX(1); }
-  100% { opacity: 0; transform: scaleX(0); }
+  97% { opacity: 0.18; transform: scaleX(1); }
+  100% { opacity: 0.18; transform: scaleX(0.3); }
 }
 
 @keyframes buildTop {
-  0%, 6% { opacity: 0; transform: translateY(14px); }
+  0%, 6% { opacity: 0.18; transform: translateY(14px); }
   18% { opacity: 1; transform: none; }
   92% { opacity: 1; transform: none; }
-  97% { opacity: 0; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(14px); }
+  97% { opacity: 0.18; transform: translateY(0); }
+  100% { opacity: 0.18; transform: translateY(14px); }
 }
 
 @keyframes buildMid {
-  0%, 20% { opacity: 0; transform: translateY(14px); }
+  0%, 20% { opacity: 0.18; transform: translateY(14px); }
   32% { opacity: 1; transform: none; }
   92% { opacity: 1; transform: none; }
-  97% { opacity: 0; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(14px); }
+  97% { opacity: 0.18; transform: translateY(0); }
+  100% { opacity: 0.18; transform: translateY(14px); }
 }
 
 @keyframes buildBase {
-  0%, 38% { opacity: 0; transform: translateY(14px); fill: var(--color-line); }
+  0%, 38% { opacity: 0.18; transform: translateY(14px); fill: var(--color-line); }
   50% { opacity: 1; transform: none; fill: var(--color-line); }
   58% { opacity: 1; transform: none; fill: var(--color-accent); }
   92% { opacity: 1; transform: none; fill: var(--color-accent); }
-  97% { opacity: 0; transform: translateY(0); fill: var(--color-accent); }
-  100% { opacity: 0; transform: translateY(14px); fill: var(--color-line); }
+  97% { opacity: 0.18; transform: translateY(0); fill: var(--color-accent); }
+  100% { opacity: 0.18; transform: translateY(14px); fill: var(--color-line); }
 }
 
 @keyframes liveTrack {
@@ -244,56 +259,56 @@ div.grid {
 }
 
 @keyframes docL1 {
-  0%, 6% { opacity: 1; transform: scaleX(0); }
+  0%, 6% { opacity: 1; transform: scaleX(0.3); }
   16% { opacity: 1; transform: scaleX(1); }
   92% { opacity: 1; transform: scaleX(1); }
-  97% { opacity: 0; transform: scaleX(1); }
-  97.01% { opacity: 0; transform: scaleX(0); }
-  100% { opacity: 0; transform: scaleX(0); }
+  97% { opacity: 0.18; transform: scaleX(1); }
+  97.01% { opacity: 0.18; transform: scaleX(0.3); }
+  100% { opacity: 0.18; transform: scaleX(0.3); }
 }
 
 @keyframes docL2 {
-  0%, 14% { opacity: 1; transform: scaleX(0); }
+  0%, 14% { opacity: 1; transform: scaleX(0.3); }
   24% { opacity: 1; transform: scaleX(1); }
   92% { opacity: 1; transform: scaleX(1); }
-  97% { opacity: 0; transform: scaleX(1); }
-  97.01% { opacity: 0; transform: scaleX(0); }
-  100% { opacity: 0; transform: scaleX(0); }
+  97% { opacity: 0.18; transform: scaleX(1); }
+  97.01% { opacity: 0.18; transform: scaleX(0.3); }
+  100% { opacity: 0.18; transform: scaleX(0.3); }
 }
 
 @keyframes docL3 {
-  0%, 22% { opacity: 1; transform: scaleX(0); }
+  0%, 22% { opacity: 1; transform: scaleX(0.3); }
   32% { opacity: 1; transform: scaleX(1); }
   92% { opacity: 1; transform: scaleX(1); }
-  97% { opacity: 0; transform: scaleX(1); }
-  97.01% { opacity: 0; transform: scaleX(0); }
-  100% { opacity: 0; transform: scaleX(0); }
+  97% { opacity: 0.18; transform: scaleX(1); }
+  97.01% { opacity: 0.18; transform: scaleX(0.3); }
+  100% { opacity: 0.18; transform: scaleX(0.3); }
 }
 
 @keyframes docL4 {
-  0%, 30% { opacity: 1; transform: scaleX(0); }
+  0%, 30% { opacity: 1; transform: scaleX(0.3); }
   40% { opacity: 1; transform: scaleX(1); }
   92% { opacity: 1; transform: scaleX(1); }
-  97% { opacity: 0; transform: scaleX(1); }
-  97.01% { opacity: 0; transform: scaleX(0); }
-  100% { opacity: 0; transform: scaleX(0); }
+  97% { opacity: 0.18; transform: scaleX(1); }
+  97.01% { opacity: 0.18; transform: scaleX(0.3); }
+  100% { opacity: 0.18; transform: scaleX(0.3); }
 }
 
 @keyframes docBadge {
-  0%, 46% { opacity: 0; transform: scale(0.4); }
+  0%, 46% { opacity: 0.18; transform: scale(0.4); }
   54% { opacity: 1; transform: scale(1.14); }
   60% { opacity: 1; transform: scale(1); }
   92% { opacity: 1; transform: scale(1); }
-  97% { opacity: 0; transform: scale(1); }
-  100% { opacity: 0; transform: scale(0.4); }
+  97% { opacity: 0.18; transform: scale(1); }
+  100% { opacity: 0.18; transform: scale(0.4); }
 }
 
 @keyframes docTick {
   0%, 54% { stroke-dashoffset: 30; }
   64% { stroke-dashoffset: 0; }
   92% { stroke-dashoffset: 0; }
-  97% { stroke-dashoffset: 0; opacity: 0; }
-  100% { stroke-dashoffset: 30; opacity: 0; }
+  97% { stroke-dashoffset: 0; opacity: 0.18; }
+  100% { stroke-dashoffset: 30; opacity: 0.18; }
 }
 
 .shot svg[data-play] .sq1 {

@@ -335,9 +335,6 @@
   display: grid;
   grid-template-rows: 1fr auto;
   min-inline-size: 0;
-  padding: 8px;
-  border-radius: var(--radius-frame);
-  background: var(--color-frame);
 }
 
 .serviceBody {

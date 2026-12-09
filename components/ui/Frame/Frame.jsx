@@ -1,6 +1,6 @@
 import styles from "./Frame.module.css";
 
-// Light-grey rounded frame that holds white cards (Framer pattern).
+// Layout wrapper for a group of white cards. No box of its own (owner, Dec 9, 2026).
 // `columns` sets an equal-width grid on desktop; it collapses on smaller screens.
 export default function Frame({ as: Tag = "div", columns, className = "", children, ...rest }) {
   return (

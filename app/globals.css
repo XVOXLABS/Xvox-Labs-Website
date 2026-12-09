@@ -7,7 +7,7 @@
 
 :root {
   /* Colour */
-  --color-bg: #fafafa;
+  --color-bg: #f5f5f7;
   --color-surface: #ffffff;
   --color-surface-raised: #fdfdff; /* dropdown panel, mobile menu */
   --color-frame: #ededed; /* grey frame holding cards */
@@ -22,7 +22,7 @@
   --color-accent: #ff6038;
   --color-accent-soft: rgba(255, 96, 56, 0.8);
   --color-tag: rgba(255, 255, 255, 0.8);
-  --color-control: #f0f0f0; /* inactive tab */
+  --color-control: #e8e8ed; /* inactive tab */
   --color-control-active: #111111; /* active tab */
   /* The prototype's hairline */
   --color-line: #e7e7e7;

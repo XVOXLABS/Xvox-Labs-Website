@@ -6,6 +6,10 @@
 
 **Read "Release (Dec 1, 2026)" first; it supersedes earlier status notes.** Last verified against the code and Git on **Dec 1, 2026** on `phase-4-homepage`. The Services restructure and Option D category redesign are in the working tree (SERVICES-1 and SERVICES-2 below). REF-14 (`80edb77`) and REF-15 (`f643717`) remain local commits. Other sections reflect the date stated in them.
 
+## Team review push (Dec 9, 2026, requested)
+
+The owner asked to put the Dec 9 design changes (DESIGN-3, HOW-4, MARKET-4, the rounded Pricing column) live for the team. They are committed together on `phase-4-homepage` and pushed there only (no `main`, force push or Vercel setting change). The "uncommitted" notes for Dec 9 describe the state before this push; Git is authoritative for the commit and Vercel for the deployment.
+
 ## Team review push (Dec 8, 2026, requested)
 
 The owner asked to push the completed work for team review. The Dec 8 changes are committed together on `phase-4-homepage` and pushed there with `8d78895` (no `main`, force push or Vercel setting change). The "uncommitted" notes for Dec 8 describe the state before this push; Git is authoritative for the commit and Vercel for the deployment. Checks before the commit: lint, build and `git diff --check` pass; no secret or env file in the changes.
@@ -966,6 +970,12 @@ Use the existing titles, summaries, descriptions, deliverables and CTAs. Show ex
 **SOLUTIONS-6 (Dec 8, 2026, requested; uncommitted).** Every solution card on the Solutions hub, the five department pages and the "More in…" rows uses the homepage card design (`app/solutions/PictureCard.jsx`: picture, round arrow, name, one line; no category label or grey frame). Hub department cards show the homepage pictures and wording. The 22 solution pictures are owner-approved AI renders (Higgsfield, about 16.5 credits) in `public/images/solutions/<slug>.webp`; they are illustrations, not product screens. A new solution needs its own picture there. The old card styles are left unused until approval; copies of the earlier files are in `reference/backup/solution-cards/`. Replaces the card design of SOLUTIONS-2 to SOLUTIONS-5.
 
 **TYPE-2 (Dec 8, 2026, requested; uncommitted).** Typography audit of 95 pages: only Inter, no stray weights; off-scale sizes are the decorative glyphs and footer wordmark only. Fixed: page titles are `--fs-h1` everywhere (the centred `PageHero` and About had used the display size on short titles), so only the homepage hero is larger; product, book and long case study titles stay at h2 size. Uppercase labels and tags are 12px semibold (footer, menus, tags, popup, mission board, item and case study labels). The screen-preview and workflow diagram labels are unchanged.
+
+**HOW-4 (Dec 9, 2026, owner's references; uncommitted).** Homepage How it works: no box around the drawings; centred cards in the grey frame in an uneven grid (wide and narrow, then mirrored) from 810px, one column below. The drawings' loops stay faintly visible at their start and end so no card looks empty. Replaces the layout of HOW-1. Whether other sections with more than three cards get this grid is the owner's choice (not done). Restore point: commit `bd5f6cd`.
+
+**DESIGN-3 (Dec 9, 2026, requested; uncommitted).** No grey boxes behind card groups anywhere (shared `Frame`, FAQ accordion, Ways to buy, Mission board, service cards, About team banner, and the case study user-flow steps and week deliverables); the contact form keeps its frame. So white cards still read, the page background is `#f5f5f7` (was `#fafafa`) and the grey control colour `#e8e8ed` (was `#f0f0f0`; replaces that value in REF-10), both agent-chosen. The homepage services and `/services` overview cards keep their even 2 x 2 grid (the uneven grid was tried there and reverted the same day at the owner's request); phones keep their carousels. Replaces the grey-frame notes above, including the frame in HOW-4. Restore point: commit `bd5f6cd`.
+
+**MARKET-4 (Dec 9, 2026, owner's reference; uncommitted).** The homepage "Or take the ready-made version" section is one row of tall cards on every width (`ItemCard feature`, `MarketplaceFeatured/Rail.jsx`): type tint fills the card; type, name, three lines of description, large glyph, "Contact Our Team" and a round arrow; previous and next buttons under the row, hidden when everything fits; no autoplay. Other item cards are unchanged.
 
 ## 9. Known issues and risks (verified)
 

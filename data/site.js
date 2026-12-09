@@ -153,3 +153,6 @@ export const cartToggle = {
 
 // Official Xvox Studio site (owner, Dec 3, 2026).
 export const xvoxStudio = { name: "Xvox Studio", href: "https://xvoxstudio.com/" };
+
+// Button names for the homepage marketplace carousel (read by screen readers).
+export const railControls = { previous: "Previous items", next: "Next items" };

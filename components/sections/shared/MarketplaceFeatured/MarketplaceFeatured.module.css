@@ -9,17 +9,64 @@
   margin-top: 16px;
 }
 
-/* Prototype .mgrid */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
-  gap: 8px;
+/* One row of tall cards that scrolls sideways; the next card shows at the edge */
+.row {
+  display: flex;
+  gap: 16px;
   margin: 0;
   padding: 0;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
   list-style: none;
 }
 
+.row::-webkit-scrollbar {
+  display: none;
+}
+
 .cell {
+  flex: 0 0 min(300px, 82%);
+  scroll-snap-align: start;
+}
+
+.controls {
   display: flex;
-  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.controls button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-control);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .controls button:not(:disabled):hover {
+    background: var(--color-control-active);
+    color: var(--color-surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    scroll-behavior: auto;
+  }
 }

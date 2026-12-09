@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 import { itemTypes } from "@/data/marketplace";
 import { pricingDisplay } from "@/data/pricing";
 import { cartToggle } from "@/data/site";
@@ -17,7 +18,7 @@ import { PURCHASE_ENABLED } from "@/lib/commerce";
 // Price (approved rule): published items show their price (only the $1,500 blueprints today);
 // everything else shows "Contact Us to Discuss Pricing" as a link that saves the item as the topic
 // (About = item name, Path = type) and opens /book (Q1, Q2). The + / ✓ toggle works for every item (Q3).
-export default function ItemCard({ item, compact = false }) {
+export default function ItemCard({ item, compact = false, feature = false }) {
   const cart = useCart();
   const inCart = cart.includes(item.id);
   const type = itemTypes[item.type];
@@ -25,14 +26,18 @@ export default function ItemCard({ item, compact = false }) {
 
   const toggle = () => (inCart ? removeFromCart(item.id, { toast: true }) : addToCart(item.id));
   return (
-    <article className={compact ? `${styles.card} ${styles.compact}` : styles.card}>
-      <span className={styles.tile} style={{ background: `var(--tint-${type.tint})` }}>
+    <article
+      className={[styles.card, compact && styles.compact, feature && styles.feature].filter(Boolean).join(" ")}
+      style={feature ? { background: `var(--tint-${type.tint})` } : undefined}
+    >
+      <span className={styles.tile} style={feature ? undefined : { background: `var(--tint-${type.tint})` }}>
         <span className={styles.chip}>{type.name}</span>
         <span className={styles.glyph} aria-hidden="true">
           {type.glyph}
         </span>
       </span>
       <div className={styles.meta}>
+        {feature ? <span className={styles.kind}>{type.name}</span> : null}
         <h3 className={styles.name}>
           <Link href={`/marketplace/${item.id}`} className={styles.link}>
             {item.name}
@@ -64,6 +69,11 @@ export default function ItemCard({ item, compact = false }) {
           ) : null}
         </div>
       </div>
+      {feature ? (
+        <span className={styles.go} aria-hidden="true">
+          <Arrow />
+        </span>
+      ) : null}
     </article>
   );
 }

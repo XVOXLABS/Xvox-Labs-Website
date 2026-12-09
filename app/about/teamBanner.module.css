@@ -1,7 +1,4 @@
 .frame {
-  padding: 8px;
-  border-radius: var(--radius-frame);
-  background: var(--color-frame);
 }
 
 .banner {

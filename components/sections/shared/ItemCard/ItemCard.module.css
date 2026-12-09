@@ -179,3 +179,97 @@
     inset: -13px -8px;
   }
 }
+
+/* Tall carousel card (owner's reference, Dec 9, 2026): the type's tint fills the card; label and name at the top,
+   a large glyph below, then the action and a round arrow along the bottom. */
+.feature.feature {
+  gap: 0;
+  height: 440px;
+  padding: 24px 24px 80px;
+}
+
+.feature.feature:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.feature:has(.link:focus-visible) {
+  outline-offset: -4px;
+}
+
+.feature .tile {
+  position: static;
+  order: 2;
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow: visible;
+  border-radius: 0;
+}
+
+.feature .chip {
+  position: static;
+  order: -1;
+  display: none;
+}
+
+.feature .meta {
+  order: 1;
+  flex: none;
+  gap: 8px;
+  padding: 0;
+}
+
+.feature .name {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-title);
+}
+
+.feature .desc {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.feature .kind {
+  margin-block-end: 8px;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-ui);
+}
+
+.feature .glyph {
+  font-size: 96px;
+}
+
+.feature .row {
+  position: absolute;
+  inset-inline: 24px 80px;
+  bottom: 24px;
+  min-height: 40px;
+  padding: 0;
+  justify-content: flex-start;
+}
+
+.go {
+  position: absolute;
+  right: 20px;
+  bottom: 24px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-surface);
+  transition: background-color 0.2s;
+}
+
+@media (hover: hover) {
+  .feature:hover .go {
+    background: var(--color-accent);
+  }
+}

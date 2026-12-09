@@ -14,8 +14,8 @@ import styles from "./HowSteps.module.css";
 // Illustration per step, in order.
 const ART = ["audit", "build", "live", "support"];
 
-// Section 7: "Audit, build, live. Then we stay on." Four numbered step cards in a grey frame (owner's
-// design, Dec 1, 2026) and a link to How it works.
+// Section 7: "Audit, build, live. Then we stay on." Four numbered step cards in a grey frame, in an
+// uneven grid (owner's design, Dec 9, 2026) and a link to How it works.
 export default function HowSteps() {
   const s = homeSection(7);
   const titles = blocksByTag(s, "h4");

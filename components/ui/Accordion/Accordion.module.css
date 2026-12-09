@@ -2,9 +2,6 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 8px;
-  border-radius: var(--radius-card);
-  background: var(--color-frame);
 }
 
 .item {

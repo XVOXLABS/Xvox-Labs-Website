@@ -1,10 +1,9 @@
 "use client";
 
-import Appear from "@/components/motion/Appear/Appear";
-import Frame from "@/components/ui/Frame/Frame";
 import Tabs from "@/components/ui/Tabs/Tabs";
 import { itemTypes, items } from "@/data/marketplace";
 import ItemCard from "../ItemCard/ItemCard";
+import Rail from "./Rail";
 import styles from "./MarketplaceFeatured.module.css";
 
 const byId = Object.fromEntries(items.map((i) => [i.id, i]));
@@ -29,15 +28,11 @@ export default function MarketplaceFeatured({ featuredIds, labels, label }) {
         id: t.id,
         label: t.label,
         content: (
-          <Frame>
-            <ul role="list" className={styles.grid} data-carousel>
-              {t.list.map((item, i) => (
-                <Appear as="li" key={item.id} delay={i * 70} className={styles.cell}>
-                  <ItemCard item={item} />
-                </Appear>
-              ))}
-            </ul>
-          </Frame>
+          <Rail>
+            {t.list.map((item) => (
+              <ItemCard key={item.id} item={item} feature />
+            ))}
+          </Rail>
         ),
       }))}
     />

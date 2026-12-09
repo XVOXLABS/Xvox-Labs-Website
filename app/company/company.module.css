@@ -151,7 +151,9 @@ a.cell {
 .table {
   width: 100%;
   min-width: 680px;
-  border-collapse: collapse;
+  /* separate, not collapse: cell corners only round this way */
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: var(--fs-body-sm);
   text-align: start;
 }
@@ -179,6 +181,17 @@ a.cell {
 
 .table .hi {
   background: var(--tint-p2);
+}
+
+/* The highlighted column is one rounded block: its top and bottom cells take the corners. */
+.table thead .hi {
+  border-start-start-radius: var(--radius-inner);
+  border-start-end-radius: var(--radius-inner);
+}
+
+.table tbody tr:last-child .hi {
+  border-end-start-radius: var(--radius-inner);
+  border-end-end-radius: var(--radius-inner);
 }
 
 /* Booking and waitlist: copy left, form card right (prototype .contact). */

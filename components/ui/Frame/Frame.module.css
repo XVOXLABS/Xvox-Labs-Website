@@ -1,10 +1,8 @@
 .frame {
-  background: var(--color-frame);
-  border-radius: var(--radius-frame);
-  padding: 10px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  padding: 0;
+  gap: 16px;
 }
 
 .grid {
@@ -14,8 +12,7 @@
 
 @media (max-width: 809px) {
   .frame {
-    padding: 8px;
-    gap: 8px;
+    gap: 12px;
   }
 
   .grid {

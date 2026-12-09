@@ -42,6 +42,7 @@ Read this file before any task. Then read [`CLAUDE.md`](CLAUDE.md) (project know
 - Content lives in `data/` (copied verbatim from the prototype); never type content inside components. Approved removals and rewordings are noted at the top of the changed files.
 - Section headings: use `SectionHeader`/`SectionHead`: left-aligned heading, no label above it unless `keepLabel` is needed for meaning, action at the right (DESIGN-1, Dec 8, 2026). Do not build separate heading layouts.
 - Exception (FAQ-1, Dec 8, 2026): FAQ sections use the centred `SectionHeader` layout above a full-width accordion.
+- No grey box or frame behind a group of cards (DESIGN-3, Dec 9, 2026); cards sit straight on the page. Only the contact form keeps its frame.
 - Typography: Inter only, set with the font tokens in `app/globals.css` (weight, size, line height, letter spacing). No other family, monospace or raw type values (TYPE-1).
 - The homepage services heading is left-aligned with its text under it, like other section headings (DESIGN-2, Dec 8, 2026).
 - Hero pictures stay light: no orange background washes or large solid orange blocks (DESIGN-2).
