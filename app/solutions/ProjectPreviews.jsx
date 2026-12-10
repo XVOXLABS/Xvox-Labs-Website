@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Arrow } from "@/components/ui/Arrow/Arrow";
 import { caseStudyById, caseStudyHref, caseStudyText } from "@/data/caseStudies";
 import { caseStudyPageByProject } from "@/data/caseStudyDetails";
 import { projectsText as T } from "@/data/projects";
@@ -39,7 +38,7 @@ export default function ProjectPreviews({ projects: all, threeAcross = false, ca
             <div className={styles.body}>
               <h3><Link href={href} className={styles.stretch}>{project.name}</Link></h3>
               <p className={styles.description}>{project.description}</p>
-              <span className={styles.more} aria-hidden="true">{caseStudyText.view} <Arrow /></span>
+              <span className={styles.more} aria-hidden="true">{caseStudyText.view}</span>
             </div>
           </li>
         );

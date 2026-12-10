@@ -1,3 +1,5 @@
+// Dec 10, 2026 (owner, SERVICE-PAGES-1): the Services menu links each service to its own page, /services/{area}/{id}.
+// Dec 10, 2026 (owner): "Case Studies" (/case-studies) added to the navbar and the mobile menu after Marketplace.
 // Dec 3, 2026 (owner): Xvox Studio links open the official site, https://xvoxstudio.com/ (STUDIO-1).
 // Dec 4, 2026 (owner, LEGAL-1): the footer link "Privacy and terms" is now "Privacy Policy" and "Terms & Conditions".
 // Extracted verbatim from the Xvox Labs HTML prototype v5 (index.html).
@@ -32,6 +34,11 @@ export const header = [
     "text": "Marketplace",
     "href": "/marketplace",
     "prototypeHref": "#market"
+  },
+  {
+    "tag": "a.nl",
+    "text": "Case Studies",
+    "href": "/case-studies"
   },
   {
     "tag": "a.nl",
@@ -133,6 +140,12 @@ export const solutionsMenu = [
     "prototypeHref": "#solution-client-updates"
   },
   {
+    "tag": "a",
+    "text": "Virtual try-onLet shoppers see a product on themselves before they buy.",
+    "href": "/solutions/virtual-try-on",
+    "draft": true
+  },
+  {
     "tag": "a.mg-h",
     "text": "Finance & Reporting",
     "href": "/solutions/bizops",
@@ -226,49 +239,49 @@ export const servicesMenu = [
   {
     "tag": "a",
     "text": "AI-driven UX research",
-    "href": "/services/design#ux-research",
+    "href": "/services/design/ux-research",
     "prototypeHref": "#service-ux-research"
   },
   {
     "tag": "a",
     "text": "UX, performance and accessibility audit",
-    "href": "/services/design#ux-audit",
+    "href": "/services/design/ux-audit",
     "prototypeHref": "#service-ux-audit"
   },
   {
     "tag": "a",
     "text": "Product and UX design",
-    "href": "/services/design#product-design",
+    "href": "/services/design/product-design",
     "prototypeHref": "#service-product-design"
   },
   {
     "tag": "a",
     "text": "UI and visual design",
-    "href": "/services/design#ui-design",
+    "href": "/services/design/ui-design",
     "prototypeHref": "#service-ui-design"
   },
   {
     "tag": "a",
     "text": "Website design and build",
-    "href": "/services/design#web",
+    "href": "/services/design/web",
     "prototypeHref": "#service-web"
   },
   {
     "tag": "a",
     "text": "Design systems and DesignOps",
-    "href": "/services/design#design-system",
+    "href": "/services/design/design-system",
     "prototypeHref": "#service-design-system"
   },
   {
     "tag": "a",
     "text": "Nano tools and MVPs",
-    "href": "/services/design#nano-tools",
+    "href": "/services/design/nano-tools",
     "prototypeHref": "#service-nano-tools"
   },
   {
     "tag": "a",
     "text": "White-label support for agencies",
-    "href": "/services/design#white-label",
+    "href": "/services/design/white-label",
     "prototypeHref": "#service-white-label"
   },
   {
@@ -280,25 +293,25 @@ export const servicesMenu = [
   {
     "tag": "a",
     "text": "Custom agents and workflows",
-    "href": "/services/ai#custom-agents",
+    "href": "/services/ai/custom-agents",
     "prototypeHref": "#service-custom-agents"
   },
   {
     "tag": "a",
     "text": "AI workspace setup",
-    "href": "/services/ai#ai-setup",
+    "href": "/services/ai/ai-setup",
     "prototypeHref": "#service-ai-setup"
   },
   {
     "tag": "a",
     "text": "Multi-tool AI orchestration",
-    "href": "/services/ai#orchestration",
+    "href": "/services/ai/orchestration",
     "prototypeHref": "#service-orchestration"
   },
   {
     "tag": "a",
     "text": "Team enablement and training",
-    "href": "/services/ai#training",
+    "href": "/services/ai/training",
     "prototypeHref": "#service-training"
   },
   {
@@ -310,37 +323,37 @@ export const servicesMenu = [
   {
     "tag": "a",
     "text": "SEO and AEO",
-    "href": "/services/brand#seo-aeo",
+    "href": "/services/brand/seo-aeo",
     "prototypeHref": "#service-seo-aeo"
   },
   {
     "tag": "a",
     "text": "Brand identity",
-    "href": "/services/brand#brand-identity",
+    "href": "/services/brand/brand-identity",
     "prototypeHref": "#service-brand-identity"
   },
   {
     "tag": "a",
     "text": "Brand assets and guidelines",
-    "href": "/services/brand#brand-assets",
+    "href": "/services/brand/brand-assets",
     "prototypeHref": "#service-brand-assets"
   },
   {
     "tag": "a",
     "text": "Launch asset kits",
-    "href": "/services/brand#launch-kit",
+    "href": "/services/brand/launch-kit",
     "prototypeHref": "#service-launch-kit"
   },
   {
     "tag": "a",
     "text": "Social media creatives",
-    "href": "/services/brand#social-creatives",
+    "href": "/services/brand/social-creatives",
     "prototypeHref": "#service-social-creatives"
   },
   {
     "tag": "a",
     "text": "Content systems",
-    "href": "/services/brand#content-systems",
+    "href": "/services/brand/content-systems",
     "prototypeHref": "#service-content-systems"
   },
   {
@@ -352,19 +365,19 @@ export const servicesMenu = [
   {
     "tag": "a",
     "text": "Safe AI Review",
-    "href": "/services/safe#safe-review",
+    "href": "/services/safe/safe-review",
     "prototypeHref": "#service-safe-review"
   },
   {
     "tag": "a",
     "text": "AI usage policy and guardrails",
-    "href": "/services/safe#ai-policy",
+    "href": "/services/safe/ai-policy",
     "prototypeHref": "#service-ai-policy"
   },
   {
     "tag": "a",
     "text": "Release-by-release reviews",
-    "href": "/services/safe#release-reviews",
+    "href": "/services/safe/release-reviews",
     "prototypeHref": "#service-release-reviews"
   },
   {
@@ -483,6 +496,11 @@ export const mobileMenu = [
     "text": "Marketplace",
     "href": "/marketplace",
     "prototypeHref": "#market"
+  },
+  {
+    "tag": "a",
+    "text": "Case Studies",
+    "href": "/case-studies"
   },
   {
     "tag": "a",

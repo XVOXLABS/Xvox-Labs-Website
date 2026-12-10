@@ -145,7 +145,7 @@ export default function HeaderClient({ nav, menus, mobile }) {
           <Button href={nav.plan.href} variant="secondary" className={`${styles.action} ${styles.desktopOnly}`}>
             {nav.plan.label}
           </Button>
-          <Button href={nav.book.href} className={styles.action}>
+          <Button href={nav.book.href} className={`${styles.action} ${styles.book}`}>
             {nav.book.label}
           </Button>
           <button

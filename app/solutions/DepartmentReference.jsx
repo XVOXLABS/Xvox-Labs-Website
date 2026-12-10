@@ -2,7 +2,8 @@ import Link from "next/link";
 import PageHero from "@/components/sections/shared/PageHero/PageHero";
 import RevealWords from "@/components/sections/shared/RevealWords/RevealWords";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
-import PictureCard, { solutionImage } from "./PictureCard";
+import PictureCard from "./PictureCard";
+import { solutionPicture } from "./solutionPictures";
 import cards from "./pictureCard.module.css";
 import SolutionStagger from "./SolutionStagger";
 import styles from "./departmentReference.module.css";
@@ -69,8 +70,8 @@ export default function DepartmentReference({ breadcrumbs, title, lead, visual, 
       <section className={styles.solutions}>
         <div className={styles.wrap}>
           <SolutionStagger className={cards.grid} data-carousel>
-            {solutions.map((solution, i) => (
-              <PictureCard key={solution.slug} href={solution.href} image={solutionImage(solution.slug)} title={solution.title} text={solution.description} style={{ "--i": Math.min(i, 10) }} />
+            {solutions.filter(({ slug }) => solutionPicture(slug)).map((solution, i) => (
+              <PictureCard key={solution.slug} href={solution.href} image={solutionPicture(solution.slug)} title={solution.title} text={solution.description} style={{ "--i": Math.min(i, 10) }} />
             ))}
           </SolutionStagger>
         </div>

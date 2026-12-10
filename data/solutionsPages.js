@@ -5,7 +5,7 @@ import { departments, otherCategories } from "./departments.js";
 import { items } from "./marketplace.js";
 import { orchestrations } from "./orchestration.js";
 import { prototypeRoutes } from "./reviewRoutes.js";
-import { teamAtWork } from "./solutions.js";
+import { pendingSolutions, teamAtWork } from "./solutions.js";
 
 const prefix = "/solutions/";
 export const solutionsHub = prototypeRoutes.find(({ hash }) => hash === "#solutions");
@@ -55,7 +55,9 @@ export function solutionInfo(entry) {
   };
 }
 
-const solutions = solutionEntries.map(solutionInfo);
+// Solutions with a page that are not listed anywhere else until the owner approves them (data/solutions.js)
+const pendingSlugs = new Set(pendingSolutions.map(({ slug }) => slug));
+const solutions = solutionEntries.map(solutionInfo).filter(({ slug }) => !pendingSlugs.has(slug));
 export const departmentSolutions = solutions.filter(({ group, isBundle }) => group && !isBundle);
 // The hub's grid: every solution except the bundle (prototype drawGrid).
 export const hubSolutions = solutions.filter(({ isBundle }) => !isBundle);

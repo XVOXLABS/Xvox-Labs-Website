@@ -12,6 +12,9 @@ import { priceLabel } from "@/lib/pricing";
 import styles from "./ItemCard.module.css";
 import { enquiry } from "@/data/enquiry";
 import { PURCHASE_ENABLED } from "@/lib/commerce";
+import Image from "next/image";
+import Button from "@/components/ui/Button/Button";
+import { itemImage } from "@/data/marketplaceImages";
 
 // Marketplace item card (prototype mCard). The title link is stretched over the card (decision D4);
 // the price link and the cart toggle are separate controls beside it, so nothing is nested.
@@ -25,6 +28,31 @@ export default function ItemCard({ item, compact = false, feature = false }) {
   const price = priceLabel(item);
 
   const toggle = () => (inCart ? removeFromCart(item.id, { toast: true }) : addToCart(item.id));
+
+  // Standard card while purchases are off (owner's reference, Dec 10, 2026): centred picture, type, name,
+  // a two-line description and one View button (Book a call removed by the owner the same day). The homepage rail (feature) and compact cards keep theirs.
+  if (!feature && !compact && !PURCHASE_ENABLED) {
+    const href = `/marketplace/${item.id}`;
+    const image = itemImage(item.id);
+    return (
+      <article className={styles.simple}>
+        <span className={styles.simpleArt} aria-hidden="true">
+          {image
+            ? <Image src={image} alt="" width={1024} height={1024} sizes="180px" className={styles.simpleImage} />
+            : <span className={styles.glyph}>{type.glyph}</span>}
+        </span>
+        <span className={styles.simpleType}>{type.name}</span>
+        <h3 className={styles.simpleName}>
+          <Link href={href} className={styles.simpleLink}>{item.name}</Link>
+        </h3>
+        <p className={styles.simpleDesc}>{item.description}</p>
+        <div className={styles.simpleActions}>
+          <Button href={href} variant="secondary" full>{enquiry.cardView}</Button>
+        </div>
+      </article>
+    );
+  }
+
   return (
     <article
       className={[styles.card, compact && styles.compact, feature && styles.feature].filter(Boolean).join(" ")}

@@ -66,6 +66,11 @@ export const comparisonIntros = {
     title: "From queued questions to answered clients.",
     lead: "Common questions are answered by chat or voice using your docs, tickets are sorted by urgency, and hard cases reach a person with the context they need.",
   },
+  // Virtual try-on (owner's brief, Dec 10, 2026): draft, awaiting approval
+  "virtual-try-on": {
+    draft: true,
+    title: "From guessing how it looks to seeing it first.",
+  },
   "manual-onboarding": {
     title: "From scattered steps to one onboarding flow.",
     lead: "Collect forms, contracts and setup details in one flow that sends welcome emails and sets up accounts, shows clients their progress and logs every step.",

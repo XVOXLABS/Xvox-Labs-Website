@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Arrow } from "@/components/ui/Arrow/Arrow";
 import { caseStudyText } from "@/data/caseStudies";
 import { projectsText as T } from "@/data/projects";
 import { ProjectVisual, projectHref } from "./ProjectPreviews";
@@ -18,7 +17,7 @@ export default function RelatedCaseStudies({ projects }) {
       className={`${styles.grid} ${styles[LAYOUTS[projects.length]] ?? ""}`.trim()}
       role="list"
       data-carousel={many ? "" : undefined}
-      data-carousel-label={many ? T.title : undefined}
+      data-carousel-label={many ? T.relatedTitle : undefined}
     >
       {projects.map((project) => (
         <li key={project.id} data-project={project.id}>
@@ -26,7 +25,7 @@ export default function RelatedCaseStudies({ projects }) {
             <div className={styles.body}>
               <h3 id={`study-${project.id}`}>{project.name}</h3>
               <p id={`study-${project.id}-text`}>{project.description}</p>
-              <span className={styles.more}>{caseStudyText.view} <Arrow /></span>
+              <span className={styles.more}>{caseStudyText.view}</span>
             </div>
             <ProjectVisual project={project} className={`${styles.visual} ${project.image ? styles.photo : styles.drawing}`} sizes={sizes} />
           </Link>

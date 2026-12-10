@@ -55,6 +55,22 @@ export const orchestrations = {
     "ask": "Approve this reply?",
     "out": "Answered, ticket logged"
   },
+  // Virtual try-on (owner's brief, Dec 10, 2026): draft, awaiting approval
+  "virtual-try-on": {
+    "draft": true,
+    "trig": "A shopper adds their photo to try a product on",
+    "ctx": ["Product catalogue", "Product photos"],
+    "plan": "Match the product, create the preview, answer the question",
+    "ag": [
+      { "id": "beacon", "t": "Finds the right product and size in your catalogue", "tools": ["Product catalogue", "Shopify"], "mem": "Matching product" },
+      { "id": "quill", "t": "Creates the try-on preview from the product photos", "tools": ["Product photos", "Try-on model"], "mem": "Try-on preview", "dep": 0 }
+    ],
+    "checks": ["Photo used only with the shopper’s consent", "Product shown matches the catalogue", "No changes to the shopper’s body or face", "Photo not kept after the session"],
+    "flag": [1, "The preview shows a colour that isn’t in the catalogue", "Re-creates it with the catalogue colour"],
+    "who": "Store team",
+    "ask": "Review the flagged preview?",
+    "out": "Preview shown, question answered"
+  },
   "proposals": {
     "trig": "Sales call with Acme Ltd ends",
     "ctx": ["Call transcript", "Price list"],

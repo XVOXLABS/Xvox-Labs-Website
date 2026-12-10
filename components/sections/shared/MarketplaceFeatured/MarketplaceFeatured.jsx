@@ -10,13 +10,14 @@ const byId = Object.fromEntries(items.map((i) => [i.id, i]));
 const PER_TAB = 8;
 
 // Marketplace tabs (prototype drawFeat + mtabs, shared Tabs with wrapping, decision D5):
-// "Featured" shows the given fixed list; each type tab shows the first 8 items of that type,
+// "Featured" shows the given fixed list; each type tab shows the first 8 items of that type (phones: 2 columns,
+// 8 cards, then "Load more" shows the rest; owner, Dec 10, 2026),
 // in data order. A type with no products has no tab. labels: [featured, ...one per type in itemTypes order];
 // label: tab list name.
 export default function MarketplaceFeatured({ featuredIds, labels, label }) {
   const tabs = [
     { id: "featured", label: labels[0], list: featuredIds.map((id) => byId[id]) },
-    ...Object.keys(itemTypes).map((type, i) => ({ id: type, label: labels[i + 1], list: items.filter((x) => x.type === type).slice(0, PER_TAB) })).filter(({ list }) => list.length),
+    ...Object.keys(itemTypes).map((type, i) => ({ id: type, label: labels[i + 1], list: items.filter((x) => x.type === type) })).filter(({ list }) => list.length),
   ];
 
   return (
@@ -28,7 +29,7 @@ export default function MarketplaceFeatured({ featuredIds, labels, label }) {
         id: t.id,
         label: t.label,
         content: (
-          <Rail>
+          <Rail limit={PER_TAB}>
             {t.list.map((item) => (
               <ItemCard key={item.id} item={item} feature />
             ))}

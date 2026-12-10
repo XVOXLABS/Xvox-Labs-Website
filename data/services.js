@@ -5,6 +5,8 @@
 // Approved change (owner, Nov 26, 2026; CLAUDE.md REF-9): unverified delivery durations, speed claims, result
 // figures and agent quotes are removed or reworded. Records that held only such text are empty strings.
 // SERVICES-1 (Dec 1, 2026): added section descriptions grounded in the existing summaries and deliverables.
+// SERVICE-PAGES-1 (Dec 10, 2026): every service has its own page and `help` rows, drafted from its own text;
+// draft: true marks rows awaiting the owner's approval. Service links go to /services/{area}/{id}.
 
 export const servicePillars = [
   {
@@ -71,7 +73,7 @@ export const servicePillars = [
 ];
 
 export function serviceHref({ pillar, id }) {
-  return `/services/${pillar}#${id}`;
+  return `/services/${pillar}/${id}`;
 }
 
 export const services = [
@@ -86,7 +88,14 @@ export const services = [
       "Interview and survey synthesis",
       "Personas and journey maps"
     ],
-    "solutions": []
+    "solutions": [],
+    // SERVICE-PAGES-1 (Dec 10, 2026): "How we help you" rows on the service's own page, drafted only from its
+    // description and deliverables; approved by the owner (Dec 10, 2026). Other services' rows await approval.
+    "help": [
+      { "title": "Know how people use your product", "text": "Interviews, surveys and analytics show how people use your product.", "draft": false },
+      { "title": "AI synthesis, checked by researchers", "text": "AI helps synthesise what you collect. Researchers check that synthesis.", "draft": false },
+      { "title": "Decisions grounded in personas and journeys", "text": "The checked synthesis then informs personas and journey maps.", "draft": false }
+    ]
   },
   {
     "id": "ux-audit",
@@ -98,6 +107,11 @@ export const services = [
       "Heuristic and accessibility review",
       "Speed and Core Web Vitals check",
       "Prioritised fix list"
+    ],
+    "help": [
+      { "title": "See where users get stuck", "text": "The audit looks at where usability, accessibility or site speed gets in the way of users.", "draft": true },
+      { "title": "Issues ranked by what blocks users", "text": "The audit ranks the issues, so you can see what blocks your users.", "draft": true },
+      { "title": "A fix for each issue", "text": "Each issue comes with a recommended fix.", "draft": true }
     ],
     "solutions": [
       "confusing-site"
@@ -114,6 +128,11 @@ export const services = [
       "Wireframes and prototypes",
       "Usability testing"
     ],
+    "help": [
+      { "title": "Flows built around people’s tasks", "text": "Product flows are designed around the tasks people come to do.", "draft": true },
+      { "title": "Worked through in prototypes", "text": "Wireframes and prototypes work through how those tasks should feel on screen.", "draft": true },
+      { "title": "Tested with people", "text": "Usability testing checks how those tasks feel on screen.", "draft": true }
+    ],
     "solutions": []
   },
   {
@@ -127,6 +146,11 @@ export const services = [
       "High-fidelity screens",
       "Component specs"
     ],
+    "help": [
+      { "title": "A clear visual direction", "text": "The visual direction for your interface is defined first.", "draft": true },
+      { "title": "Applied across detailed screens", "text": "High-fidelity screens apply that direction across the interface.", "draft": true },
+      { "title": "Specs your builders can follow", "text": "Component specs give the people building the interface a consistent design to work from.", "draft": true }
+    ],
     "solutions": []
   },
   {
@@ -139,6 +163,11 @@ export const services = [
       "Sitemap and content plan",
       "Design and build in Framer, Webflow or code",
       "SEO and AEO setup"
+    ],
+    "help": [
+      { "title": "Planned around your visitors", "text": "The sitemap and content plan start from what visitors need to find and do.", "draft": true },
+      { "title": "Designed and built in one place", "text": "We design and build the site in Framer, Webflow or code.", "draft": true },
+      { "title": "Ready for search and AI answers", "text": "The content structure supports search and AI answer engines.", "draft": true }
     ],
     "solutions": [
       "confusing-site"
@@ -154,6 +183,11 @@ export const services = [
       "Tokens and component library",
       "Documentation",
       "DesignOps workflow"
+    ],
+    "help": [
+      { "title": "Shared decisions, written down", "text": "Design decisions are documented as tokens and reusable components.", "draft": true },
+      { "title": "Documented for the team", "text": "Documentation records how the tokens and components are used.", "draft": true },
+      { "title": "A workflow that keeps it in use", "text": "A DesignOps workflow helps the team use and maintain the system day to day.", "draft": true }
     ],
     "solutions": [
       "inconsistent-brand",
@@ -171,6 +205,11 @@ export const services = [
       "A working tool",
       "Handover or hosting"
     ],
+    "help": [
+      { "title": "One clearly defined problem", "text": "Each tool starts with one clearly defined problem.", "draft": true },
+      { "title": "A small tool that works", "text": "We build a small, working tool around that problem.", "draft": true },
+      { "title": "Handed over or hosted", "text": "Depending on the project, we hand over the working tool or host it.", "draft": true }
+    ],
     "solutions": []
   },
   {
@@ -184,6 +223,11 @@ export const services = [
       "Your process and brand",
       "Flexible monthly capacity"
     ],
+    "help": [
+      { "title": "Capacity under your name", "text": "Design and AI capacity, delivered under your agency’s name.", "draft": true },
+      { "title": "Inside your process and brand", "text": "Dedicated designers work within your existing process and brand.", "draft": true },
+      { "title": "Flexible month to month", "text": "Capacity is flexible from one month to the next.", "draft": true }
+    ],
     "solutions": []
   },
   {
@@ -196,6 +240,11 @@ export const services = [
       "Process mapping",
       "Agent and workflow build",
       "Human checkpoints and Sage checks"
+    ],
+    "help": [
+      { "title": "Starts with your process", "text": "We map your process first.", "draft": true },
+      { "title": "Built around your tools", "text": "Agents and workflows are built around the tools your team uses.", "draft": true },
+      { "title": "Your approval rules", "text": "Human approval checkpoints and Sage checks follow the rules you set for the workflow.", "draft": true }
     ],
     "solutions": [
       "admin-overload"
@@ -212,6 +261,11 @@ export const services = [
       "Skills and custom instructions",
       "Connectors to your tools"
     ],
+    "help": [
+      { "title": "Set up the way your team works", "text": "Your AI workspace is configured around how people work and the access they need.", "draft": true },
+      { "title": "Projects, skills and instructions", "text": "Projects, skills and custom instructions are set up for your team.", "draft": true },
+      { "title": "Connected to your tools", "text": "Connectors link the workspace to the tools your team uses.", "draft": true }
+    ],
     "solutions": []
   },
   {
@@ -224,6 +278,11 @@ export const services = [
       "Tool audit",
       "Orchestration design",
       "Build, test and hand over"
+    ],
+    "help": [
+      { "title": "Start from the tools you have", "text": "A tool audit reviews how your existing AI tools fit into a single workflow.", "draft": true },
+      { "title": "Handoffs designed and tested", "text": "We design and test the handoffs between tools.", "draft": true },
+      { "title": "Handed over to your team", "text": "The workflow is then handed over to your team.", "draft": true }
     ],
     "solutions": [
       "tools-dont-talk"
@@ -240,6 +299,11 @@ export const services = [
       "Prompt and skill libraries",
       "Usage policy walkthrough"
     ],
+    "help": [
+      { "title": "Practice for each role", "text": "Workshops give people hands-on practice with AI for the work they do in their role.", "draft": true },
+      { "title": "Prompts and skills to reuse", "text": "Prompt and skill libraries keep what the team learns in one place.", "draft": true },
+      { "title": "Clear on your usage policy", "text": "Sessions cover when to apply your team’s usage policy.", "draft": true }
+    ],
     "solutions": []
   },
   {
@@ -252,6 +316,11 @@ export const services = [
       "Technical SEO audit and fixes",
       "Answer-ready pages and structured data",
       "Monthly search and AI citation tracking"
+    ],
+    "help": [
+      { "title": "A technical base for search", "text": "We review the technical setup of your site for search and fix what the audit finds.", "draft": true },
+      { "title": "Pages that answer questions", "text": "Pages are structured around the questions people ask, with structured data.", "draft": true },
+      { "title": "Tracked every month", "text": "Monthly tracking shows search visibility and citations in AI answers.", "draft": true }
     ],
     "solutions": [
       "found-online"
@@ -268,6 +337,11 @@ export const services = [
       "Identity system",
       "Brand guidelines"
     ],
+    "help": [
+      { "title": "Positioning first", "text": "We define how your brand is positioned.", "draft": true },
+      { "title": "One identity system", "text": "That direction becomes a logo, colour and typography system.", "draft": true },
+      { "title": "Guidelines for future work", "text": "Brand guidelines capture those decisions for future design work.", "draft": true }
+    ],
     "solutions": [
       "inconsistent-brand"
     ]
@@ -282,6 +356,11 @@ export const services = [
       "Template library",
       "Voice and tone guide",
       "Organised asset library"
+    ],
+    "help": [
+      { "title": "One shared set", "text": "Teammates and agents work from a shared set of templates and assets.", "draft": true },
+      { "title": "One voice to write in", "text": "A voice and tone guide gives everyone the same writing guidance.", "draft": true },
+      { "title": "Easy to find and apply", "text": "An organised asset library makes the rules easier to apply across materials.", "draft": true }
     ],
     "solutions": [
       "inconsistent-brand"
@@ -298,6 +377,11 @@ export const services = [
       "Landing page assets",
       "Email and ad creatives"
     ],
+    "help": [
+      { "title": "Designed as one set", "text": "Your product launch gets a coordinated set of visuals.", "draft": true },
+      { "title": "For your landing page", "text": "Landing page assets follow the same design direction.", "draft": true },
+      { "title": "For emails and ads", "text": "Email and ad creatives follow that direction too.", "draft": true }
+    ],
     "solutions": [
       "asset-variants"
     ]
@@ -313,6 +397,11 @@ export const services = [
       "Templates for your team",
       "Approval workflow"
     ],
+    "help": [
+      { "title": "A steady monthly set", "text": "Each month brings a set of on-brand posts and carousels.", "draft": true },
+      { "title": "Templates your team can reuse", "text": "Your team gets reusable templates in the same style.", "draft": true },
+      { "title": "You review new creative", "text": "An approval workflow lets you review new creative.", "draft": true }
+    ],
     "solutions": [
       "consistent-posting"
     ]
@@ -327,6 +416,11 @@ export const services = [
       "Content strategy",
       "Calendar and workflow",
       "Agent setup"
+    ],
+    "help": [
+      { "title": "A strategy your team runs", "text": "We set up a content strategy your team can run.", "draft": true },
+      { "title": "A calendar and workflow", "text": "A content calendar and workflow organise the work.", "draft": true },
+      { "title": "Scout and Quill do the heavy lifting", "text": "Scout handles research and Quill handles content tasks within that workflow.", "draft": true }
     ],
     "solutions": [
       "consistent-posting",
@@ -344,6 +438,11 @@ export const services = [
       "Scores across five areas",
       "Ranked findings and a fix plan"
     ],
+    "help": [
+      { "title": "A clear verdict", "text": "You get a verdict on whether your AI is ready to ship: ship, fix or don’t ship.", "draft": true },
+      { "title": "Checked across five areas", "text": "We check your AI agent or app across five areas and score each one.", "draft": true },
+      { "title": "Ranked findings and a fix plan", "text": "The report ranks the findings and sets out a plan for fixes.", "draft": true }
+    ],
     "solutions": [
       "is-it-safe",
       "review-my-agent"
@@ -360,6 +459,11 @@ export const services = [
       "Staff one-pager",
       "Guardrail settings"
     ],
+    "help": [
+      { "title": "Clear rules for people and agents", "text": "We set clear rules for how staff and agents use AI in your organisation.", "draft": true },
+      { "title": "A policy and a short guide", "text": "The rules are captured in a policy document and a staff one-pager.", "draft": true },
+      { "title": "Guardrails in your tools", "text": "Guardrail settings apply the rules in the tools in scope.", "draft": true }
+    ],
     "solutions": [
       "is-it-safe"
     ]
@@ -374,6 +478,11 @@ export const services = [
       "A review per release",
       "Regression checks",
       "Trend report"
+    ],
+    "help": [
+      { "title": "Before each major release", "text": "Your AI is reviewed before each major release.", "draft": true },
+      { "title": "Checked for regressions", "text": "Each review checks for regressions since the last release.", "draft": true },
+      { "title": "Trends across releases", "text": "A trend report tracks how findings change from one release to the next.", "draft": true }
     ],
     "solutions": [
       "review-my-agent"

@@ -2,5 +2,7 @@
 export const enquiry = {
   "label": "Contact Our Team",
   "href": "/book",
-  "hiddenPrice": "[price hidden]"
+  "hiddenPrice": "[price hidden]",
+  // Marketplace cards (owner, Dec 10, 2026): one button that opens the product.
+  "cardView": "View"
 };

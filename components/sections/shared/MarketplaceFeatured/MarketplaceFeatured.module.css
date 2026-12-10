@@ -70,3 +70,39 @@
     scroll-behavior: auto;
   }
 }
+
+/* Cards after the tab's limit never show on wider screens (the row keeps its first eight). */
+.extra,
+.more {
+  display: none;
+}
+
+/* Phones (owner, Dec 10, 2026): no sideways row. Two columns of smaller cards, the first eight (four rows),
+   then "Load more" shows the rest of the tab. */
+@media (max-width: 809px) {
+  .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .cell {
+    min-width: 0;
+  }
+
+  .rail[data-open] .extra {
+    display: block;
+  }
+
+  .controls {
+    display: none;
+  }
+
+  .more {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+  }
+}

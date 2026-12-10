@@ -6,19 +6,15 @@ import Button from "@/components/ui/Button/Button";
 import Card from "@/components/ui/Card/Card";
 import Category from "@/components/ui/Category/Category";
 import Frame from "@/components/ui/Frame/Frame";
-import Price from "@/components/ui/Price/Price";
 import Section from "@/components/ui/Section/Section";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
-import { pricingDisplay } from "@/data/pricing";
-import { areasInOrder, safeReview as safe, servicesForArea, servicesText as T } from "@/data/servicesPages";
+import { areasInOrder, hasServicePage, safeReview as safe, serviceDetailHref, serviceDetailText, servicesForArea, servicesText as T } from "@/data/servicesPages";
 import { VOX_HREF, externalProps } from "@/lib/actions";
 import { block, blocksByTag, fill } from "@/lib/content";
 import ServiceFragments from "./ServiceFragments";
 import ServiceBooking from "./ServiceBooking";
-import ServiceArt from "./ServiceArt";
 import ServiceHero from "./heroes/ServiceHero";
 import styles from "./services.module.css";
-import { PURCHASE_ENABLED } from "@/lib/commerce";
 import ArrowLabel, { Arrow } from "@/components/ui/Arrow/Arrow";
 
 function section(entry, index) {
@@ -132,7 +128,7 @@ export function Area({ entry }) {
       <Section className={styles.areaServices} containerClassName={styles.areaServiceContainer}>
         {isAI ? null : <SectionHead eyebrow={categoryLabel.text} title={T.indexTitle} />}
         <div className={styles.serviceList}>
-          <div className={styles.capabilityRows}>
+          <div className={styles.cardGrid}>
             {services.map((service) => <ServiceSection key={service.record.id} entry={service} category={area.name} level={isAI ? 2 : 3} />)}
           </div>
           {isAI ? (
@@ -209,61 +205,36 @@ function CategoryBanner({ id, label, title, summary, children }) {
   );
 }
 
-function DraftPrice({ note }) {
-  if (!PURCHASE_ENABLED) return null;
-  return (
-    <p className={styles.note}>
-      <span title={T.draftPriceTitle}>{pricingDisplay.prototypePriceToSetLabel}</span>{note ? ` ${note}` : null}
-    </p>
-  );
-}
-
 // `level` keeps the heading outline: 3 under the "Services" introduction, 2 where the page has none.
+// Compact card (owner's reference, Dec 10, 2026): category, title, the short line and the deliverables as tags,
+// then a divider with "View service" and the booking button. No illustration or icon; the longer description
+// stays on the service's own page.
 function ServiceSection({ entry, category, level }) {
   const Title = `h${level}`;
-  const Label = `h${level + 1}`;
   const service = entry.record;
   const hero = section(entry, 0);
   const book = block(hero, "a.btn");
-  const [, , price] = entry.computedText;
   const isReview = service.id === "safe-review";
   const headingId = `${service.id}-heading`;
+  const page = hasServicePage(service.id) ? serviceDetailHref(service) : null;
   return (
-    <section id={service.id} aria-labelledby={headingId} tabIndex={-1} data-service-section="" className={styles.service}>
-      <div className={styles.serviceBody}>
-        <div className={styles.serviceCopy}>
-          <p className={styles.serviceCategory}>{category}</p>
-          <Title id={headingId} className={styles.serviceTitle}>{service.title}</Title>
-          <p className={styles.serviceSummary}>{service.summary}</p>
-          <p className={styles.muted}>{service.description}</p>
-          <div className={styles.deliverables}>
-            <Label className={styles.panelLabel}>{T.deliverables}</Label>
-            <ul className={styles.activities} role="list">
-              {service.deliverables.map((text) => <li key={text}>{text}</li>)}
-            </ul>
-          </div>
-          <div className={`${styles.actions} ${styles.serviceActions}`}>
-            {isReview ? (
-              <>
-                <Button href={safe.selfCheckHref}>{entry.computedText[2]}</Button>
-                <ServiceBooking href={book.href} about={service.title} path={safe.initialPath} variant="secondary">{entry.computedText[3]}</ServiceBooking>
-              </>
-            ) : (
-              <>
-                <ServiceBooking href={book.href} about={service.title} path={T.bookPath}>{book.text}</ServiceBooking>
-                <Button href={VOX_HREF} variant="secondary">{block(hero, "button.btn").text}</Button>
-              </>
-            )}
-          </div>
-        </div>
-        <ServiceArt serviceId={service.id} className={styles.serviceArt} />
+    <section id={service.id} aria-labelledby={headingId} tabIndex={-1} data-service-section="" className={styles.serviceCard}>
+      <p className={styles.cardMeta}>{category}</p>
+      <Title id={headingId} className={styles.cardTitle}>
+        {page ? <Link href={page} className={styles.serviceTitleLink}>{service.title}</Link> : service.title}
+      </Title>
+      <p className={styles.cardSummary}>{service.summary}</p>
+      <ul className={styles.cardTags} role="list" aria-label={T.deliverables}>
+        {service.deliverables.map((text) => <li key={text}>{text}</li>)}
+      </ul>
+      <div className={styles.cardFoot}>
+        {page ? <Link href={page} className={styles.cardLink}><ArrowLabel direction="right">{serviceDetailText.viewService}</ArrowLabel></Link> : <span />}
+        {isReview ? (
+          <ServiceBooking href={book.href} about={service.title} path={safe.initialPath} className={styles.cardButton}>{entry.computedText[3]}</ServiceBooking>
+        ) : (
+          <ServiceBooking href={book.href} about={service.title} path={T.bookPath} className={styles.cardButton}>{book.text}</ServiceBooking>
+        )}
       </div>
-      {!isReview && PURCHASE_ENABLED ? (
-        <div className={styles.note}>
-          <h4>{price}</h4><Price showCta={false} status="to-set" />
-          <DraftPrice note={T.priceNote} />
-        </div>
-      ) : null}
     </section>
   );
 }

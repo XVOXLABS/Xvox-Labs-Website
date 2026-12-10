@@ -106,3 +106,8 @@
   0%, 100% { transform: translateY(0); }
   45% { transform: translateY(-4px); }
 }
+
+/* Service pages: parts of the drawing outside the chosen detail (SERVICE-PAGES-1) */
+.canvas [data-dim] {
+  opacity: 0.2;
+}

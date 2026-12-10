@@ -2,14 +2,18 @@
 
 import { Children, useCallback, useEffect, useRef, useState } from "react";
 import { Arrow } from "@/components/ui/Arrow/Arrow";
+import Button from "@/components/ui/Button/Button";
 import { railControls } from "@/data/site";
 import styles from "./MarketplaceFeatured.module.css";
 
 // One swipeable row of cards with previous and next buttons under it. No autoplay and no looping; the
-// buttons are hidden when every card already fits.
-export default function Rail({ children }) {
+// buttons are hidden when every card already fits. Cards after `limit` never show on wider screens; on phones the
+// row is a two-column grid of the first `limit` cards and "Load more" shows the rest (owner, Dec 10, 2026).
+export default function Rail({ children, limit = Infinity }) {
   const ref = useRef(null);
   const [edges, setEdges] = useState({ start: true, end: true });
+  const [open, setOpen] = useState(false);
+  const count = Children.count(children);
 
   const measure = useCallback(() => {
     const row = ref.current;
@@ -30,10 +34,10 @@ export default function Rail({ children }) {
   };
 
   return (
-    <div className={styles.rail}>
+    <div className={styles.rail} data-open={open ? "true" : undefined}>
       <ul ref={ref} role="list" className={styles.row} onScroll={measure}>
-        {Children.map(children, (child) => (
-          <li key={child.key} className={styles.cell}>{child}</li>
+        {Children.map(children, (child, i) => (
+          <li key={child.key} className={i < limit ? styles.cell : `${styles.cell} ${styles.extra}`}>{child}</li>
         ))}
       </ul>
       {edges.start && edges.end ? null : (
@@ -46,6 +50,11 @@ export default function Rail({ children }) {
           </button>
         </div>
       )}
+      {count > limit && !open ? (
+        <div className={styles.more}>
+          <Button variant="secondary" onClick={() => setOpen(true)}>{railControls.loadMore}</Button>
+        </div>
+      ) : null}
     </div>
   );
 }

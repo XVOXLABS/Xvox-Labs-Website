@@ -23,7 +23,7 @@ export const departments = [
     "color": "#3DDBA4",
     "tint": "p3",
     "pain": "Answer clients and keep them informed.",
-    "line": "Customer support, onboarding and progress updates.",
+    "line": "Customer support, onboarding, progress updates and virtual try-on.",
     "image": "/images/x-7.webp",
     "homeImage": "/images/home-solutions/cx.webp"
   },

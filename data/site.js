@@ -155,4 +155,4 @@ export const cartToggle = {
 export const xvoxStudio = { name: "Xvox Studio", href: "https://xvoxstudio.com/" };
 
 // Button names for the homepage marketplace carousel (read by screen readers).
-export const railControls = { previous: "Previous items", next: "Next items" };
+export const railControls = { previous: "Previous items", next: "Next items", loadMore: "Load more" };

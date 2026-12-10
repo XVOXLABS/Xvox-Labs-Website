@@ -28,7 +28,8 @@ import DepartmentReference, { DepartmentChips, DepartmentClosing, DepartmentHead
 import { BlueprintButton, DepartmentFilter, DepartmentWork, SolutionsBooking } from "./SolutionsInteractions";
 import DetailHero from "./heroes/DetailHero";
 import MainHero from "./heroes/MainHero";
-import PictureCard, { solutionImage } from "./PictureCard";
+import PictureCard from "./PictureCard";
+import { solutionPicture } from "./solutionPictures";
 import cards from "./pictureCard.module.css";
 import RelatedCaseStudies from "./RelatedCaseStudies";
 import SelectedWork from "./SelectedWork";
@@ -72,7 +73,7 @@ function Closing({ blocks }) {
 }
 
 function SolutionCard({ solution }) {
-  return <PictureCard href={solution.href} image={solutionImage(solution.slug)} title={solution.title} text={solution.description} />;
+  return <PictureCard href={solution.href} image={solutionPicture(solution.slug)} title={solution.title} text={solution.description} />;
 }
 
 function SolutionGrid({ solutions }) {
@@ -89,7 +90,7 @@ export function HubSections({ entry }) {
   const filter = section(entry, 2);
   const custom = section(entry, 3);
   const options = blocksByTag(filter, "button").map(({ text }, i) => ({ id: departments[i - 1]?.id ?? "all", label: text }));
-  const solutionCards = hubSolutions.map((solution) => ({
+  const solutionCards = hubSolutions.filter(({ slug }) => solutionPicture(slug)).map((solution) => ({
     department: solution.group?.id,
     content: <SolutionCard key={solution.slug} solution={solution} />,
   }));
@@ -212,7 +213,7 @@ function CaseStudies({ slug }) {
   if (!projects.length) return null;
   return (
     <Section className={styles.following}>
-      <SectionHead title={projectsText.title} />
+      <SectionHead title={projectsText.relatedTitle} />
       <RelatedCaseStudies projects={projects} />
     </Section>
   );

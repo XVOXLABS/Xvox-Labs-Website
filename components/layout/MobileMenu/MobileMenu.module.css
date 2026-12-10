@@ -1,21 +1,20 @@
-/* Values from the Artifacts prototype (.menu). Rows keep the approved 44px touch height. */
+/* Menu at 1120px and below (owner's reference, Dec 10, 2026, in the site's light style): a white sheet under the
+   header that reaches the bottom of the screen. Rows keep the approved 44px touch height or more. */
 .panel {
   display: none;
 }
 
 @media (max-width: 1120px) {
   .panel:not([hidden]) {
-    display: block;
+    display: flex;
+    flex-direction: column;
     position: absolute;
     top: 100%;
     left: 50%;
     width: min(760px, calc(100vw - 32px));
-    max-height: calc(100vh - var(--header-height) - var(--header-offset) - 16px);
+    height: calc(100vh - var(--header-height) - var(--header-offset) - 16px);
     /* dvh follows the visible height when a phone's browser toolbars show or hide */
-    max-height: calc(100dvh - var(--header-height) - var(--header-offset) - 16px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 22px;
+    height: calc(100dvh - var(--header-height) - var(--header-offset) - 16px);
     border-radius: var(--radius-card);
     background: var(--color-surface);
     box-shadow:
@@ -35,50 +34,104 @@
   }
 }
 
-.inner {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: start;
-  gap: 20px;
-}
-
-.group {
-  min-width: 0;
-}
-
-.groupLabel {
-  margin-bottom: 10px;
-  font-size: var(--fs-label);
-  line-height: var(--lh-body);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 24px;
 }
 
 .row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   width: 100%;
-  min-height: 44px;
-  padding: 3px 0;
+  min-height: 56px;
+  padding: 8px 0;
   border: 0;
   background: none;
   color: var(--color-ink);
-  font-size: var(--fs-h5);
+  font-size: var(--fs-h4);
   line-height: var(--lh-title);
+  font-weight: var(--fw-medium);
   letter-spacing: var(--ls-title);
+  text-align: left;
+  cursor: pointer;
+}
+
+.chevron {
+  flex: none;
+  color: var(--color-ink-muted);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.row[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+/* The links of an open group: smaller rows with thin dividers, like the reference */
+.sub {
+  margin: 0 0 12px;
+  padding: 0 0 0 4px;
+}
+
+.subRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: none;
+  color: var(--color-ink);
+  font-size: var(--fs-body);
+  line-height: var(--lh-ui);
   text-align: left;
 }
 
+.subRow svg {
+  flex: none;
+  color: var(--color-ink-muted);
+}
+
 @media (hover: hover) {
-  .row:hover {
-    color: var(--color-ink-muted);
+  .row:hover,
+  .subRow:hover {
+    color: var(--color-accent);
   }
 }
 
-@media (max-width: 700px) {
-  .inner {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Foot: the two actions, then the social links */
+.foot {
+  display: grid;
+  gap: 16px;
+  padding: 16px 24px 20px;
+  border-top: 1px solid var(--color-line);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.foot > ul {
+  justify-content: center;
+}
+
+@media (max-width: 360px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
   }
 }

@@ -1,0 +1,74 @@
+/* Adjustments to the shared solution detail frame (app/solutions/heroes/detailHero.module.css) */
+.screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 20px 40px;
+  background-color: var(--color-control);
+  background-image: radial-gradient(var(--color-ink-faint) 0.6px, transparent 0.8px);
+  background-size: 10px 10px;
+}
+
+.art.art {
+  height: 100%;
+  max-width: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.art svg {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.phone p {
+  color: var(--color-ink-muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+.phone ul {
+  width: 100%;
+}
+
+.phone li {
+  color: var(--color-ink);
+  font-size: var(--fs-small);
+}
+
+/* Phones: window first, then the phone as a card listing the deliverables */
+@media (max-width: 599px) {
+  .stage {
+    display: grid;
+    height: auto;
+    overflow: visible;
+  }
+
+  .stage > :global(*) {
+    grid-area: 1 / 1;
+  }
+
+  .stage > [aria-hidden="true"]:not(:first-child) {
+    position: relative;
+    inset: auto;
+    height: 260px;
+    mask-image: none;
+  }
+
+  .phone.phone {
+    position: relative;
+    inset: auto;
+    grid-area: 2 / 1;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: -48px 14px 0;
+  }
+
+  .phone ul {
+    display: grid;
+  }
+}

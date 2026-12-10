@@ -2,7 +2,7 @@ import { agents } from "./agents.js";
 import { departments } from "./departments.js";
 import { items } from "./marketplace.js";
 import { serviceHref, servicePillars, services as serviceRecords } from "./services.js";
-import { bundles, solutions as solutionRecords } from "./solutions.js";
+import { bundles, pendingSolutions, solutions as solutionRecords } from "./solutions.js";
 import { page as home } from "./pages/home.js";
 import { page as howItWorks } from "./pages/how-it-works.js";
 import { page as build } from "./pages/build.js";
@@ -74,7 +74,7 @@ export const reviewGroups = [
         `#dept-${record.id}`, departmentHrefs.get(record.id), record.name, "/solutions",
         "department", departmentTemplate, departmentText, record,
       )),
-      ...[...solutionRecords, ...bundles].map((record) => detail(
+      ...[...solutionRecords, ...pendingSolutions, ...bundles].map((record) => detail(
         `#solution-${record.slug}`, `/solutions/${record.slug}`, record.title,
         departmentHrefs.get(record.category) ?? solutionParents.get(record.category) ?? "/solutions",
         "solution", solutionTemplate, solutionText, record,

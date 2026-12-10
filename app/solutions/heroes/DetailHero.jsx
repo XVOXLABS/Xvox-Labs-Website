@@ -14,7 +14,7 @@ function fromSolution(solution) {
     pain: solution.pain,
     // Solutions without their own workflow share a generic trigger; the page's problem line says more
     trig: solution.workflow.trigger === "The problem shows up" ? solution.pain : flow.trig,
-    steps: flow.ag.map(({ id, t, tools }) => ({ agent: id, text: t, tools: tools ?? [] })),
+    steps: flow.ag.map(({ id, t, tools, mem }) => ({ agent: id, text: t, tools: tools ?? [], mem })),
     points: solution.with,
     checks: flow.checks,
     out: flow.out,

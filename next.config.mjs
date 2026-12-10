@@ -1,4 +1,7 @@
-// Only services that had a standalone page need a legacy redirect.
+import { serviceDetailIds } from "./data/serviceDetailIds.js";
+
+// Only services that had a standalone page need a legacy redirect. Services with their own page again
+// (SERVICE-PAGES-1) are served there instead.
 const legacyServices = {
   design: ["ux-research", "ux-audit", "product-design", "ui-design", "web", "design-system", "nano-tools", "white-label"],
   ai: ["custom-agents", "ai-setup", "orchestration", "training"],
@@ -13,7 +16,7 @@ const nextConfig = {
   devIndicators: false,
   async redirects() {
     return Object.entries(legacyServices).flatMap(([area, ids]) =>
-      ids.map((id) => ({
+      ids.filter((id) => !serviceDetailIds.includes(id)).map((id) => ({
         source: `/services/${area}/${id}`,
         destination: `/services/${area}#${id}`,
         permanent: true,

@@ -231,3 +231,10 @@
     padding: 0 9px;
   }
 }
+
+/* Phones (owner, Dec 10, 2026): "Book a call" moves from the bar into the menu foot. */
+@media (max-width: 809px) {
+  .actions .book {
+    display: none;
+  }
+}

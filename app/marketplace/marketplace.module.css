@@ -118,13 +118,20 @@
 
 @media (hover: hover) {
   .options button:hover {
-    background: var(--color-frame);
+    background: var(--color-control);
+  }
+
+  .options button[aria-pressed="true"]:hover {
+    background: var(--color-surface);
   }
 }
 
+/* Selected filter (owner, Dec 10, 2026): a white chip like the cards and search box instead of black, so the
+   column stays quiet. */
 .options button[aria-pressed="true"] {
-  background: var(--color-control-active);
-  color: var(--color-on-dark);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: var(--fw-semibold);
 }
 
 .optionCount {
@@ -134,8 +141,7 @@
 }
 
 .options button[aria-pressed="true"] .optionCount {
-  color: var(--color-on-dark);
-  opacity: 0.8;
+  color: var(--color-ink);
 }
 
 @media (max-width: 809px) {

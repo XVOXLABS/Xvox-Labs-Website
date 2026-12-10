@@ -1,6 +1,8 @@
+import { agents } from "./agents.js";
 import { items } from "./marketplace.js";
 import { prototypeRoutes } from "./reviewRoutes.js";
 import { servicePillars } from "./services.js";
+import { serviceDetailIds } from "./serviceDetailIds.js";
 import { solutionInfo, solutionsBySlug } from "./solutionsPages.js";
 
 export const servicesHub = prototypeRoutes.find(({ hash }) => hash === "#services");
@@ -94,3 +96,47 @@ export const safeReview = {
 };
 
 export const areasInOrder = servicePillars.map(({ id }) => serviceAreaById.get(id));
+
+// SERVICE-PAGES-1 (Dec 10, 2026): one page per service at /services/{area}/{id}. Built one at a time with the
+// owner's approval; the list is in serviceDetailIds.js.
+export const hasServicePage = (id) => serviceDetailIds.includes(id);
+export const serviceDetailHref = ({ pillar, id }) => `/services/${pillar}/${id}`;
+
+export function serviceDetail(area, id) {
+  if (!hasServicePage(id) || !serviceAreaById.has(area)) return null;
+  const entry = sectionsById.get(id);
+  return entry && entry.record.pillar === area ? entry : null;
+}
+
+// Related links on a service page, only where the service's own text names them (owner's brief, Dec 10, 2026):
+// the agents it names, the marketplace ("Some are already in the marketplace") and the free self-check.
+const agentLink = (id) => {
+  const agent = agents.find((entry) => entry.id === id);
+  return { href: `/how-it-works/agents/${id}`, title: agent.name, text: agent.role, agent };
+};
+const relatedLinks = {
+  "custom-agents": () => [agentLink("sage")],
+  "content-systems": () => [agentLink("scout"), agentLink("quill")],
+  "nano-tools": () => [{ href: "/marketplace", title: "Marketplace" }],
+  "safe-review": () => [{ href: safeReview.selfCheckHref, title: safeReview.packages[0].name, text: safeReview.packages[0].text }],
+};
+export const serviceLinks = (id) => relatedLinks[id]?.() ?? [];
+
+// Labels of the service page (owner's brief, Dec 10, 2026).
+export const serviceDetailText = {
+  sections: [
+    { id: "what-we-do", label: "What we do" },
+    { id: "how-we-do-it", label: "How we do it" },
+    { id: "how-we-help-you", label: "How we help you" },
+  ],
+  sectionsLabel: "On this page",
+  partOf: "Part of {name}",
+  moreIn: "More in {name}",
+  seeAll: "See all",
+  viewService: "View service",
+  // Agent cards (owner, Dec 10, 2026): second button to the agent profile.
+  viewProfile: "View profile",
+  related: "Related",
+  // The four steps come from a category that shows them; AI Automation shows none (SERVICES-10).
+  processFallback: "design",
+};

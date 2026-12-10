@@ -339,7 +339,7 @@ export const computedText = {
     "Design Operations →"
   ],
   "dept-cx": [
-    "Customer support, onboarding and progress updates. Pick a solution to see how it works and how to buy it.",
+    "Customer support, onboarding, progress updates and virtual try-on. Pick a solution to see how it works and how to buy it.",
     "Customer Experience AI chat and voice support Answer common questions. A person handles the rest. →",
     "Customer Experience Client onboarding Collect forms, contracts and setup details automatically. →",
     "Customer Experience Client progress updates Send clients a clear weekly update without writing it yourself. →",

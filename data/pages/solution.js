@@ -684,6 +684,33 @@ export const computedText = {
     "Customer Experience Client onboarding Collect forms, contracts and setup details automatically. →",
     "Customer Experience Client progress updates Send clients a clear weekly update without writing it yourself. →"
   ],
+  // Virtual try-on (owner's brief, Dec 10, 2026): draft text, awaiting approval
+  "solution-virtual-try-on": [
+    "Solutions",
+    "Let shoppers see a product on themselves before they buy.",
+    "A shopper adds their photo to try a product on",
+    "Product catalogue",
+    "Product photos",
+    "Match the product, create the preview, answer the question",
+    "Finds the right product and size in your catalogue",
+    "Creates the try-on preview from the product photos",
+    "Shopify",
+    "Try-on model",
+    "Photo used only with the shopper’s consent",
+    "Product shown matches the catalogue",
+    "No changes to the shopper’s body or face",
+    "Photo not kept after the session",
+    "Human in the loop · Store team",
+    "Review the flagged preview?",
+    "Preview shown, question answered",
+    "Every agent reads and writes here: Matching product · Try-on preview",
+    "",
+    "Related",
+    "More in Customer Experience.",
+    "Customer Experience AI chat and voice support Answer common questions. A person handles the rest. →",
+    "Customer Experience Client onboarding Collect forms, contracts and setup details automatically. →",
+    "Customer Experience Client progress updates Send clients a clear weekly update without writing it yourself. →"
+  ],
   "solution-manual-onboarding": [
     "Solutions",
     "Collect forms, contracts and setup details automatically.",

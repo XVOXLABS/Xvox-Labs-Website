@@ -57,7 +57,7 @@ export const page = {
         },
         {
           "tag": "a.icard",
-          "text": "↗ 02 / Customer Experience Answer clients and keep them informed. Customer support, onboarding and progress updates.",
+          "text": "↗ 02 / Customer Experience Answer clients and keep them informed. Customer support, onboarding, progress updates and virtual try-on.",
           "href": "/solutions/cx",
           "prototypeHref": "#dept-cx"
         },
@@ -68,7 +68,7 @@ export const page = {
         },
         {
           "tag": "p.muted",
-          "text": "Customer support, onboarding and progress updates.",
+          "text": "Customer support, onboarding, progress updates and virtual try-on.",
           "fromData": true
         },
         {

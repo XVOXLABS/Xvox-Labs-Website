@@ -1017,3 +1017,38 @@
     height: 44px;
   }
 }
+
+/* Virtual try-on preview (owner's brief, Dec 10, 2026): line art in the site's illustration style */
+.tryOnStage {
+  align-items: center;
+  padding-block-end: 0;
+  overflow: hidden;
+  background-color: var(--color-control);
+  background-image: radial-gradient(var(--color-ink-faint) 0.6px, transparent 0.8px);
+  background-size: 10px 10px;
+}
+
+.tryOnFigure {
+  width: min(100%, 150px);
+  height: auto;
+}
+
+.tryOnLine {
+  stroke: var(--color-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  fill: var(--color-surface);
+}
+
+.tryOnAccent {
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.tryOnProduct {
+  flex: none;
+  width: 40px;
+  height: 24px;
+}

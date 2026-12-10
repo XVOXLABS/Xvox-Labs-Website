@@ -436,3 +436,243 @@
     font-size: var(--fs-label);
   }
 }
+
+/* ===== Homepage animation layer (owner's brief, Dec 10, 2026; `cinematic` only). Same look, site tokens. ===== */
+
+/* Lines: idle dashed grey that drifts; a handoff draws solid orange over it; a finished handoff rests grey. */
+.edBase {
+  fill: none;
+  stroke: #d6d2ca;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+  animation: dash 2.4s linear infinite;
+}
+
+.edSide {
+  opacity: 0;
+}
+
+.edDraw {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  animation: drawLine 0.45s var(--ease-out) both;
+  transition:
+    stroke 0.5s,
+    opacity 0.5s;
+}
+
+.edDone {
+  stroke: #b9b3aa;
+  opacity: 0.6;
+}
+
+.draw_flag {
+  stroke: #b42318;
+  stroke-dasharray: 0.02 0.015;
+  animation: fadeLine 0.3s both;
+}
+
+.draw_loop {
+  stroke: #8a8693;
+  stroke-dasharray: 0.02 0.015;
+  animation: fadeLine 0.3s both;
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes fadeLine {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Idle hub: the flow waits underneath it */
+.hubOn .col,
+.hubOn .mem {
+  opacity: 0;
+}
+
+/* During a run, nodes that have not started yet wait at 45% */
+.running .node {
+  transition:
+    opacity 0.3s var(--ease-out),
+    box-shadow 0.3s,
+    transform 0.3s,
+    background 0.3s;
+}
+
+.running .node:not(.act):not(.done):not(.wait) {
+  opacity: 0.45;
+}
+
+/* Active nodes breathe a soft orange glow */
+.cine .node {
+  position: relative;
+}
+
+.cine .act::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 6px rgba(255, 96, 56, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  animation: breathe 1.6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Status pill: the new text slides up into place */
+.statusSwap {
+  animation: swap 0.35s var(--ease-out) both;
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Sage's checks: empty circle, then a spinner, then an orange tick that pops */
+.cine .chk i {
+  position: relative;
+}
+
+.cine .chk li.spin i {
+  box-shadow: inset 0 0 0 1.5px #ece7e1;
+  border: 1.5px solid transparent;
+  border-top-color: var(--color-accent);
+  animation: spin 0.6s linear infinite;
+}
+
+.cine .chk li.ok i {
+  background: var(--color-accent);
+  animation: tick 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.cine .chk li.ok i::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 3px;
+  width: 4px;
+  height: 7px;
+  border: solid var(--color-surface);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tick {
+  from {
+    transform: scale(0.4);
+  }
+}
+
+/* The flag, as a banner under Sage's checks */
+.banner {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: var(--radius-tag);
+  background: #fdecea;
+  color: #b42318;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-ui);
+  animation: swap 0.35s var(--ease-out) both;
+}
+
+/* Approve invites a click with a gentle pulse */
+.hbtns .invite {
+  animation: invite 1.8s ease-in-out infinite;
+}
+
+@keyframes invite {
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 96, 56, 0.22);
+  }
+}
+
+/* Saved work lands in shared memory as chips */
+.memChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.memChip {
+  padding: 4px 8px;
+  border-radius: var(--radius-tag);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px #f6d3c2;
+  color: var(--color-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  animation: chipIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;
+}
+
+@keyframes chipIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* Run log lines slide in */
+.cine .log li {
+  animation: swap 0.3s var(--ease-out) both;
+}
+
+/* Off screen, every CSS animation waits */
+.cine[data-offscreen] *,
+.cine[data-offscreen] *::after {
+  animation-play-state: paused;
+}
+
+/* Stacked layout: rails in the side gutters (the hub needs a height of its own) */
+@media (max-width: 1199px) {
+  .cine .grid {
+    padding-inline: 28px;
+  }
+
+  .cine .svg {
+    display: block;
+  }
+
+  .hubOn .grid {
+    min-height: 420px;
+  }
+
+  .hubOn .col,
+  .hubOn .mem {
+    display: none;
+  }
+}
+
+/* Reduced motion: no drawing, pulses or blur; states change with a short fade */
+@media (prefers-reduced-motion: reduce) {
+  .edBase {
+    animation: none;
+  }
+
+  .running .node {
+    transition: opacity 150ms linear;
+  }
+}

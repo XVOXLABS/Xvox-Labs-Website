@@ -441,6 +441,43 @@ export const solutions = [
     }
   },
   {
+    "slug": "virtual-try-on",
+    "title": "Virtual try-on",
+    "category": "cx",
+    "draft": true,
+    "pain": "Shoppers can’t tell how a product will look on them",
+    "summary": "Let shoppers see a product on themselves before they buy.",
+    "agentIds": [
+      "beacon",
+      "quill"
+    ],
+    "without": [
+      "Shoppers can’t tell how a product will look on them",
+      "“How will this look?” questions arrive by chat and email",
+      "Product photos only show it on a model"
+    ],
+    "with": [
+      "Shoppers see the product on their own photo before they buy",
+      "Look and fit questions answered with the preview",
+      "Photos used only with consent, and not kept"
+    ],
+    "description": "Let shoppers see a product on themselves before they buy.",
+    "workflow": {
+      "trigger": "A shopper adds their photo to try a product on",
+      "steps": [
+        {
+          "agent": "beacon",
+          "does": "Finds the right product and size in your catalogue"
+        },
+        {
+          "agent": "quill",
+          "does": "Creates the try-on preview from the product photos"
+        }
+      ],
+      "outcome": "Preview shown, question answered"
+    }
+  },
+  {
     "slug": "proposals",
     "title": "Proposals and quotes",
     "category": "growth",
@@ -714,6 +751,10 @@ export const solutions = [
     }
   }
 ];
+
+// Solutions that have a page but are not listed anywhere else yet (data/solutionsPages.js `pendingSlugs`).
+// Empty: Virtual try-on is listed (owner, Dec 10, 2026).
+export const pendingSolutions = [];
 
 export const bundles = [
   {

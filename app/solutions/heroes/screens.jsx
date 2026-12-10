@@ -147,6 +147,47 @@ function SupportChat({ c }) {
   );
 }
 
+// Virtual try-on (owner's brief, Dec 10, 2026): the support-style thread beside a line-art preview of a person
+// outline with the product placed on it, next to the product tile. Line art only: no photos or faces.
+function TryOnFigure() {
+  return (
+    <svg className={s.tryOnFigure} viewBox="0 0 160 150" fill="none" focusable="false">
+      <circle cx="80" cy="52" r="26" className={s.tryOnLine} />
+      <path d="M68 78v8M92 78v8M30 150c2-34 22-56 50-60 28 4 48 26 50 60" className={s.tryOnLine} />
+      <g className={s.tryOnAccent}>
+        <circle cx="70" cy="50" r="8" />
+        <circle cx="90" cy="50" r="8" />
+        <path d="M78 50h4M62 48l-8-3M98 48l8-3" />
+      </g>
+    </svg>
+  );
+}
+
+function TryOn({ c }) {
+  const preview = c.steps[c.steps.length - 1]?.mem;
+  return (
+    <div className={s.split}>
+      <div className={`${s.pad} ${s.thread}`}>
+        <span className={s.bubble}>{c.trig}</span>
+        {c.steps.map((step) => (
+          <span key={step.text} className={s.reply}><span className={`${s.bubble} ${s.mine}`}>{step.text}</span><Avatar id={step.agent} size={28} /></span>
+        ))}
+        <span className={s.dark}>{c.out}</span>
+      </div>
+      <div className={`${s.rail} ${s.right}`}>
+        <b>{preview}</b>
+        <span className={`${s.card} ${s.tryOnStage}`}><TryOnFigure /></span>
+        <span className={`${s.card} ${s.line}`}>
+          <svg className={s.tryOnProduct} viewBox="0 0 40 24" fill="none" focusable="false">
+            <g className={s.tryOnAccent}><circle cx="11" cy="12" r="7" /><circle cx="29" cy="12" r="7" /><path d="M18 12h4" /></g>
+          </svg>
+          <span>{c.steps[0]?.mem}</span>
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function Onboarding({ c }) {
   const stages = [c.trig, ...c.steps.map((step) => step.text), c.out];
   return (
@@ -501,6 +542,7 @@ export const screens = {
   "marketing-team": SharedBrief,
   "slow-replies": SupportChat,
   "manual-onboarding": Onboarding,
+  "virtual-try-on": TryOn,
   "client-updates": WeeklyUpdate,
   reporting: Dashboard,
   "invoice-chase": Invoices,

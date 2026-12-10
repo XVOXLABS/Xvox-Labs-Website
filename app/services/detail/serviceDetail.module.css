@@ -1,0 +1,640 @@
+/* One page per service (SERVICE-PAGES-1, owner's brief, Dec 10, 2026). Site tokens only; white cards straight
+   on the page (DESIGN-3); the dotted grid only inside illustration panels. */
+
+.following {
+  padding-block-start: 0;
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-body);
+  color: var(--color-ink-muted);
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-inline-end: 10px;
+}
+
+.crumbs a {
+  display: inline-block;
+  min-height: 24px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.title {
+  max-width: 18ch;
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 46ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--color-ink-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 6px;
+}
+
+/* The numbered "What you get" card on a plain dotted panel */
+.sample {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 360 / 248;
+  padding: 24px;
+  border: 8px solid var(--color-surface);
+  border-radius: var(--radius-frame);
+  background-color: var(--color-control);
+  background-image: radial-gradient(var(--color-ink-faint) 0.6px, transparent 0.8px);
+  background-size: 10px 10px;
+}
+
+.sampleCard {
+  inline-size: min(340px, 100%);
+  padding: 20px 22px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+}
+
+.label {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.sampleList {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sampleList li {
+  display: flex;
+  gap: 12px;
+  padding-block: 10px;
+  border-block-start: 1px solid var(--color-line);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-title);
+}
+
+.sampleList li:first-child {
+  border-block-start: 0;
+}
+
+.sampleList b,
+.stepNumber {
+  color: var(--color-accent);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Banner */
+.banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 24px;
+  border-radius: var(--radius-frame);
+  background: var(--color-surface);
+}
+
+.bannerWords {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 8px;
+}
+
+.chip {
+  padding: 4px 10px;
+  border-radius: var(--radius-tag);
+  background: var(--color-control);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+.bannerLine {
+  max-width: 22ch;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+  text-wrap: balance;
+}
+
+.bannerArt.bannerArt {
+  border: 0;
+}
+
+/* Pill bar and the four parts */
+.pillsBar {
+  position: sticky;
+  inset-block-start: calc(var(--header-height) + 2 * var(--header-offset));
+  z-index: 5;
+  padding-block: 10px;
+  background: var(--color-bg);
+}
+
+.pillsBar[data-stuck]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  block-size: calc(var(--header-height) + 2 * var(--header-offset));
+  background: var(--color-bg);
+}
+
+.pills {
+  display: flex;
+  max-inline-size: 100%;
+  inline-size: fit-content;
+}
+
+.pills ul {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 5px;
+  overflow-x: auto;
+  list-style: none;
+  border-radius: var(--radius-inner);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-nav);
+  scrollbar-width: none;
+}
+
+.pills a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: 14px;
+  border-radius: var(--radius-control);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--color-ink);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.pills a:hover {
+  background: var(--color-control);
+  color: var(--color-ink);
+}
+
+.pills a[aria-current] {
+  background: var(--color-control-active);
+  color: var(--color-on-dark);
+}
+
+.part {
+  padding-block: calc(var(--section-pad-y) / 2);
+  scroll-margin-block-start: calc(var(--header-height) + 2 * var(--header-offset) + 64px);
+}
+
+.h2 {
+  margin-block-end: 0;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 48px;
+}
+
+.split .h2 {
+  margin: 0;
+}
+
+.sentences {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sentences li {
+  position: relative;
+  padding: 18px 0 18px 24px;
+  border-block-end: 1px solid var(--color-line);
+  font-size: var(--fs-h5);
+  line-height: var(--lh-lead);
+}
+
+.sentences li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 27px;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.steps,
+.related {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.step h3,
+.related h3 {
+  font-size: var(--fs-h4);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-title);
+}
+
+.step {
+  gap: 10px;
+}
+
+.stepNumber {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+}
+
+.step p,
+.related p,
+.rowWords p {
+  color: var(--color-ink-muted);
+  line-height: var(--lh-body);
+}
+
+/* How we help you: zigzag rows */
+.zigzag {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.rowWords {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rowWords h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.rowWords p {
+  max-width: 44ch;
+  font-size: var(--fs-lead);
+}
+
+
+/* Related */
+.related {
+  margin-block-start: 8px;
+}
+
+.related > li {
+  display: flex;
+}
+
+.relatedCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  inline-size: 100%;
+  padding: 24px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  text-decoration: none;
+  color: var(--color-ink);
+}
+
+.relatedGo {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  margin-block-start: auto;
+  border-radius: 50%;
+  background: var(--color-control);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.relatedCard:hover .relatedGo,
+.relatedCard:focus-visible .relatedGo {
+  background: var(--color-control-active);
+  color: var(--color-on-dark);
+}
+
+@media (min-width: 640px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 810px) {
+  .related {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px;
+  }
+
+  .row:nth-child(even) .rowWords {
+    order: 2;
+  }
+}
+
+@media (min-width: 900px) {
+  .banner {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    padding: 16px 16px 16px 40px;
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 56px;
+  }
+
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+
+
+/* Related agents and pages named in the service's own text */
+.relatedLabel {
+  margin-block-start: 8px;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linkCard {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 12px 18px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  text-decoration: none;
+  color: var(--color-ink);
+}
+
+.linkCard > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.linkCard b {
+  font-weight: var(--fw-semibold);
+}
+
+.linkCard span span {
+  font-size: var(--fs-body-sm);
+  color: var(--color-ink-muted);
+}
+
+/* Card sections (owner, Dec 10, 2026): the site's white cards in place of the zigzag rows and pill bar */
+.helpCards.helpCards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.helpCard {
+  gap: 12px;
+}
+
+.helpCard h3,
+.linkedCard h3 {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-title);
+}
+
+.helpArt.helpArt {
+  margin-block-end: 8px;
+  border: 0;
+  border-radius: var(--radius-inner);
+}
+
+.linkedCard {
+  gap: 8px;
+  min-block-size: 168px;
+}
+
+@media (min-width: 810px) {
+  .helpCards.helpCards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* How we help you: numbered steps after the owner's FounderShop reference (Dec 10, 2026). The picture sits on
+   its soft grey circle (drawn into the illustration); rows alternate sides from 810px and stack below. */
+.helpSteps {
+  display: grid;
+  gap: 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.helpStep {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+.helpVisual {
+  justify-self: center;
+  inline-size: min(100%, 420px);
+}
+
+.helpImage {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  /* The render's backdrop is a shade off the page grey: fade everything outside its circle. */
+  mask-image: radial-gradient(circle, #000 60%, transparent 72%);
+}
+
+.helpCopy {
+  display: grid;
+  gap: 12px;
+  max-inline-size: 30rem;
+}
+
+.helpNumber {
+  color: var(--color-accent);
+  font-size: var(--fs-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-display);
+}
+
+.helpCopy h3 {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-h3);
+}
+
+@media (min-width: 810px) {
+  .helpSteps {
+    gap: 24px;
+  }
+
+  .helpStep {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px;
+  }
+
+  .helpStep:nth-child(even) .helpVisual {
+    order: 2;
+  }
+}
+
+/* Related agent cards (owner's reference, Dec 10, 2026): role tag, name, line and Hire button on the left,
+   the agent's mascot at the lower right. The name links to the agent profile. */
+.agentCard.agentCard {
+  position: relative;
+  align-items: flex-start;
+  gap: 8px;
+  min-block-size: 248px;
+  overflow: hidden;
+}
+
+.agentTag {
+  padding: 4px 10px;
+  border-radius: var(--radius-tag);
+  background: color-mix(in srgb, var(--agent) 18%, var(--color-surface));
+  color: color-mix(in srgb, var(--agent) 55%, var(--color-ink));
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-ui);
+}
+
+.agentCard h3 {
+  margin-block-start: 4px;
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-title);
+}
+
+.agentCard h3,
+.agentCard p {
+  max-inline-size: calc(100% - 128px);
+}
+
+.agentName {
+  color: inherit;
+  text-decoration: none;
+}
+
+.agentActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: auto;
+  padding-block-start: 8px;
+}
+
+.agentImage {
+  position: absolute;
+  inset-block-start: 48px;
+  inset-inline-end: 16px;
+  inline-size: 120px;
+  block-size: auto;
+  pointer-events: none;
+}
+
+/* "More in" cards (owner, Dec 10, 2026): a secondary "View service" button in place of the text link. */
+.cardButton.cardButton {
+  align-self: flex-start;
+  margin-block-start: auto;
+}
+
+.linkedCard:has(.cardButton) p {
+  margin-block-end: 8px;
+}

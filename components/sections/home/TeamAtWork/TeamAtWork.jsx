@@ -14,6 +14,8 @@ import styles from "./TeamAtWork.module.css";
 
 // The four homepage flows, in the prototype's tab order (TW).
 const FLOWS = ["leads-go-cold", "consistent-posting", "slow-replies", "proposals"];
+// The homepage plays the flows as a short product film (owner's brief, Dec 10, 2026): every pause 1.6 times longer.
+const PACE = 1.6;
 
 // Section 6: "Real orchestration. Watch it run." (prototype teamWork + twStage). Four tabs, each an
 // orchestration flow; the first runs when it comes into view, and switching tab runs the new one.
@@ -30,7 +32,7 @@ export default function TeamAtWork() {
       label: labels[i].text,
       content: (
         <>
-          <Orchestration slug={slug} active={active === slug} runSignal={signals[slug] || 0} />
+          <Orchestration slug={slug} active={active === slug} runSignal={signals[slug] || 0} cinematic pace={PACE} />
           <div className={styles.foot}>
             <span className={styles.muted}>{fill(T.footer, { blueprint: sol.title })}</span>
             <Button href={`/solutions/${slug}`} variant="small" arrow>
@@ -44,7 +46,7 @@ export default function TeamAtWork() {
 
   return (
     <Section>
-      <SectionHead layout="row" eyebrow={block(s, "span.eb2").text} title={block(s, "h2.big").text}
+      <SectionHead blur layout="row" eyebrow={block(s, "span.eb2").text} title={block(s, "h2.big").text}
         // Only the closing instruction of the source lead: the rest repeats the workflow shown below.
         lead={block(s, "p.lead").text.split(". ").pop()} />
       <Frame>
