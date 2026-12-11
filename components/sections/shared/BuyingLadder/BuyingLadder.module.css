@@ -63,6 +63,13 @@
   letter-spacing: var(--ls-h3);
 }
 
+.headline {
+  margin-top: 6px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-semibold);
+}
+
 .text {
   margin-top: 12px;
   margin-bottom: 28px;

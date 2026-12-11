@@ -11,7 +11,8 @@ const sage = agents.find((a) => a.id === "sage");
 
 // Section 10: "Your data, your rules, your approval." The prototype's dark Safe AI panel (safeBox):
 // ticks, two buttons, and Sage with its "check passed" card.
-export default function SafeAiBox({ className }) {
+// ticks (homepage only, Dec 11, 2026): [bold lead-in, rest] pairs that replace the li blocks.
+export default function SafeAiBox({ className, ticks }) {
   const s = homeSection(10);
   const [trust, review] = blocksByTag(s, "a.btn");
   return (
@@ -22,9 +23,15 @@ export default function SafeAiBox({ className }) {
             <RevealWords text={block(s, "h2").text} tone="dark" />
           </h2>
           <ul className={styles.ticks}>
-            {blocksByTag(s, "li").map((li) => (
-              <li key={li.text}>{li.text}</li>
-            ))}
+            {ticks
+              ? ticks.map(([lead, rest]) => (
+                  <li key={lead}>
+                    <span>
+                      <strong>{lead}</strong> {rest}
+                    </span>
+                  </li>
+                ))
+              : blocksByTag(s, "li").map((li) => <li key={li.text}>{li.text}</li>)}
           </ul>
           <div className={styles.actions}>
             <Button href={trust.href} variant="accent" className={styles.go}>

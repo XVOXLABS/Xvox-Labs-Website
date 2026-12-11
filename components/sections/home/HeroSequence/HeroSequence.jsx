@@ -26,9 +26,12 @@ const tallestAgentRatio = Math.max(...team.map(({ id }) => {
 export default function HeroSequence() {
   const s = homeSection(0);
   const h1 = block(s, "h1").text;
+  // Two lines: break after the comma, or after interactive.heroLine1; the star tile sits before the last two words.
   const comma = h1.indexOf(", ");
-  const line1 = h1.slice(0, comma + 1);
-  const line2 = h1.slice(comma + 2).split(" ");
+  const first = interactive.heroLine1;
+  const brk = comma > -1 ? comma + 1 : first && h1.startsWith(first) ? first.length : 0;
+  const line1 = h1.slice(0, brk);
+  const line2 = h1.slice(brk).trim().split(" ");
   const tags = blocksByTag(s, "button.fly2").map((b) => b.text);
   const ask = block(s, "button.btn");
   const book = block(s, "a.btn");
@@ -199,14 +202,14 @@ export default function HeroSequence() {
         <div ref={heroRef} className={styles.hero}>
           <h1 ref={h1Ref} className={styles.title}>
             {line1}
-            <br />
-            {line2.slice(0, 2).join(" ")}{" "}
+            {line1 ? <br /> : null}
+            {line2.slice(0, -2).join(" ")}{" "}
             <span className={styles.tile} aria-hidden="true">
               <svg viewBox="0 0 24 24">
                 <path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z" fill="#fff" />
               </svg>
             </span>{" "}
-            {line2.slice(2).join(" ")}
+            <span className={styles.keep}>{line2.slice(-2).join(" ")}</span>
           </h1>
           <p className={styles.sub}>{block(s, "p.sub").text}</p>
           <div ref={ctaRef} className={styles.cta}>

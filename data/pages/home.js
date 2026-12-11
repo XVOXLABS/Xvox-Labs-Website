@@ -15,6 +15,10 @@
 
 // Approved change (owner, Dec 4, 2026; CLAUDE.md MARKET-1): the prototype's sample products are removed.
 
+// Approved change (owner, Dec 11, 2026): homepage copy from the owner's content doc (hero, team intro, puzzle,
+// solutions, two-choice cards, orchestration, process steps, services, comparison, Safe AI ticks, ways to buy and
+// marketplace headings). Shared components get homepage-only entries in "interactive" below.
+
 export const page = {
   "prototypeRoute": "#home",
   "route": "/",
@@ -25,11 +29,11 @@ export const page = {
       "blocks": [
         {
           "tag": "h1",
-          "text": "Your business, run by AI agents."
+          "text": "A smarter way to run your business."
         },
         {
           "tag": "p.sub",
-          "text": "Sales, support, finance and admin work, automated inside the tools you already use. Every output is safety-checked. You approve what matters."
+          "text": "Intelligent AI solutions that simplify operations, strengthen customer experiences and help your business do more with less manual effort."
         },
         {
           "tag": "button.btn",
@@ -288,21 +292,21 @@ export const page = {
         },
         {
           "tag": "h2.big",
-          "text": "What’s getting in your way?"
+          "text": "What’s slowing your business down?"
         },
         {
           "tag": "p.lead",
-          "text": "Five departments, 18 ready solutions. Start with the problem, not the technology."
+          "text": "Whether it’s leads, content, customer queries or everyday operations, there’s a smarter way to handle it."
         },
         {
           "tag": "a.icard",
-          "text": "↗ 01 / Sales & Marketing Win more leads with less manual work. Social content, search visibility, lead follow-up and proposals.",
+          "text": "↗ 01 / Sales & Marketing Turn prospects into customers with smarter marketing and effortless follow-ups. Social content, search visibility, lead follow-up and proposals.",
           "href": "/solutions/growth",
           "prototypeHref": "#dept-growth"
         },
         {
           "tag": "h3",
-          "text": "Win more leads with less manual work.",
+          "text": "Turn prospects into customers with smarter marketing and effortless follow-ups.",
           "fromData": true
         },
         {
@@ -312,13 +316,13 @@ export const page = {
         },
         {
           "tag": "a.icard",
-          "text": "↗ 02 / Customer Experience Answer clients and keep them informed. Customer support, onboarding, progress updates and virtual try-on.",
+          "text": "↗ 02 / Customer Experience Deliver faster responses, better support and happier customers. Customer support, onboarding, progress updates and virtual try-on.",
           "href": "/solutions/cx",
           "prototypeHref": "#dept-cx"
         },
         {
           "tag": "h3",
-          "text": "Answer clients and keep them informed.",
+          "text": "Deliver faster responses, better support and happier customers.",
           "fromData": true
         },
         {
@@ -328,13 +332,13 @@ export const page = {
         },
         {
           "tag": "a.icard",
-          "text": "↗ 03 / Finance & Reporting Know your numbers and get paid on time. Weekly reporting and invoice follow-up.",
+          "text": "↗ 03 / Finance & Reporting Stay on top of your finances, simplify reporting and keep payments on track. Weekly reporting and invoice follow-up.",
           "href": "/solutions/bizops",
           "prototypeHref": "#dept-bizops"
         },
         {
           "tag": "h3",
-          "text": "Know your numbers and get paid on time.",
+          "text": "Stay on top of your finances, simplify reporting and keep payments on track.",
           "fromData": true
         },
         {
@@ -344,13 +348,13 @@ export const page = {
         },
         {
           "tag": "a.icard",
-          "text": "↗ 04 / Operations & Admin Take routine admin off your team’s plate. Data entry, tool integrations, phone calls and meeting notes.",
+          "text": "↗ 04 / Operations & Admin Simplify daily operations, automate routine tasks and keep everything running smoothly. Data entry, tool integrations, phone calls and meeting notes.",
           "href": "/solutions/admin",
           "prototypeHref": "#dept-admin"
         },
         {
           "tag": "h3",
-          "text": "Take routine admin off your team’s plate.",
+          "text": "Simplify daily operations, automate routine tasks and keep everything running smoothly.",
           "fromData": true
         },
         {
@@ -360,13 +364,13 @@ export const page = {
         },
         {
           "tag": "a.icard",
-          "text": "↗ 05 / Design Operations Keep design work moving without the chaos. Request intake, asset resizing and design QA.",
+          "text": "↗ 05 / Design Operations Streamline creative workflows, speed up delivery and keep every project on track. Request intake, asset resizing and design QA.",
           "href": "/solutions/designops",
           "prototypeHref": "#dept-designops"
         },
         {
           "tag": "h3",
-          "text": "Keep design work moving without the chaos.",
+          "text": "Streamline creative workflows, speed up delivery and keep every project on track.",
           "fromData": true
         },
         {
@@ -376,11 +380,11 @@ export const page = {
         },
         {
           "tag": "button.icard",
-          "text": "→ 06 / Not sure yet Describe it in your own words. Vox maps it to the right solution in about two minutes."
+          "text": "→ 06 / Not sure what you need? Tell us what’s on your mind. Vox maps it to the right solution in about two minutes."
         },
         {
           "tag": "h3",
-          "text": "Describe it in your own words."
+          "text": "Tell us what’s on your mind."
         },
         {
           "tag": "p.muted",
@@ -393,7 +397,7 @@ export const page = {
       "blocks": [
         {
           "tag": "a.fcard",
-          "text": "01 / Get a team “I need a team.” A coordinated set of agents for a whole job, like marketing or support. Built in your tools, checked by Sage, approved by you. ↗",
+          "text": "01 / Get a team “I need a team.” Bring together AI agents that work as one to handle entire business functions, from marketing to customer support. They work with your existing tools, while Sage checks the work and you stay in control. ↗",
           "href": "/build",
           "prototypeHref": "#solutions"
         },
@@ -403,21 +407,21 @@ export const page = {
         },
         {
           "tag": "p.muted",
-          "text": "A coordinated set of agents for a whole job, like marketing or support. Built in your tools, checked by Sage, approved by you."
+          "text": "Bring together AI agents that work as one to handle entire business functions, from marketing to customer support. They work with your existing tools, while Sage checks the work and you stay in control."
         },
         {
           "tag": "a.fcard",
-          "text": "02 / Solve one thing “I need one thing.” One blueprint, skill, automation or nano tool. Download it today and run it yourself. →",
+          "text": "02 / Solve one thing “I just need something specific.” One tool. One task. One smarter way to get things done. Find what you need and put it to work. →",
           "href": "/marketplace",
           "prototypeHref": "#market"
         },
         {
           "tag": "h3",
-          "text": "“I need one thing.”"
+          "text": "“I just need something specific.”"
         },
         {
           "tag": "p.muted",
-          "text": "One blueprint, skill, automation or nano tool. Download it today and run it yourself."
+          "text": "One tool. One task. One smarter way to get things done. Find what you need and put it to work."
         }
       ]
     },
@@ -430,11 +434,11 @@ export const page = {
         },
         {
           "tag": "h2.big",
-          "text": "Real orchestration. Watch it run."
+          "text": "See your AI team in action."
         },
         {
           "tag": "p.lead",
-          "text": "An orchestrator plans the job, agents work in parallel with your tools, Sage checks everything, and nothing goes out until you approve. Try the safety flag, or reject a draft."
+          "text": "Watch AI agents collaborate, handle real tasks and deliver results. Review their work, flag issues or reject a draft. You’re always in control."
         },
         {
           "tag": "button",
@@ -629,7 +633,7 @@ export const page = {
         },
         {
           "tag": "p",
-          "text": "We map the process, the tools and who approves what. The audit fee is credited to the build."
+          "text": "We understand your existing workflows, tools and approval processes to identify where AI can make the biggest difference. Your audit fee goes towards the build."
         },
         {
           "tag": "h4",
@@ -637,7 +641,7 @@ export const page = {
         },
         {
           "tag": "p",
-          "text": "Agents are built inside your tools. Sage checks every output. You review each week."
+          "text": "We build and integrate your AI agents into the tools you already use. Sage reviews their outputs, while you stay involved with regular weekly check-ins."
         },
         {
           "tag": "h4",
@@ -645,7 +649,7 @@ export const page = {
         },
         {
           "tag": "p",
-          "text": "We switch it on with approvals in place and train your team."
+          "text": "Your AI team goes live with approvals and safeguards in place. We train your people to make the most of it."
         },
         {
           "tag": "h4",
@@ -653,7 +657,7 @@ export const page = {
         },
         {
           "tag": "p",
-          "text": "We monitor it, fix issues and improve it every month. You get a report and a check-in."
+          "text": "We continuously monitor your AI solutions, resolve issues and fine-tune performance. Every month, you’ll receive a progress report and a dedicated check-in."
         },
         {
           "tag": "a.btn",
@@ -672,11 +676,11 @@ export const page = {
         },
         {
           "tag": "h2.big",
-          "text": "Expert work, led by people."
+          "text": "Human expertise. Smarter execution."
         },
         {
           "tag": "p.lead",
-          "text": "Human-led projects in design, AI automation, brand and Safe AI."
+          "text": "Our team combines creativity, technical expertise and strategic thinking to bring your ideas to life."
         },
         {
           "tag": "a.pil",
@@ -763,31 +767,31 @@ export const page = {
         },
         {
           "tag": "h2.big",
-          "text": "Same business. More breathing room."
+          "text": "Stop managing tasks. Start moving forward."
         },
         {
           "tag": "span.inum",
-          "text": "Without us"
+          "text": "Without Xvox Labs"
         },
         {
           "tag": "h3",
-          "text": "Another week of “I’ll get to it.”"
+          "text": "Your team is always one step behind."
         },
         {
           "tag": "li",
-          "text": "Copying data between tools"
+          "text": "Too many manual tasks"
         },
         {
           "tag": "li",
-          "text": "Chasing replies and follow-ups"
+          "text": "Leads slipping through the cracks"
         },
         {
           "tag": "li",
-          "text": "Trying to keep content moving"
+          "text": "Content stuck in the pipeline"
         },
         {
           "tag": "li",
-          "text": "Guessing which AI is safe to use"
+          "text": "AI tools without clear oversight"
         },
         {
           "tag": "span.inum",
@@ -795,23 +799,23 @@ export const page = {
         },
         {
           "tag": "h3",
-          "text": "Work moves forward. You stay in control."
+          "text": "Your business runs a little smarter."
         },
         {
           "tag": "li",
-          "text": "Connected tools and clear handoffs"
+          "text": "Everyday work gets automated"
         },
         {
           "tag": "li",
-          "text": "Follow-ups ready for your review"
+          "text": "Leads get timely attention"
         },
         {
           "tag": "li",
-          "text": "A content workflow you approve"
+          "text": "Content keeps flowing"
         },
         {
           "tag": "li",
-          "text": "Safety checks and human approval built in"
+          "text": "Every AI action has the right checks"
         }
       ]
     },
@@ -928,7 +932,7 @@ export const page = {
         },
         {
           "tag": "h2.big",
-          "text": "From a free plan to fully run for you."
+          "text": "Your AI journey starts here."
         },
         {
           "tag": "span.ln",
@@ -1103,7 +1107,7 @@ export const page = {
         },
         {
           "tag": "h2.big",
-          "text": "Or take the ready-made version."
+          "text": "Or choose a ready-to-use solution."
         },
         {
           "tag": "p.lead",
@@ -1515,9 +1519,9 @@ export const page = {
 // Extracted verbatim (Phase 4, step 1). {done} = number of locked pieces.
 export const interactive = {
   "puzzle": {
-    "heading": "Each agent is one piece of the puzzle.",
+    "heading": "Meet the team that makes work happen.",
     "headingSolved": "Together, they solve the whole problem.",
-    "lead": "Alone, each one does a single job well. Keep scrolling.",
+    "lead": "Five AI specialists. One connected team. Each agent brings a different skill, working together to get things done while you stay in control.",
     "leadSolved": "Research, content, search, follow-up and safety, locked into one flow, with a person in charge.",
     "chip": "5 separate pieces",
     "chipProgress": "{done} of 5 locked",
@@ -1528,13 +1532,33 @@ export const interactive = {
   // Homepage team sentence: the wording replaces the prototype sentence kept in the p.mani block (owner,
   // Dec 1, 2026). The phrases surround the five agent slots, in order: slot i (Scout, Quill, Beacon,
   // Relay, Sage) sits before phrase i + 1.
+  // Hero heading: the first line when the heading has no comma to break at (owner, Dec 11, 2026).
+  "heroLine1": "A smarter way",
   "heroSentence": ["Your AI team", "researches,", "writes content,", "handles SEO,", "follows up, and", "checks it all before you approve."],
   // Marketplace "Featured" tab: the prototype's fixed list, in order. Type tabs show the first 8 of that type.
   "featuredItems": ["bp-lead-management", "sk-lead-qualifier", "au-lead-router", "tl-lead-inbox", "bp-blog-content", "sk-seo-blog-writer", "au-blog-automation", "tl-sales-dashboard"],
   // Saved topic for /book: "About" set by the homepage ladder buttons ("Home page|{step title}").
   "ladderAbout": "Home page",
   // Lead under the "Ways to buy" heading (owner's designs, Dec 1, 2026).
-  "ladderLead": "Every option shows how much we take on, from a free plan to a team that runs it for you.",
+  "ladderLead": "Explore different ways to bring AI into your business. Start with a simple plan, build your own solution or let our team handle everything.",
+  // Homepage-only "Ways to buy" cards (owner's content doc, Dec 11, 2026). Pricing and the department pages keep
+  // data/pricing.js; these entries replace only the listed fields of the same six steps, in order. "topic" is the
+  // booking topic saved by the card (the name without its number).
+  "ladderSteps": [
+    { "title": "01. AI Plan", "topic": "AI Plan", "headline": "Know where to start.", "text": "Tell Vox about your business challenges and get a personalised AI plan in just two minutes." },
+    { "title": "02. AI Audit", "topic": "AI Audit", "badge": "Paid service", "headline": "Get a clearer picture.", "text": "We assess your workflows, tools and approval processes to identify where AI can make the biggest difference. Your audit fee goes towards the build." },
+    { "title": "03. Download", "topic": "Download", "group": "Do it yourself", "headline": "Get the tools. Take the lead.", "text": "Explore ready-to-use AI blueprints, skills and automations. Download what you need and put it to work yourself." },
+    { "title": "04. Implementation", "topic": "Implementation", "group": "Build with us", "headline": "We’ll build it. You run it.", "text": "We design and implement your AI solutions inside your existing tools or cloud environment. Your team takes it from there." },
+    { "title": "05. Managed AI", "topic": "Managed AI", "group": "Fully managed", "headline": "Let us handle the heavy lifting.", "text": "We host, manage, monitor and maintain your AI agents so your team can focus on running the business." },
+    { "title": "06. Custom Build", "topic": "Custom Build", "group": "Custom solutions", "headline": "Built around the way you work.", "text": "Need something more specific? We create tailored AI teams, workflows and integrations to match your business needs." }
+  ],
+  // Homepage-only Safe AI ticks: a bold lead-in and the rest of the sentence. Trust and How it works keep the li blocks.
+  "safeTicks": [
+    ["Every output gets checked.", "Sage reviews facts, tone and data before anything reaches you."],
+    ["You make the final call.", "Important actions and outputs require human approval before they’re shared."],
+    ["Your setup, your choice.", "Run AI in your existing tools, your own cloud or our managed environment."],
+    ["Your data stays yours.", "We don’t use your data to train AI models where provider controls allow us to disable it."]
+  ],
   // Service-area cards (prototype pillarCard): chip label, overflow chip and footer link.
   "serviceCard": { "explore": "Explore {name}" },
   // How it works illustration (owner's design, Dec 1, 2026).

@@ -11,8 +11,9 @@ export default function WaysToBuy() {
   const s = homeSection(12);
   return (
     <Section containerClassName={styles.container}>
-      <SectionHead layout="row" className={styles.head} eyebrow={block(s, "span.eb2").text} title={block(s, "h2.big").text} />
-      <BuyingLadder about={interactive.ladderAbout} />
+      <SectionHead layout="row" className={styles.head} eyebrow={block(s, "span.eb2").text} title={block(s, "h2.big").text}
+        lead={interactive.ladderLead} />
+      <BuyingLadder about={interactive.ladderAbout} overrides={interactive.ladderSteps} />
     </Section>
   );
 }

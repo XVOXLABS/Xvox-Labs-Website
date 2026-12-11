@@ -97,6 +97,20 @@
   margin-block-end: 16px;
 }
 
+/* The button row at the foot of the card */
+.foot {
+  display: flex;
+  padding: 0 24px 24px;
+}
+
+/* With the button below it, a photograph is a framed picture rather than rising out of the edge */
+.card .photo {
+  margin-block-end: 24px;
+  border: 6px solid var(--color-surface);
+  border-radius: var(--radius-inner);
+  box-shadow: 0 6px 28px rgba(15, 15, 15, 0.1);
+}
+
 .card:focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 2px;
@@ -192,6 +206,15 @@
     padding-block: 44px 32px;
   }
 
+  .one .foot {
+    justify-content: center;
+    padding: 0 32px 32px;
+  }
+
+  .one .more.more {
+    inline-size: min(100%, 360px);
+  }
+
   .one .body h3 {
     font-size: var(--fs-h3);
   }
@@ -230,7 +253,7 @@
   align-items: center;
   justify-content: center;
   min-height: 39px;
-  margin-block-start: 12px;
+  margin-block-start: 0;
   padding: 12px 18px;
   border-radius: var(--radius-control);
   background: var(--color-control);

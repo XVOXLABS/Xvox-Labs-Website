@@ -36,7 +36,8 @@ export default function ProblemTiles() {
                 </IconButton>
               </span>
               <h3 className={styles.title}>{d.name}</h3>
-              <p className={styles.text}>{d.pain}</p>
+              {/* The homepage line for each department (owner, Dec 11, 2026); department pages keep d.pain. */}
+              <p className={styles.text}>{block(s, "h3", i).text}</p>
             </Card>
           </Appear>
         ))}

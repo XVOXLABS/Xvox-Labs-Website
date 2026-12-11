@@ -14,6 +14,7 @@ import WaysToBuy from "@/components/sections/home/WaysToBuy/WaysToBuy";
 import WeekCompare from "@/components/sections/home/WeekCompare/WeekCompare";
 import ClosingCta from "@/components/sections/shared/ClosingCta/ClosingCta";
 import { clientRows, clientsTitle } from "@/data/clients";
+import { interactive } from "@/data/pages/home";
 
 // Homepage, in the prototype's section order (Phase 4 plan, section B).
 // Sections still to be built are marked by step; nothing stands in for them.
@@ -29,7 +30,7 @@ export default function Home() {
       <HowSteps />
       <ServicePillars />
       <WeekCompare />
-      <SafeAiBox />
+      <SafeAiBox ticks={interactive.safeTicks} />
       {/* 11. Proof: hidden (Phase 2 decision) */}
       <WaysToBuy />
       <MarketplacePreview />

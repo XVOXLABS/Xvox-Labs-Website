@@ -63,6 +63,11 @@
   letter-spacing: var(--ls-display);
 }
 
+/* Keeps the last two heading words on one line. */
+.keep {
+  white-space: nowrap;
+}
+
 /* Inline icon tile (prototype .htile): black, orange on hover (REF-10) */
 .tile {
   display: inline-grid;

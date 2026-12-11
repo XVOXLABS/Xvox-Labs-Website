@@ -25,9 +25,12 @@ export default function RelatedCaseStudies({ projects }) {
             <div className={styles.body}>
               <h3 id={`study-${project.id}`}>{project.name}</h3>
               <p id={`study-${project.id}-text`}>{project.description}</p>
-              <span className={styles.more}>{caseStudyText.view}</span>
             </div>
             <ProjectVisual project={project} className={`${styles.visual} ${project.image ? styles.photo : styles.drawing}`} sizes={sizes} />
+            {/* The button sits at the foot of every card (owner, Dec 11, 2026) */}
+            <div className={styles.foot}>
+              <span className={styles.more}>{caseStudyText.view}</span>
+            </div>
           </Link>
         </li>
       ))}
